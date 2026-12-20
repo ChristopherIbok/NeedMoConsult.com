@@ -27,6 +27,7 @@ export default function VideoModal({ item, onClose }) {
       document.body.style.overflow = ""; 
     };
   }, [item, handleKeyDown]);
+  const results = Object.entries(item?.results || {}).filter(([, value]) => value);
   // Determine layout style based on content
   const isVertical = item?.orientation === "vertical" || item?.aspect === "9:16";
   return (
@@ -36,7 +37,7 @@ export default function VideoModal({ item, onClose }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-8 bg-black/95"
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto p-4 pt-16 sm:p-6 sm:pt-16 md:p-8 md:pt-16 bg-black/95"
           onClick={onClose}
         >
           {/* Wrapper */}
@@ -45,9 +46,13 @@ export default function VideoModal({ item, onClose }) {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.94, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className={`relative z-10 w-full flex flex-col ${
-              isVertical ? "max-w-[320px] sm:max-w-[400px]" : "max-w-[340px] sm:max-w-2xl md:max-w-4xl lg:max-w-5xl"
-            }`}
+            className="relative z-10 w-full flex flex-col my-auto"
+            // Fit the video + info bar inside the viewport height (vertical clips were taller than the screen)
+            style={{
+              maxWidth: isVertical
+                ? "min(400px, calc((100dvh - 18rem) * 9 / 16))"
+                : "min(64rem, calc((100dvh - 15rem) * 16 / 9))",
+            }}
             onClick={(e) => e.stopPropagation()}
             tabIndex={-1} 
           >
@@ -95,9 +100,9 @@ export default function VideoModal({ item, onClose }) {
                 </p>
               )}
               {/* Results - At the bottom */}
-              {item.results && Object.keys(item.results).length > 0 && (
+              {results.length > 0 && (
                 <div className="flex flex-wrap gap-2 sm:gap-3 pt-3 sm:pt-4 border-t border-white/10">
-                  {Object.entries(item.results).map(([key, value]) => (
+                  {results.map(([key, value]) => (
                     <div
                       key={key}
                       className="flex items-center gap-2 sm:gap-3 bg-white/5 rounded-lg px-3 sm:px-4 py-2 sm:py-2.5"
@@ -106,7 +111,7 @@ export default function VideoModal({ item, onClose }) {
                         {key}:
                       </span>
                       <span className="text-white font-bold text-sm sm:text-base md:text-lg whitespace-nowrap">
-                        {value || "—"}
+                        {value}
                       </span>
                     </div>
                   ))}

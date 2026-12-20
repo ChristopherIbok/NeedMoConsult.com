@@ -45,9 +45,9 @@ export default function PrivacyPolicy() {
   return (
     <main className="pt-20">
       <SEO
-        title="Privacy Policy | NEEDMO CONSULT"
+        title="Terms of Use"
         description="Read NEEDMO CONSULT's Privacy Policy to understand how we collect, use, and protect your personal information."
-        canonical="https://needmoconsult.com/privacy-policy"
+        url="https://needmoconsult.com/TermsOfUse"
       />
 
       {/* Hero */}

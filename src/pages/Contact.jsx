@@ -38,9 +38,9 @@ export default function Contact() {
   return (
     <main className="pt-20">
       <SEO
-        title="Contact Us | NEEDMO CONSULT"
+        title="Contact Us"
         description="Get in touch to discuss your social media goals. Book a free 30-minute strategy call with our team."
-        canonical="https://needmoconsult.com/contact"
+        url="https://needmoconsult.com/Contact"
       />
 
       {/* Hero */}
@@ -91,13 +91,16 @@ export default function Contact() {
                     </div>
                   </a>
 
-                  <div className="flex items-start gap-4">
+                  <a
+                    href="tel:+2347068984590"
+                    className="flex items-start gap-4 hover:text-[#D4AF7A] transition-colors"
+                  >
                     <Phone className="w-3.5 h-3.5 mt-1 text-[#D4AF7A]" />
                     <div>
                       <p className="font-medium">Phone</p>
                       <p className="text-gray-400">+234 (706) 898-4590</p>
                     </div>
-                  </div>
+                  </a>
 
                   <div className="flex items-start gap-4">
                     <MapPin className="w-3.5 h-3.5 mt-1 text-[#D4AF7A]" />
@@ -120,10 +123,18 @@ export default function Contact() {
                 <div className="mt-10 pt-8 border-t border-white/10">
                   <p className="text-sm text-gray-400 mb-4">Follow us</p>
                   <div className="flex gap-4">
-                    {[Instagram, Facebook, Linkedin, Twitter].map((Icon, i) => (
+                    {[
+                      { Icon: Instagram, href: "https://instagram.com/needmoconsult", label: "Instagram" },
+                      { Icon: Facebook, href: "https://facebook.com/needmoconsult", label: "Facebook" },
+                      { Icon: Linkedin, href: "https://linkedin.com/company/needmoconsult", label: "LinkedIn" },
+                      { Icon: Twitter, href: "https://x.com/needmoconsult", label: "X" },
+                    ].map(({ Icon, href, label }) => (
                       <a
-                        key={i}
-                        href="#"
+                        key={label}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={label}
                         className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-[#D4AF7A] transition-colors"
                       >
                         <Icon className="w-3.5 h-3.5" />

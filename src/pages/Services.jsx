@@ -196,9 +196,9 @@ export default function Services() {
   return (
     <main className="pt-20">
       <SEO
-        title="Social Media Management Services | NEEDMO CONSULT"
+        title="Social Media Management Services"
         description="Content creation, account management, paid advertising, web design, and strategic consulting. Full-service social media solutions for growing brands."
-        canonical="https://needmoconsult.com/services"
+        url="https://needmoconsult.com/Services"
         structuredData={servicesStructuredData}
       />
       {/* Hero */}

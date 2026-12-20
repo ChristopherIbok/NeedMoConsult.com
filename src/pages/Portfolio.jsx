@@ -28,56 +28,42 @@ const portfolioItems = [
     client: "Upwork Real Estate Test", project: "Content Editing",
     description: "A Real Estate Dynamic Style video editing for tiktok and instagram.",
     results: { views: "", engagement: "", followers: "" },
-    src: "https://assets.needmoconsult.com/Kafeel-Amed-Reall-Estate-Test-Clip.mp4",
-    thumbnail: "https://assets.needmoconsult.com/thumbnails/Kafeel-Amed-Reall-Estate-Test-Clip-thumb.jpg"
-  },
-  {
-    id: 2, type: "self", category: "content", orientation: "vertical",
-    client: "Urban Threads", project: "TikTok Ad Campaign",
-    description: "Launch campaign for new clothing line targeting Gen Z audience.",
-    results: { impressions: "", ctr: "", revenue: "" },
-    src: "https://assets.needmoconsult.com/Kafeel-Amed-Reall-Estate-Test-Clip.mp4",
-    thumbnail: "https://assets.needmoconsult.com/thumbnails/Kafeel-Amed-Reall-Estate-Test-Clip-thumb.jpg"
+    src: "https://assets.needmoconsult.com/Kafeel-Amed-Reall-Estate-Test-Clip.mp4"
   },
   {
     id: 3, type: "self", category: "content", orientation: "vertical",
     client: "Eunice Thomas", project: "Birthday Celebration Video",
     description: "Happy birthday video portfolio piece showcasing creative editing.",
     results: { views: "", engagement: "", followers: "" },
-    src: "https://assets.needmoconsult.com/HAPPY%20BIRTHDAY%20EUNICE%20THOMAS.mp4",
-    thumbnail: "https://assets.needmoconsult.com/thumbnails/HAPPY-BIRTHDAY-EUNICE-THOMAS-thumb.jpg"
+    src: "https://assets.needmoconsult.com/HAPPY%20BIRTHDAY%20EUNICE%20THOMAS.mp4"
   },
   {
     id: 4, type: "self", category: "content", orientation: "vertical",
     client: "Nik Shevchenko", project: "Content Creation & Management",
     description: "AI Omni Necklace | Product Launch Promo.",
     results: { followers: "", sponsorships: "", income: "" },
-    src: "https://assets.needmoconsult.com/Omi-Neklace.mp4",
-    thumbnail: "https://assets.needmoconsult.com/thumbnails/Omi-Neklace-thumb.jpg"
+    src: "https://assets.needmoconsult.com/Omi-Neklace.mp4"
   },
   {
     id: 5, type: "self", category: "content", orientation: "horizontal",
     client: "Nova", project: "Brand Showreel",
     description: "Landscape showreel showcasing brand highlights and creative direction.",
     results: { views: "", engagement: "", reach: "" },
-    src: "https://assets.needmoconsult.com/Nova%201.mp4",
-    thumbnail: "https://assets.needmoconsult.com/thumbnails/Nova-1-thumb.jpg"
+    src: "https://assets.needmoconsult.com/Nova%201.mp4"
   },
   {
     id: 6, type: "self", category: "content", orientation: "vertical",
     client: "Upwork Happy Client", project: "8 Creatives - Month One",
     description: "Completed job for a happy client on Upwork featuring 8 creatives in month one.",
     results: { views: "", engagement: "", followers: "" },
-    src: "https://assets.needmoconsult.com/8Creatives-Month-One.mp4",
-    thumbnail: "https://assets.needmoconsult.com/thumbnails/8Creatives-Month-One-thumb.jpg"
+    src: "https://assets.needmoconsult.com/8Creatives-Month-One.mp4"
   },
   {
     id: 7, type: "self", category: "content", orientation: "vertical",
     client: "Summer Campaign", project: "June in 45 Seconds",
     description: "A vertical video showcasing summer highlights in a fast-paced 45-second format.",
     results: { views: "", engagement: "", followers: "" },
-    src: "https://assets.needmoconsult.com/June-in-45sec.mp4",
-    thumbnail: "https://assets.needmoconsult.com/thumbnails/June-in-45sec-thumb.jpg"
+    src: "https://assets.needmoconsult.com/June-in-45sec.mp4"
   },
 ];
 
@@ -189,7 +175,7 @@ export default function Portfolio() {
                       <div className="absolute inset-0 bg-gradient-to-t from-[#1A2332]/90 via-[#1A2332]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
                         <p className="text-white/90 text-sm mb-3 line-clamp-2">{item.description}</p>
                         <div className="flex flex-wrap gap-2">
-                          {Object.entries(item.results).map(([key, value]) => (
+                          {Object.entries(item.results || {}).filter(([, value]) => value).map(([key, value]) => (
                             <span key={key} className="text-xs bg-white/20 text-white px-2 py-1 rounded">{value} {key}</span>
                           ))}
                         </div>

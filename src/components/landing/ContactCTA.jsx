@@ -62,7 +62,7 @@ export default function ContactCTA() {
               <Mail className="w-4 h-4 flex-shrink-0 text-[#D4AF7A]" />
               hello@needmoconsult.com
             </a>
-            <a href="tel:+1530" className="flex items-center gap-2 hover:text-white transition-colors min-h-[44px]">
+            <a href="tel:+2347068984590" className="flex items-center gap-2 hover:text-white transition-colors min-h-[44px]">
               <Phone className="w-4 h-4 flex-shrink-0 text-[#D4AF7A]" />
               +234 (706) 898-4590
             </a>

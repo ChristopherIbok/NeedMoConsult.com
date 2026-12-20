@@ -64,7 +64,7 @@ export default function Pay() {
       <SEO
         title="Pay NEEDMO CONSULTING SERVICES"
         description="Make a secure payment to NEEDMO CONSULTING SERVICES through Flutterwave."
-        canonical="https://needmoconsult.com/pay"
+        url="https://needmoconsult.com/pay"
         type="website"
       />
 

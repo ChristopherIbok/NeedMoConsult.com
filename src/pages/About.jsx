@@ -82,7 +82,7 @@ export default function About() {
       <SEO
         title="About Us | NeedMo Consult"
         description="NeedMo Consult is a results-driven social media agency built for brands that refuse to settle. Learn about our mission, values, and team."
-        canonical="https://needmoconsult.com/about"
+        url="https://needmoconsult.com/About"
       />
       {/* Hero */}
       <section className="py-20 md:py-28 bg-gradient-to-b from-white to-[#F7F7F7] dark:from-[#0F1419] dark:to-[#1A2332]">

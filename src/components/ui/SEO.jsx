@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 
-const DEFAULT_LOGO = "https://assets.needmoconsult.com/Logo-Dark.webp";
+const DEFAULT_IMAGE = "https://www.needmoconsult.com/brand/og.png";
+const DEFAULT_LOGO = "https://www.needmoconsult.com/brand/apple-touch-icon.png";
 
 /**
  * SEO — injects meta tags into <head> dynamically.
@@ -21,7 +22,7 @@ export default function SEO({
     const defaultDesc = "Brand intelligence, social media strategy and content consulting insights from NEEDMO CONSULT.";
     const desc      = (typeof description === "string" && description) ? description : defaultDesc;
     const canonical = (typeof url === "string" && url) ? url : window.location.href;
-    const ogImage   = (typeof image === "string" && image) ? image : DEFAULT_LOGO;
+    const ogImage   = (typeof image === "string" && image) ? image : DEFAULT_IMAGE;
     const safeTags  = Array.isArray(tags) ? tags.filter(t => typeof t === "string") : [];
 
     // ── Page title ───────────────────────────────────────────────

@@ -59,7 +59,7 @@ export default function AuthGate({ onAuth }) {
         style={{ boxShadow: "0 24px 60px rgba(0,0,0,0.5)" }}
       >
         <div className="flex justify-center mb-4">
-          <img src="https://assets.needmoconsult.com/Logo-Light.webp" alt="NEEDMO" height={40} style={{ height: 40 }} />
+          <img src="/brand/logo-on-dark.svg" alt="NeedMo Consult" height={40} style={{ height: 40 }} />
         </div>
         <h1 className="text-white text-xl font-bold text-center mb-1">Office</h1>
         <p className="text-white/40 text-sm text-center mb-6">Sign in to access your workspace</p>

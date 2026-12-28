@@ -113,21 +113,21 @@ export default function BrandKit() {
             </Card>
 
             {/* Footer version */}
-            <Card label="Footer Logo (always white)" bg="bg-[#1A2332]">
+            <Card label="Footer (always on dark)" bg="bg-[#1A2332]">
               <div className="flex items-center justify-center py-8 bg-[#1A2332] rounded-xl">
                 <LogoFooter />
               </div>
             </Card>
 
             {/* Social Badge */}
-            <Card label="Social Media Badge (400×400 concept)">
+            <Card label="Profile picture">
               <div className="flex items-center justify-center py-6 rounded-xl bg-gray-100 dark:bg-[#0F1419]">
                 <LogoBadge size={140} />
               </div>
             </Card>
 
             {/* Icon only — various sizes */}
-            <Card label="NM Monogram Icon — Sizes">
+            <Card label="N icon — sizes">
               <div className="flex items-end justify-center gap-5 py-6">
                 <div className="flex flex-col items-center gap-2">
                   <NMIcon size={16} />
@@ -170,11 +170,11 @@ export default function BrandKit() {
               { bg: "#F7F7F7", label: "Warm White", dark: false },
               { bg: "#1A2332", label: "Navy (Primary)", dark: true },
               { bg: "#0F1419", label: "Dark Navy", dark: true },
-              { bg: "#D4AF7A", label: "Orange Accent", dark: true },
+              { bg: "#8E1B2E", label: "Wine (campaigns)", dark: true },
               { bg: "#333333", label: "Dark Gray", dark: true },
               {
-                bg: "linear-gradient(135deg, #1A2332, #D4AF7A)",
-                label: "Brand Gradient",
+                bg: "linear-gradient(135deg, #1A2332, #0F1419)",
+                label: "Navy Gradient",
                 dark: true,
               },
               {
@@ -218,13 +218,13 @@ export default function BrandKit() {
             <Swatch hex="#1A2332" name="Deep Navy" role="Primary / Headers" />
             <Swatch
               hex="#D4AF7A"
-              name="Electric Orange"
+              name="Nude Gold"
               role="CTAs / Accents"
             />
             <Swatch hex="#F7F7F7" name="Warm White" role="Backgrounds" />
             <Swatch hex="#333333" name="Dark Gray" role="Body Text" />
             <Swatch hex="#0F1419" name="Dark Mode BG" role="Dark Backgrounds" />
-            <Swatch hex="#C49A5E" name="Orange Hover" role="Hover State" />
+            <Swatch hex="#C49A5E" name="Gold Hover" role="Hover State" />
           </div>
         </section>
 
@@ -335,12 +335,11 @@ export default function BrandKit() {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-500 font-bold mt-0.5">✓</span>
-                  Maintain minimum clear space equal to the icon width on all
-                  sides
+                  Keep clear space of a quarter of the N height on every side
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-500 font-bold mt-0.5">✓</span>
-                  Use the footer (white) version on dark backgrounds
+                  Use the white-name version on dark backgrounds
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-500 font-bold mt-0.5">✓</span>
@@ -348,7 +347,7 @@ export default function BrandKit() {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-500 font-bold mt-0.5">✓</span>
-                  Use the badge version for social media profile photos
+                  Use the round N on navy for social media profile photos
                 </li>
               </ul>
             </div>
@@ -366,11 +365,11 @@ export default function BrandKit() {
               <ul className="space-y-3 text-sm text-[#333333] dark:text-gray-300">
                 <li className="flex items-start gap-2">
                   <span className="text-red-500 font-bold mt-0.5">✕</span>
-                  Change the font or letter spacing of NEEDMO or CONSULT
+                  Change the font, letter spacing or capitals of needmo CONSULT
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-red-500 font-bold mt-0.5">✕</span>
-                  Use the light version on dark or busy backgrounds
+                  Put the navy-name version on dark or busy backgrounds
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-red-500 font-bold mt-0.5">✕</span>
@@ -378,11 +377,11 @@ export default function BrandKit() {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-red-500 font-bold mt-0.5">✕</span>
-                  Change the orange (#D4AF7A) accent icon to any other color
+                  Change the shape, angle or gold of the N
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-red-500 font-bold mt-0.5">✕</span>
-                  Use the monogram icon alone without the wordmark in marketing
+                  Put the gold N on gold, orange or yellow backgrounds
                 </li>
               </ul>
             </div>
@@ -395,7 +394,7 @@ export default function BrandKit() {
             Favicon &amp; App Icon
           </h2>
           <p className="text-sm text-gray-500 dark:text-gray-400 mb-8">
-            The NM monogram icon is used for browser favicons and app icons.
+            The gold N on navy is used for browser tabs and app icons.
           </p>
           <div className="flex flex-wrap gap-8 items-end">
             {[16, 32, 48, 64, 96, 128].map((size) => (

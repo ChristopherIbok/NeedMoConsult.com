@@ -80,7 +80,7 @@ export default function VideoPlayer({
   const aspectClass = orientation === "vertical" ? "aspect-[9/16]" : "aspect-[16/9]";
 
   return (
-    <div className={`relative w-full overflow-hidden rounded-xl bg-gray-900 ${aspectClass} max-h-[75vh]`}>
+    <div className={`relative w-full overflow-hidden rounded-xl bg-neutral-900 ${aspectClass} max-h-[75vh]`}>
       {!playing ? (
         <>
           {thumbnailSrc && (
@@ -107,7 +107,7 @@ export default function VideoPlayer({
         </>
       ) : (
         <>
-          {!loaded && <div className="absolute inset-0 bg-gray-900 transition-opacity duration-300" />}
+          {!loaded && <div className="absolute inset-0 bg-neutral-900 transition-opacity duration-300" />}
           {type === "self" ? (
             <video
               ref={videoRef}

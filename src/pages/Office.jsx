@@ -17,7 +17,7 @@ const TEAM_MEMBERS = [
 ];
 
 const STATUS_COLORS = {
-  todo: "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300",
+  todo: "bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300",
   in_progress: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300",
   review: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300",
   done: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300",
@@ -31,7 +31,7 @@ const STATUS_LABELS = {
 };
 
 const PRIORITY_COLORS = {
-  low: "text-gray-400",
+  low: "text-neutral-400",
   medium: "text-blue-500",
   high: "text-orange-500",
   urgent: "text-red-500",
@@ -51,18 +51,18 @@ function ProjectProgress({ projects, tasks, selectedProject }) {
     : Math.round((tasks.filter(t => t.status === "done").length / Math.max(tasks.length, 1)) * 100);
 
   return (
-    <div className="mb-6 bg-white dark:bg-[#1A2332] rounded-xl p-4 border border-gray-100 dark:border-white/10">
+    <div className="mb-6 bg-white dark:bg-[#161616] rounded-xl p-4 border border-neutral-100 dark:border-white/10">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-sm font-medium text-[#1A2332] dark:text-white">Task Progress</span>
+        <span className="text-sm font-medium text-[#161616] dark:text-white">Task Progress</span>
         <span className="text-sm font-bold text-[#D4AF7A]">{currentProgress}%</span>
       </div>
-      <div className="h-2 bg-gray-100 dark:bg-white/10 rounded-full overflow-hidden">
+      <div className="h-2 bg-neutral-100 dark:bg-white/10 rounded-full overflow-hidden">
         <div 
           className="h-full bg-gradient-to-r from-[#D4AF7A] to-green-500 rounded-full transition-all duration-500"
           style={{ width: `${currentProgress}%` }}
         />
       </div>
-      <div className="flex justify-between mt-2 text-xs text-gray-400">
+      <div className="flex justify-between mt-2 text-xs text-neutral-400">
         <span>{tasks.filter(t => t.status === "done").length} completed</span>
         <span>{tasks.filter(t => t.status !== "done").length} remaining</span>
       </div>
@@ -87,12 +87,12 @@ function KanbanBoard({ projects, tasks, onUpdateTask, onDeleteTask, currentUser,
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <div className={`w-2 h-2 rounded-full ${
-                  status === "todo" ? "bg-gray-400" :
+                  status === "todo" ? "bg-neutral-400" :
                   status === "in_progress" ? "bg-blue-500" :
                   status === "review" ? "bg-amber-500" : "bg-green-500"
                 }`} />
-                <h3 className="text-sm font-semibold text-[#1A2332] dark:text-white">{STATUS_LABELS[status]}</h3>
-                <span className="text-xs text-gray-400 bg-gray-100 dark:bg-white/10 px-2 py-0.5 rounded-full">{columnTasks.length}</span>
+                <h3 className="text-sm font-semibold text-[#161616] dark:text-white">{STATUS_LABELS[status]}</h3>
+                <span className="text-xs text-neutral-400 bg-neutral-100 dark:bg-white/10 px-2 py-0.5 rounded-full">{columnTasks.length}</span>
               </div>
             </div>
             <div className="space-y-3">
@@ -108,7 +108,7 @@ function KanbanBoard({ projects, tasks, onUpdateTask, onDeleteTask, currentUser,
                 />
               ))}
               {columnTasks.length === 0 && (
-                <div className="text-center py-8 text-gray-400 text-sm">
+                <div className="text-center py-8 text-neutral-400 text-sm">
                   No tasks
                 </div>
               )}
@@ -145,7 +145,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
 
   return (
     <div 
-      className={`bg-white dark:bg-[#1A2332] rounded-xl p-4 border shadow-sm hover:shadow-md transition-all group ${task.status === "done" ? "opacity-60" : ""}`}
+      className={`bg-white dark:bg-[#161616] rounded-xl p-4 border shadow-sm hover:shadow-md transition-all group ${task.status === "done" ? "opacity-60" : ""}`}
     >
       <div className="flex items-start gap-3 mb-2">
         <button
@@ -153,7 +153,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
           className={`mt-0.5 flex-shrink-0 w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all ${
             task.status === "done"
               ? "bg-green-500 border-green-500"
-              : "border-gray-300 dark:border-gray-600 hover:border-[#D4AF7A]"
+              : "border-neutral-300 dark:border-neutral-600 hover:border-[#D4AF7A]"
           }`}
         >
           {task.status === "done" && <CheckCircle className="w-3 h-3 text-white" />}
@@ -166,12 +166,12 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
               onBlur={saveTitle}
               onKeyDown={e => e.key === "Enter" && saveTitle()}
               autoFocus
-              className="w-full bg-transparent border-b border-[#D4AF7A] text-sm font-medium text-[#1A2332] dark:text-white outline-none"
+              className="w-full bg-transparent border-b border-[#D4AF7A] text-sm font-medium text-[#161616] dark:text-white outline-none"
             />
           ) : (
             <h4
               onClick={() => setIsEditing(true)}
-              className={`text-sm font-medium text-[#1A2332] dark:text-white cursor-pointer hover:text-[#D4AF7A] ${task.status === "done" ? "line-through" : ""}`}
+              className={`text-sm font-medium text-[#161616] dark:text-white cursor-pointer hover:text-[#D4AF7A] ${task.status === "done" ? "line-through" : ""}`}
             >
               {task.title}
             </h4>
@@ -180,33 +180,33 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
         <div className="relative">
           <button
             onClick={() => setShowMenu(!showMenu)}
-            className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-gray-100 dark:hover:bg-white/10 rounded"
+            className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-neutral-100 dark:hover:bg-white/10 rounded"
           >
-            <MoreVertical className="w-4 h-4 text-gray-400" />
+            <MoreVertical className="w-4 h-4 text-neutral-400" />
           </button>
           {showMenu && (
-            <div className="absolute right-0 top-8 bg-white dark:bg-[#0F1824] rounded-xl shadow-xl border border-gray-100 dark:border-white/10 py-1 z-10 w-36">
+            <div className="absolute right-0 top-8 bg-white dark:bg-[#111112] rounded-xl shadow-xl border border-neutral-100 dark:border-white/10 py-1 z-10 w-36">
               <button
                 onClick={() => { toggleDone(); setShowMenu(false); }}
-                className="w-full px-3 py-2 text-left text-xs text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5"
+                className="w-full px-3 py-2 text-left text-xs text-neutral-600 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-white/5"
               >
                 {task.status === "done" ? "Mark Incomplete" : "Mark Done"}
               </button>
               <button
                 onClick={() => { cycleStatus(); setShowMenu(false); }}
-                className="w-full px-3 py-2 text-left text-xs text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5"
+                className="w-full px-3 py-2 text-left text-xs text-neutral-600 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-white/5"
               >
                 Move Next →
               </button>
               <button
                 onClick={() => { setIsEditing(true); setShowMenu(false); }}
-                className="w-full px-3 py-2 text-left text-xs text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5"
+                className="w-full px-3 py-2 text-left text-xs text-neutral-600 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-white/5"
               >
                 Edit Title
               </button>
               <button
                 onClick={() => { setShowMenu(false); }}
-                className="w-full px-3 py-2 text-left text-xs text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5"
+                className="w-full px-3 py-2 text-left text-xs text-neutral-600 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-white/5"
               >
                 View Details
               </button>
@@ -235,7 +235,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
           ) : null}
         </div>
         {task.due_date && (
-          <span className="text-xs text-gray-400 flex items-center gap-1">
+          <span className="text-xs text-neutral-400 flex items-center gap-1">
             <Calendar className="w-3 h-3" />
             {task.due_date}
           </span>
@@ -243,8 +243,8 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
       </div>
       
       {task.assignee && (
-        <div className="mt-2 pt-2 border-t border-gray-100 dark:border-white/5">
-          <span className="text-xs text-gray-400 flex items-center gap-1">
+        <div className="mt-2 pt-2 border-t border-neutral-100 dark:border-white/5">
+          <span className="text-xs text-neutral-400 flex items-center gap-1">
             <User className="w-3 h-3" />
             {task.assignee}
           </span>
@@ -252,14 +252,14 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
       )}
       
       {/* Task Details Preview */}
-      <div className="mt-2 pt-2 border-t border-gray-100 dark:border-white/5 space-y-1">
+      <div className="mt-2 pt-2 border-t border-neutral-100 dark:border-white/5 space-y-1">
         {task.description && (
-          <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-2">{task.description}</p>
+          <p className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-2">{task.description}</p>
         )}
       </div>
       
       {/* Quick Actions - Current as text, next as button, others as clickable text */}
-      <div className="mt-3 pt-2 border-t border-gray-100 dark:border-white/5 flex items-center gap-2 flex-wrap">
+      <div className="mt-3 pt-2 border-t border-neutral-100 dark:border-white/5 flex items-center gap-2 flex-wrap">
         {/* Current status - shown as text */}
         <span className="text-xs text-[#D4AF7A] font-medium">
           {STATUS_LABELS[task.status]}
@@ -269,7 +269,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
         {task.status !== "todo" && (
           <button
             onClick={(e) => { e.stopPropagation(); onUpdate(task.id, { status: "todo" }); }}
-            className="text-xs text-gray-400 hover:text-[#D4AF7A] underline"
+            className="text-xs text-neutral-400 hover:text-[#D4AF7A] underline"
           >
             To Do
           </button>
@@ -277,7 +277,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
         {task.status !== "in_progress" && (
           <button
             onClick={(e) => { e.stopPropagation(); onUpdate(task.id, { status: "in_progress" }); }}
-            className="text-xs text-gray-400 hover:text-[#D4AF7A] underline"
+            className="text-xs text-neutral-400 hover:text-[#D4AF7A] underline"
           >
             In Progress
           </button>
@@ -285,7 +285,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
         {task.status !== "review" && (
           <button
             onClick={(e) => { e.stopPropagation(); onUpdate(task.id, { status: "review" }); }}
-            className="text-xs text-gray-400 hover:text-[#D4AF7A] underline"
+            className="text-xs text-neutral-400 hover:text-[#D4AF7A] underline"
           >
             Review
           </button>
@@ -293,7 +293,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
         {task.status !== "done" && (
           <button
             onClick={(e) => { e.stopPropagation(); onUpdate(task.id, { status: "done" }); }}
-            className="text-xs text-gray-400 hover:text-[#D4AF7A] underline"
+            className="text-xs text-neutral-400 hover:text-[#D4AF7A] underline"
           >
             Done
           </button>
@@ -303,7 +303,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
         {task.status === "todo" && (
           <button
             onClick={(e) => { e.stopPropagation(); onUpdate(task.id, { status: "in_progress" }); }}
-            className="ml-auto px-2 py-1 text-xs bg-[#D4AF7A] text-[#1A2332] rounded hover:bg-[#C49A5E]"
+            className="ml-auto px-2 py-1 text-xs bg-[#D4AF7A] text-[#161616] rounded hover:bg-[#C49A5E]"
           >
             → In Progress
           </button>
@@ -319,7 +319,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
         {task.status === "review" && (
           <button
             onClick={(e) => { e.stopPropagation(); onUpdate(task.id, { status: "done" }); }}
-            className="ml-auto px-2 py-1 text-xs bg-[#1A2332] text-white rounded hover:bg-[#2A3342]"
+            className="ml-auto px-2 py-1 text-xs bg-[#161616] text-white rounded hover:bg-[#2A2A2C]"
           >
             → Done
           </button>
@@ -728,13 +728,13 @@ export default function Office() {
   const unreadContacts = contacts.filter(c => !c.is_read).length;
 
   return (
-    <div className="min-h-screen bg-[#F2F2F0] dark:bg-[#0F1419]">
+    <div className="min-h-screen bg-[#F2F2F0] dark:bg-[#0E0E0F]">
       {/* Header Nav */}
-      <header className="bg-[#1A2332] border-b border-white/10 px-4 md:px-6 py-3 md:py-4">
+      <header className="bg-[#161616] border-b border-white/10 px-4 md:px-6 py-3 md:py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#D4AF7A] to-[#C49A5E] flex items-center justify-center">
-              <Briefcase className="w-4 h-4 text-[#1A2332]" />
+              <Briefcase className="w-4 h-4 text-[#161616]" />
             </div>
             <span className="text-white font-bold text-lg hidden sm:block">NEEDMO Office</span>
           </div>
@@ -759,7 +759,7 @@ export default function Office() {
               onClick={() => setTab(item.id)}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1 ${
                 tab === item.id
-                  ? "bg-[#D4AF7A] text-[#1A2332]"
+                  ? "bg-[#D4AF7A] text-[#161616]"
                   : "text-white/60 hover:text-white hover:bg-white/10"
               }`}
             >
@@ -774,13 +774,13 @@ export default function Office() {
             <button
               onClick={() => setEmailMenuOpen(!emailMenuOpen)}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1 ${
-                (tab === "compose" || tab === "welcome") ? "bg-[#D4AF7A] text-[#1A2332]" : "text-white/60 hover:text-white hover:bg-white/10"
+                (tab === "compose" || tab === "welcome") ? "bg-[#D4AF7A] text-[#161616]" : "text-white/60 hover:text-white hover:bg-white/10"
               }`}
             >
               Email ▾
             </button>
             {emailMenuOpen && (
-              <div className="absolute top-full mt-1 right-0 bg-[#1A2332] border border-white/10 rounded-lg shadow-xl py-1 min-w-[150px] z-50">
+              <div className="absolute top-full mt-1 right-0 bg-[#161616] border border-white/10 rounded-lg shadow-xl py-1 min-w-[150px] z-50">
                 <button
                   onClick={() => { setTab("compose"); setEmailMenuOpen(false); }}
                   className="w-full px-4 py-2 text-left text-sm text-white/60 hover:text-white hover:bg-white/5"
@@ -815,7 +815,7 @@ export default function Office() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#1A2332] border-b border-white/10 px-4 py-4 space-y-2">
+        <div className="md:hidden bg-[#161616] border-b border-white/10 px-4 py-4 space-y-2">
           <div className="flex flex-col gap-2">
             {[
               { id: "projects", label: "Projects & Tasks" },
@@ -826,7 +826,7 @@ export default function Office() {
                 onClick={() => { setTab(item.id); setMobileMenuOpen(false); }}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-all text-left ${
                   tab === item.id
-                    ? "bg-[#D4AF7A] text-[#1A2332]"
+                    ? "bg-[#D4AF7A] text-[#161616]"
                     : "text-white/60 hover:text-white hover:bg-white/10"
                 }`}
               >
@@ -837,7 +837,7 @@ export default function Office() {
             <button
               onClick={() => { setTab("compose"); setMobileMenuOpen(false); }}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all text-left ${
-                tab === "compose" ? "bg-[#D4AF7A] text-[#1A2332]" : "text-white/60 hover:text-white hover:bg-white/10"
+                tab === "compose" ? "bg-[#D4AF7A] text-[#161616]" : "text-white/60 hover:text-white hover:bg-white/10"
               }`}
             >
               Newsletter
@@ -845,7 +845,7 @@ export default function Office() {
             <button
               onClick={() => { setTab("welcome"); setMobileMenuOpen(false); }}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all text-left ${
-                tab === "welcome" ? "bg-[#D4AF7A] text-[#1A2332]" : "text-white/60 hover:text-white hover:bg-white/10"
+                tab === "welcome" ? "bg-[#D4AF7A] text-[#161616]" : "text-white/60 hover:text-white hover:bg-white/10"
               }`}
             >
               Welcome Email
@@ -853,7 +853,7 @@ export default function Office() {
             <button
               onClick={() => { setTab("meetings"); setMobileMenuOpen(false); }}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all text-left flex items-center gap-2 ${
-                tab === "meetings" ? "bg-[#D4AF7A] text-[#1A2332]" : "text-white/60 hover:text-white hover:bg-white/10"
+                tab === "meetings" ? "bg-[#D4AF7A] text-[#161616]" : "text-white/60 hover:text-white hover:bg-white/10"
               }`}
             >
               <Video className="w-4 h-4" />
@@ -892,8 +892,8 @@ export default function Office() {
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                   <div>
-                    <h1 className="text-xl sm:text-2xl font-bold text-[#1A2332] dark:text-white">Projects & Tasks</h1>
-                    <p className="text-gray-500 text-sm mt-1">{projects.length} projects · {tasks.filter(t => t.status !== "done").length} active tasks</p>
+                    <h1 className="text-xl sm:text-2xl font-bold text-[#161616] dark:text-white">Projects & Tasks</h1>
+                    <p className="text-neutral-500 text-sm mt-1">{projects.length} projects · {tasks.filter(t => t.status !== "done").length} active tasks</p>
                   </div>
                   <div className="flex gap-2 sm:gap-3">
                     <button
@@ -907,14 +907,14 @@ export default function Office() {
                         }
                         setShowNewTask(true);
                       }}
-                      className="flex items-center gap-2 px-4 py-2 border border-[#1A2332]/20 dark:border-white/20 rounded-xl text-sm font-medium text-[#1A2332] dark:text-white hover:bg-white dark:hover:bg-white/5 transition-colors"
+                      className="flex items-center gap-2 px-4 py-2 border border-[#161616]/20 dark:border-white/20 rounded-xl text-sm font-medium text-[#161616] dark:text-white hover:bg-white dark:hover:bg-white/5 transition-colors"
                     >
                       <CheckSquare className="w-4 h-4" />
                       Add Task
                     </button>
                     <button
                       onClick={() => setShowNewProject(true)}
-                      className="flex items-center gap-2 px-6 py-2 bg-[#1A2332] hover:bg-[#2A3342] text-white rounded-xl text-sm font-bold transition-colors"
+                      className="flex items-center gap-2 px-6 py-2 bg-[#161616] hover:bg-[#2A2A2C] text-white rounded-xl text-sm font-bold transition-colors"
                     >
                       <Plus className="w-4 h-4" />
                       New Project
@@ -926,7 +926,7 @@ export default function Office() {
                 {projects.length > 0 && (
                   <div className="mb-4 flex items-center gap-3 overflow-x-auto pb-2">
                     {projects.map(p => (
-                      <div key={p.id} className="flex items-center gap-2 px-4 py-2 bg-[#1A2332] text-white rounded-lg flex-shrink-0">
+                      <div key={p.id} className="flex items-center gap-2 px-4 py-2 bg-[#161616] text-white rounded-lg flex-shrink-0">
                         <input
                           value={p.name}
                           onChange={(e) => {
@@ -990,35 +990,35 @@ export default function Office() {
                         animate={{ scale: 1, opacity: 1 }}
                         exit={{ scale: 0.95, opacity: 0 }}
                         onClick={e => e.stopPropagation()}
-                        className="bg-white dark:bg-[#1A2332] rounded-2xl p-6 w-full max-w-md border border-gray-100 dark:border-white/10"
+                        className="bg-white dark:bg-[#161616] rounded-2xl p-6 w-full max-w-md border border-neutral-100 dark:border-white/10"
                       >
-                        <h3 className="text-lg font-bold text-[#1A2332] dark:text-white mb-4">New Project</h3>
+                        <h3 className="text-lg font-bold text-[#161616] dark:text-white mb-4">New Project</h3>
                         <div className="space-y-4">
                           <div>
-                            <label className="block text-xs font-semibold text-gray-400 mb-1">Project Name *</label>
+                            <label className="block text-xs font-semibold text-neutral-400 mb-1">Project Name *</label>
                             <input
                               value={newProject.name}
                               onChange={e => setNewProject({ ...newProject, name: e.target.value })}
                               placeholder="Client Website Redesign"
-                              className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#1A2332] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                              className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
                             />
                           </div>
                           <div>
-                            <label className="block text-xs font-semibold text-gray-400 mb-1">Client</label>
+                            <label className="block text-xs font-semibold text-neutral-400 mb-1">Client</label>
                             <input
                               value={newProject.client}
                               onChange={e => setNewProject({ ...newProject, client: e.target.value })}
                               placeholder="Client Name"
-                              className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#1A2332] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                              className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
                             />
                           </div>
                           <div className="grid grid-cols-2 gap-3">
                             <div>
-                              <label className="block text-xs font-semibold text-gray-400 mb-1">Priority</label>
+                              <label className="block text-xs font-semibold text-neutral-400 mb-1">Priority</label>
                               <select
                                 value={newProject.priority}
                                 onChange={e => setNewProject({ ...newProject, priority: e.target.value })}
-                                className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#1A2332] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                                className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
                               >
                                 <option value="low">Low</option>
                                 <option value="medium">Medium</option>
@@ -1027,36 +1027,36 @@ export default function Office() {
                               </select>
                             </div>
                             <div>
-                              <label className="block text-xs font-semibold text-gray-400 mb-1">Due Date</label>
+                              <label className="block text-xs font-semibold text-neutral-400 mb-1">Due Date</label>
                               <input
                                 type="date"
                                 value={newProject.due_date}
                                 onChange={e => setNewProject({ ...newProject, due_date: e.target.value })}
-                                className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#1A2332] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                                className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
                               />
                             </div>
                           </div>
                           <div>
-                            <label className="block text-xs font-semibold text-gray-400 mb-1">Budget</label>
+                            <label className="block text-xs font-semibold text-neutral-400 mb-1">Budget</label>
                             <input
                               value={newProject.budget}
                               onChange={e => setNewProject({ ...newProject, budget: e.target.value })}
                               placeholder="₦500,000"
-                              className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#1A2332] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                              className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
                             />
                           </div>
                         </div>
                         <div className="flex gap-3 mt-6">
                           <button
                             onClick={() => setShowNewProject(false)}
-                            className="flex-1 px-4 py-2 border border-gray-200 dark:border-white/10 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5"
+                            className="flex-1 px-4 py-2 border border-neutral-200 dark:border-white/10 rounded-xl text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-white/5"
                           >
                             Cancel
                           </button>
                           <button
                             onClick={createProject}
                             disabled={!newProject.name.trim()}
-                            className="flex-1 px-4 py-2 bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#1A2332] font-bold rounded-xl text-sm transition-colors disabled:opacity-50"
+                            className="flex-1 px-4 py-2 bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#161616] font-bold rounded-xl text-sm transition-colors disabled:opacity-50"
                           >
                             Create Project
                           </button>
@@ -1081,16 +1081,16 @@ export default function Office() {
                         animate={{ scale: 1, opacity: 1 }}
                         exit={{ scale: 0.95, opacity: 0 }}
                         onClick={e => e.stopPropagation()}
-                        className="bg-white dark:bg-[#1A2332] rounded-2xl p-6 w-full max-w-md border border-gray-100 dark:border-white/10"
+                        className="bg-white dark:bg-[#161616] rounded-2xl p-6 w-full max-w-md border border-neutral-100 dark:border-white/10"
                       >
-                        <h3 className="text-lg font-bold text-[#1A2332] dark:text-white mb-4">New Task</h3>
+                        <h3 className="text-lg font-bold text-[#161616] dark:text-white mb-4">New Task</h3>
                         <div className="space-y-4">
                           <div>
-                            <label className="block text-xs font-semibold text-gray-400 mb-1">Project *</label>
+                            <label className="block text-xs font-semibold text-neutral-400 mb-1">Project *</label>
                             <select
                               value={selectedProject || ""}
                               onChange={e => setSelectedProject(Number(e.target.value))}
-                              className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#1A2332] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                              className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
                             >
                               <option value="">Select Project</option>
                               {projects.map(p => (
@@ -1099,21 +1099,21 @@ export default function Office() {
                             </select>
                           </div>
                           <div>
-                            <label className="block text-xs font-semibold text-gray-400 mb-1">Task Title *</label>
+                            <label className="block text-xs font-semibold text-neutral-400 mb-1">Task Title *</label>
                             <input
                               value={newTask.title}
                               onChange={e => setNewTask({ ...newTask, title: e.target.value })}
                               placeholder="Design homepage mockups"
-                              className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#1A2332] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                              className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
                             />
                           </div>
                           <div className="grid grid-cols-2 gap-3">
                             <div>
-                              <label className="block text-xs font-semibold text-gray-400 mb-1">Status</label>
+                              <label className="block text-xs font-semibold text-neutral-400 mb-1">Status</label>
                               <select
                                 value={newTask.status}
                                 onChange={e => setNewTask({ ...newTask, status: e.target.value })}
-                                className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#1A2332] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                                className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
                               >
                                 <option value="todo">To Do</option>
                                 <option value="in_progress">In Progress</option>
@@ -1122,11 +1122,11 @@ export default function Office() {
                               </select>
                             </div>
                             <div>
-                              <label className="block text-xs font-semibold text-gray-400 mb-1">Priority</label>
+                              <label className="block text-xs font-semibold text-neutral-400 mb-1">Priority</label>
                               <select
                                 value={newTask.priority}
                                 onChange={e => setNewTask({ ...newTask, priority: e.target.value })}
-                                className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#1A2332] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                                className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
                               >
                                 <option value="low">Low</option>
                                 <option value="medium">Medium</option>
@@ -1137,21 +1137,21 @@ export default function Office() {
                           </div>
                           <div className="grid grid-cols-2 gap-3">
                             <div>
-                              <label className="block text-xs font-semibold text-gray-400 mb-1">Assignee</label>
+                              <label className="block text-xs font-semibold text-neutral-400 mb-1">Assignee</label>
                               <input
                                 value={newTask.assignee}
                                 onChange={e => setNewTask({ ...newTask, assignee: e.target.value })}
                                 placeholder="Team Member"
-                                className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#1A2332] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                                className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
                               />
                             </div>
                             <div>
-                              <label className="block text-xs font-semibold text-gray-400 mb-1">Due Date</label>
+                              <label className="block text-xs font-semibold text-neutral-400 mb-1">Due Date</label>
                               <input
                                 type="date"
                                 value={newTask.due_date}
                                 onChange={e => setNewTask({ ...newTask, due_date: e.target.value })}
-                                className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#1A2332] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                                className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
                               />
                             </div>
                           </div>
@@ -1159,14 +1159,14 @@ export default function Office() {
                         <div className="flex gap-3 mt-6">
                           <button
                             onClick={() => setShowNewTask(false)}
-                            className="flex-1 px-4 py-2 border border-gray-200 dark:border-white/10 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5"
+                            className="flex-1 px-4 py-2 border border-neutral-200 dark:border-white/10 rounded-xl text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-white/5"
                           >
                             Cancel
                           </button>
                           <button
                             onClick={createTask}
                             disabled={!newTask.title.trim() || !selectedProject}
-                            className="flex-1 px-4 py-2 bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#1A2332] font-bold rounded-xl text-sm transition-colors disabled:opacity-50"
+                            className="flex-1 px-4 py-2 bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#161616] font-bold rounded-xl text-sm transition-colors disabled:opacity-50"
                           >
                             Create Task
                           </button>
@@ -1191,36 +1191,36 @@ export default function Office() {
                         animate={{ scale: 1, opacity: 1 }}
                         exit={{ scale: 0.95, opacity: 0 }}
                         onClick={e => e.stopPropagation()}
-                        className="bg-white dark:bg-[#1A2332] rounded-2xl p-6 w-full max-w-2xl border border-gray-100 dark:border-white/10 max-h-[90vh] overflow-y-auto"
+                        className="bg-white dark:bg-[#161616] rounded-2xl p-6 w-full max-w-2xl border border-neutral-100 dark:border-white/10 max-h-[90vh] overflow-y-auto"
                       >
                         <div className="flex items-center justify-between mb-4">
-                          <h3 className="text-lg font-bold text-[#1A2332] dark:text-white">Task Details</h3>
-                          <button onClick={() => setTaskDetail(null)} className="text-gray-400 hover:text-gray-600">
+                          <h3 className="text-lg font-bold text-[#161616] dark:text-white">Task Details</h3>
+                          <button onClick={() => setTaskDetail(null)} className="text-neutral-400 hover:text-neutral-600">
                             <X className="w-5 h-5" />
                           </button>
                         </div>
                         
                         {/* Title */}
                         <div className="mb-4">
-                          <label className="block text-xs font-semibold text-gray-400 mb-1">Title</label>
-                          <p className="text-[#1A2332] dark:text-white font-medium">{taskDetail.title}</p>
+                          <label className="block text-xs font-semibold text-neutral-400 mb-1">Title</label>
+                          <p className="text-[#161616] dark:text-white font-medium">{taskDetail.title}</p>
                         </div>
 
                         {/* Description */}
                         <div className="mb-4">
-                          <label className="block text-xs font-semibold text-gray-400 mb-1">Description</label>
+                          <label className="block text-xs font-semibold text-neutral-400 mb-1">Description</label>
                           <textarea
                             value={taskDescription}
                             onChange={e => setTaskDescription(e.target.value)}
                             placeholder="Add a description..."
                             rows={3}
-                            className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#1A2332] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                            className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
                           />
                         </div>
 
                         {/* Links */}
                         <div className="mb-4">
-                          <label className="block text-xs font-semibold text-gray-400 mb-1 flex items-center gap-1">
+                          <label className="block text-xs font-semibold text-neutral-400 mb-1 flex items-center gap-1">
                             <Link2 className="w-3 h-3" /> Links (one per line)
                           </label>
                           <textarea
@@ -1228,13 +1228,13 @@ export default function Office() {
                             onChange={e => setTaskLinks(e.target.value)}
                             placeholder="https://example.com&#10;https://docs.com"
                             rows={2}
-                            className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#1A2332] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                            className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
                           />
                         </div>
 
                         {/* Images */}
                         <div className="mb-4">
-                          <label className="block text-xs font-semibold text-gray-400 mb-1 flex items-center gap-1">
+                          <label className="block text-xs font-semibold text-neutral-400 mb-1 flex items-center gap-1">
                             <Image className="w-3 h-3" /> Image URLs (one per line)
                           </label>
                           <textarea
@@ -1242,7 +1242,7 @@ export default function Office() {
                             onChange={e => setTaskImages(e.target.value)}
                             placeholder="https://example.com/image.jpg"
                             rows={2}
-                            className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#1A2332] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                            className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
                           />
                           {taskImages && (
                             <div className="mt-2 flex gap-2 flex-wrap">
@@ -1262,29 +1262,29 @@ export default function Office() {
                         {/* Save Button */}
                         <button
                           onClick={saveTaskDetails}
-                          className="w-full px-4 py-2 bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#1A2332] font-bold rounded-xl text-sm transition-colors mb-6"
+                          className="w-full px-4 py-2 bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#161616] font-bold rounded-xl text-sm transition-colors mb-6"
                         >
                           Save Details
                         </button>
 
                         {/* Comments Section */}
-                        <div className="border-t border-gray-100 dark:border-white/10 pt-4">
-                          <h4 className="text-sm font-semibold text-[#1A2332] dark:text-white mb-3 flex items-center gap-2">
+                        <div className="border-t border-neutral-100 dark:border-white/10 pt-4">
+                          <h4 className="text-sm font-semibold text-[#161616] dark:text-white mb-3 flex items-center gap-2">
                             <MessageSquare className="w-4 h-4" /> Comments
                           </h4>
                           
                           {/* Comment List */}
                           <div className="space-y-3 mb-4 max-h-48 overflow-y-auto">
                             {loadingComments ? (
-                              <p className="text-gray-400 text-sm">Loading...</p>
+                              <p className="text-neutral-400 text-sm">Loading...</p>
                             ) : taskComments.length === 0 ? (
-                              <p className="text-gray-400 text-sm">No comments yet</p>
+                              <p className="text-neutral-400 text-sm">No comments yet</p>
                             ) : (
                               taskComments.map(comment => (
-                                <div key={comment.id} className="bg-gray-50 dark:bg-white/5 rounded-lg p-3">
+                                <div key={comment.id} className="bg-neutral-50 dark:bg-white/5 rounded-lg p-3">
                                   <p className="text-xs text-[#D4AF7A] font-medium">{comment.author}</p>
-                                  <p className="text-sm text-[#1A2332] dark:text-white">{comment.content}</p>
-                                  <p className="text-xs text-gray-400 mt-1">{new Date(comment.created_at).toLocaleString()}</p>
+                                  <p className="text-sm text-[#161616] dark:text-white">{comment.content}</p>
+                                  <p className="text-xs text-neutral-400 mt-1">{new Date(comment.created_at).toLocaleString()}</p>
                                 </div>
                               ))
                             )}
@@ -1296,13 +1296,13 @@ export default function Office() {
                               value={newComment}
                               onChange={e => setNewComment(e.target.value)}
                               placeholder="Add a comment..."
-                              className="flex-1 bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2 text-sm text-[#1A2332] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                              className="flex-1 bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
                               onKeyDown={e => e.key === "Enter" && addComment()}
                             />
                             <button
                               onClick={addComment}
                               disabled={!newComment.trim()}
-                              className="px-4 py-2 bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#1A2332] font-bold rounded-xl text-sm transition-colors disabled:opacity-50"
+                              className="px-4 py-2 bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#161616] font-bold rounded-xl text-sm transition-colors disabled:opacity-50"
                             >
                               Send
                             </button>
@@ -1340,12 +1340,12 @@ export default function Office() {
                   </div>
                 ) : projects.length === 0 ? (
                   <div className="text-center py-20">
-                    <FolderKanban className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                    <h3 className="text-lg font-semibold text-[#1A2332] dark:text-white mb-2">No projects yet</h3>
-                    <p className="text-gray-400 text-sm mb-6">Create your first project to start tracking tasks</p>
+                    <FolderKanban className="w-12 h-12 text-neutral-300 mx-auto mb-4" />
+                    <h3 className="text-lg font-semibold text-[#161616] dark:text-white mb-2">No projects yet</h3>
+                    <p className="text-neutral-400 text-sm mb-6">Create your first project to start tracking tasks</p>
                     <button
                       onClick={() => setShowNewProject(true)}
-                      className="px-6 py-3 bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#1A2332] font-bold rounded-xl text-sm transition-colors"
+                      className="px-6 py-3 bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#161616] font-bold rounded-xl text-sm transition-colors"
                     >
                       Create First Project
                     </button>
@@ -1358,14 +1358,14 @@ export default function Office() {
                           <select
                             value={selectedProject || ""}
                             onChange={(e) => setSelectedProject(Number(e.target.value))}
-                            className="bg-white dark:bg-[#1A2332] border border-gray-200 dark:border-white/20 rounded-lg px-3 py-2 text-sm font-medium text-[#1A2332] dark:text-white"
+                            className="bg-white dark:bg-[#161616] border border-neutral-200 dark:border-white/20 rounded-lg px-3 py-2 text-sm font-medium text-[#161616] dark:text-white"
                           >
                             <option value="">All Projects</option>
                             {projects.map(p => (
                               <option key={p.id} value={p.id}>{p.name}</option>
                             ))}
                           </select>
-                          <span className="text-xs text-gray-400">
+                          <span className="text-xs text-neutral-400">
                             {selectedProject 
                               ? `${tasks.filter(t => t.project_id === selectedProject && t.status !== "done").length} active, ${tasks.filter(t => t.project_id === selectedProject && t.status === "done").length} done`
                               : `${tasks.filter(t => t.status !== "done").length} active, ${tasks.filter(t => t.status === "done").length} done`
@@ -1373,9 +1373,9 @@ export default function Office() {
                           </span>
                         </div>
 
-                        <div className="bg-white dark:bg-[#1A2332] rounded-lg border border-gray-200 dark:border-white/10 overflow-hidden">
+                        <div className="bg-white dark:bg-[#161616] rounded-lg border border-neutral-200 dark:border-white/10 overflow-hidden">
                           <table className="w-full border-collapse text-xs">
-                            <thead className="bg-[#1A2332] dark:bg-black/40">
+                            <thead className="bg-[#161616] dark:bg-black/40">
                               <tr>
                                 <th className="text-left px-2 py-1.5 text-[10px] font-semibold text-white border-r border-white/20 w-6"></th>
                                 <th className="text-left px-2 py-1.5 text-[10px] font-semibold text-white border-r border-white/20">Project</th>
@@ -1392,38 +1392,38 @@ export default function Office() {
                                 .filter(t => !selectedProject || t.project_id === selectedProject)
                                 .filter(t => t.status !== "done")
                                 .map((task, idx) => {
-                                const rowBg = task.status === "todo" ? "bg-white dark:bg-[#1A2332]" : task.status === "in_progress" ? "bg-blue-50 dark:bg-blue-900/20" : task.status === "review" ? "bg-amber-50 dark:bg-amber-900/20" : "bg-green-50 dark:bg-green-900/20";
+                                const rowBg = task.status === "todo" ? "bg-white dark:bg-[#161616]" : task.status === "in_progress" ? "bg-blue-50 dark:bg-blue-900/20" : task.status === "review" ? "bg-amber-50 dark:bg-amber-900/20" : "bg-green-50 dark:bg-green-900/20";
                                 return (
-                                  <tr key={task.id} className={`border-b border-gray-200 dark:border-white/10 ${rowBg}`}>
-                                    <td className={`px-1 py-1.5 border-r border-gray-200 dark:border-white/10 text-center ${rowBg}`}>
-                                      <span className="text-[10px] text-gray-400">{idx + 1}</span>
+                                  <tr key={task.id} className={`border-b border-neutral-200 dark:border-white/10 ${rowBg}`}>
+                                    <td className={`px-1 py-1.5 border-r border-neutral-200 dark:border-white/10 text-center ${rowBg}`}>
+                                      <span className="text-[10px] text-neutral-400">{idx + 1}</span>
                                     </td>
-                                    <td className={`px-2 py-1.5 border-r border-gray-200 dark:border-white/10 ${rowBg}`}>
+                                    <td className={`px-2 py-1.5 border-r border-neutral-200 dark:border-white/10 ${rowBg}`}>
                                       <select
                                         value={task.project_id}
                                         onChange={(e) => updateTask(task.id, { project_id: Number(e.target.value) })}
-                                        className="text-[10px] px-1 py-0.5 border border-gray-200 dark:border-white/20 text-gray-800 dark:text-gray-200 bg-white dark:bg-[#0F1824] w-full"
+                                        className="text-[10px] px-1 py-0.5 border border-neutral-200 dark:border-white/20 text-neutral-800 dark:text-neutral-200 bg-white dark:bg-[#111112] w-full"
                                       >
                                         {projects.map(p => (
                                           <option key={p.id} value={p.id}>{p.name}</option>
                                         ))}
                                       </select>
                                     </td>
-                                    <td className={`px-2 py-1.5 border-r border-gray-200 dark:border-white/10 ${rowBg}`}>
+                                    <td className={`px-2 py-1.5 border-r border-neutral-200 dark:border-white/10 ${rowBg}`}>
                                       <div className="flex items-center gap-2">
                                         <button
                                           onClick={() => updateTask(task.id, { status: "done" })}
-                                          className="w-4 h-4 rounded-full border-2 border-gray-300 dark:border-gray-600 hover:border-[#D4AF7A] flex items-center justify-center transition-colors flex-shrink-0"
+                                          className="w-4 h-4 rounded-full border-2 border-neutral-300 dark:border-neutral-600 hover:border-[#D4AF7A] flex items-center justify-center transition-colors flex-shrink-0"
                                         />
                                         <input
                                           value={task.title}
                                           onChange={(e) => { const updated = tasks.map(t => t.id === task.id ? { ...t, title: e.target.value } : t); setTasks(updated); }}
                                           onBlur={() => updateTask(task.id, { title: task.title })}
-                                          className="text-[11px] text-gray-800 dark:text-gray-200 border-0 bg-transparent outline-none flex-1 w-full"
+                                          className="text-[11px] text-neutral-800 dark:text-neutral-200 border-0 bg-transparent outline-none flex-1 w-full"
                                         />
                                       </div>
                                     </td>
-                                    <td className={`px-1 py-1.5 border-r border-gray-200 dark:border-white/10 ${task.status === "todo" ? "bg-gray-500" : task.status === "in_progress" ? "bg-blue-500" : task.status === "review" ? "bg-amber-500" : "bg-green-500"}`}>
+                                    <td className={`px-1 py-1.5 border-r border-neutral-200 dark:border-white/10 ${task.status === "todo" ? "bg-neutral-500" : task.status === "in_progress" ? "bg-blue-500" : task.status === "review" ? "bg-amber-500" : "bg-green-500"}`}>
                                       <select
                                         value={task.status}
                                         onChange={(e) => updateTask(task.id, { status: e.target.value })}
@@ -1435,11 +1435,11 @@ export default function Office() {
                                         <option value="done">Done</option>
                                       </select>
                                     </td>
-                                    <td className={`px-2 py-1.5 border-r border-gray-200 dark:border-white/10 ${rowBg}`}>
+                                    <td className={`px-2 py-1.5 border-r border-neutral-200 dark:border-white/10 ${rowBg}`}>
                                       <select
                                         value={task.priority}
                                         onChange={(e) => updateTask(task.id, { priority: e.target.value })}
-                                        className="text-[10px] px-1 py-0.5 border border-gray-200 dark:border-white/20 text-gray-800 dark:text-gray-200 bg-white dark:bg-[#0F1824] w-full"
+                                        className="text-[10px] px-1 py-0.5 border border-neutral-200 dark:border-white/20 text-neutral-800 dark:text-neutral-200 bg-white dark:bg-[#111112] w-full"
                                       >
                                         <option value="low">Low</option>
                                         <option value="medium">Medium</option>
@@ -1447,38 +1447,38 @@ export default function Office() {
                                         <option value="urgent">Urgent</option>
                                       </select>
                                     </td>
-                                    <td className={`px-2 py-1.5 border-r border-gray-200 dark:border-white/10 ${rowBg}`}>
+                                    <td className={`px-2 py-1.5 border-r border-neutral-200 dark:border-white/10 ${rowBg}`}>
                                       <input
                                         value={task.assignee || ""}
                                         onChange={(e) => { const updated = tasks.map(t => t.id === task.id ? { ...t, assignee: e.target.value } : t); setTasks(updated); }}
                                         onBlur={() => updateTask(task.id, { assignee: task.assignee })}
                                         placeholder="Add"
-                                        className="text-[11px] px-1 py-0.5 border border-gray-200 dark:border-white/20 text-gray-800 dark:text-gray-200 w-20 placeholder-gray-400"
+                                        className="text-[11px] px-1 py-0.5 border border-neutral-200 dark:border-white/20 text-neutral-800 dark:text-neutral-200 w-20 placeholder-neutral-400"
                                       />
                                     </td>
-                                    <td className={`px-2 py-1.5 border-r border-gray-200 dark:border-white/10 ${rowBg}`}>
+                                    <td className={`px-2 py-1.5 border-r border-neutral-200 dark:border-white/10 ${rowBg}`}>
                                       <input
                                         type="date"
                                         value={task.due_date || ""}
                                         onChange={(e) => updateTask(task.id, { due_date: e.target.value })}
-                                        className="text-[10px] px-1 py-0.5 border border-gray-200 dark:border-white/20 text-gray-800 dark:text-gray-200 w-24"
+                                        className="text-[10px] px-1 py-0.5 border border-neutral-200 dark:border-white/20 text-neutral-800 dark:text-neutral-200 w-24"
                                       />
                                     </td>
                                     <td className={`px-1 py-1.5 text-center ${rowBg}`}>
-                                      <button onClick={() => deleteTask(task.id)} className="p-0.5 text-gray-400 hover:text-red-500 transition-colors">
+                                      <button onClick={() => deleteTask(task.id)} className="p-0.5 text-neutral-400 hover:text-red-500 transition-colors">
                                         <Trash2 className="w-3 h-3" />
                                       </button>
                                     </td>
                                   </tr>
                                 );
                               })}
-                              <tr className="border-b border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#0F1824]">
-                                <td className="px-1 py-1.5 border-r border-gray-200 dark:border-white/10 text-center text-[10px] text-gray-400">+</td>
-                                <td className="px-2 py-1.5 border-r border-gray-200 dark:border-white/10">
+                              <tr className="border-b border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#111112]">
+                                <td className="px-1 py-1.5 border-r border-neutral-200 dark:border-white/10 text-center text-[10px] text-neutral-400">+</td>
+                                <td className="px-2 py-1.5 border-r border-neutral-200 dark:border-white/10">
                                   <select
                                     value={selectedProject || ""}
                                     onChange={(e) => setSelectedProject(e.target.value ? Number(e.target.value) : null)}
-                                    className="text-[10px] px-1 py-0.5 border border-gray-200 dark:border-white/20 text-gray-800 dark:text-gray-200 bg-white dark:bg-[#0F1824] w-full"
+                                    className="text-[10px] px-1 py-0.5 border border-neutral-200 dark:border-white/20 text-neutral-800 dark:text-neutral-200 bg-white dark:bg-[#111112] w-full"
                                   >
                                     <option value="">Select</option>
                                     {projects.map(p => (
@@ -1486,7 +1486,7 @@ export default function Office() {
                                     ))}
                                   </select>
                                 </td>
-                                <td className="px-2 py-1.5 border-r border-gray-200 dark:border-white/10">
+                                <td className="px-2 py-1.5 border-r border-neutral-200 dark:border-white/10">
                                   <input
                                     value=""
                                     onKeyDown={async (e) => {
@@ -1513,23 +1513,23 @@ export default function Office() {
                                       }
                                     }}
                                     placeholder="Type + Enter to add..."
-                                    className="text-[11px] px-1 py-0.5 border border-dashed border-gray-300 dark:border-white/30 text-gray-800 dark:text-gray-200 bg-transparent w-full placeholder-gray-400"
+                                    className="text-[11px] px-1 py-0.5 border border-dashed border-neutral-300 dark:border-white/30 text-neutral-800 dark:text-neutral-200 bg-transparent w-full placeholder-neutral-400"
                                   />
                                 </td>
-                                <td className="px-1 py-1.5 border-r border-gray-200 dark:border-white/10 bg-gray-100 dark:bg-[#0F1824]">
-                                  <span className="text-[10px] text-center text-gray-400 block">To Do</span>
+                                <td className="px-1 py-1.5 border-r border-neutral-200 dark:border-white/10 bg-neutral-100 dark:bg-[#111112]">
+                                  <span className="text-[10px] text-center text-neutral-400 block">To Do</span>
                                 </td>
-                                <td className="px-2 py-1.5 border-r border-gray-200 dark:border-white/10">
-                                  <span className="text-[10px] px-1 py-0.5 bg-gray-100 dark:bg-white/10 text-gray-500 dark:text-gray-400">Medium</span>
+                                <td className="px-2 py-1.5 border-r border-neutral-200 dark:border-white/10">
+                                  <span className="text-[10px] px-1 py-0.5 bg-neutral-100 dark:bg-white/10 text-neutral-500 dark:text-neutral-400">Medium</span>
                                 </td>
-                                <td className="px-2 py-1.5 border-r border-gray-200 dark:border-white/10">
-                                  <span className="text-[11px] text-gray-400">-</span>
+                                <td className="px-2 py-1.5 border-r border-neutral-200 dark:border-white/10">
+                                  <span className="text-[11px] text-neutral-400">-</span>
                                 </td>
-                                <td className="px-2 py-1.5 border-r border-gray-200 dark:border-white/10">
-                                  <span className="text-[10px] text-gray-400">-</span>
+                                <td className="px-2 py-1.5 border-r border-neutral-200 dark:border-white/10">
+                                  <span className="text-[10px] text-neutral-400">-</span>
                                 </td>
                                 <td className="px-1 py-1.5 text-center">
-                                  <span className="text-[10px] text-gray-400">-</span>
+                                  <span className="text-[10px] text-neutral-400">-</span>
                                 </td>
                               </tr>
                             </tbody>
@@ -1540,31 +1540,31 @@ export default function Office() {
 
                     {tasks.filter(t => !selectedProject || t.project_id === selectedProject).filter(t => t.status === "done").length > 0 && (
                       <div className="mt-8">
-                        <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-3">Completed Tasks</h3>
-                        <div className="bg-white dark:bg-[#1A2332] rounded-lg border border-gray-200 dark:border-white/10 overflow-hidden">
+                        <h3 className="text-sm font-semibold text-neutral-500 dark:text-neutral-400 mb-3">Completed Tasks</h3>
+                        <div className="bg-white dark:bg-[#161616] rounded-lg border border-neutral-200 dark:border-white/10 overflow-hidden">
                           <table className="w-full border-collapse text-xs">
-                            <thead className="bg-gray-100 dark:bg-white/5">
+                            <thead className="bg-neutral-100 dark:bg-white/5">
                               <tr>
-                                <th className="text-left px-2 py-1.5 text-[10px] font-semibold text-gray-500 dark:text-gray-400 border-r border-gray-200 dark:border-white/10 w-6"></th>
-                                <th className="text-left px-2 py-1.5 text-[10px] font-semibold text-gray-500 dark:text-gray-400 border-r border-gray-200 dark:border-white/10">Project</th>
-                                <th className="text-left px-2 py-1.5 text-[10px] font-semibold text-gray-500 dark:text-gray-400 border-r border-gray-200 dark:border-white/10">Task</th>
-                                <th className="text-left px-2 py-1.5 text-[10px] font-semibold text-gray-500 dark:text-gray-400 border-r border-gray-200 dark:border-white/10">Status</th>
-                                <th className="text-left px-2 py-1.5 text-[10px] font-semibold text-gray-500 dark:text-gray-400 border-r border-gray-200 dark:border-white/10">Priority</th>
-                                <th className="text-left px-2 py-1.5 text-[10px] font-semibold text-gray-500 dark:text-gray-400 border-r border-gray-200 dark:border-white/10">Assignee</th>
-                                <th className="text-left px-2 py-1.5 text-[10px] font-semibold text-gray-500 dark:text-gray-400 border-r border-gray-200 dark:border-white/10">Due Date</th>
-                                <th className="text-center px-2 py-1.5 text-[10px] font-semibold text-gray-500 dark:text-gray-400 w-12">Actions</th>
+                                <th className="text-left px-2 py-1.5 text-[10px] font-semibold text-neutral-500 dark:text-neutral-400 border-r border-neutral-200 dark:border-white/10 w-6"></th>
+                                <th className="text-left px-2 py-1.5 text-[10px] font-semibold text-neutral-500 dark:text-neutral-400 border-r border-neutral-200 dark:border-white/10">Project</th>
+                                <th className="text-left px-2 py-1.5 text-[10px] font-semibold text-neutral-500 dark:text-neutral-400 border-r border-neutral-200 dark:border-white/10">Task</th>
+                                <th className="text-left px-2 py-1.5 text-[10px] font-semibold text-neutral-500 dark:text-neutral-400 border-r border-neutral-200 dark:border-white/10">Status</th>
+                                <th className="text-left px-2 py-1.5 text-[10px] font-semibold text-neutral-500 dark:text-neutral-400 border-r border-neutral-200 dark:border-white/10">Priority</th>
+                                <th className="text-left px-2 py-1.5 text-[10px] font-semibold text-neutral-500 dark:text-neutral-400 border-r border-neutral-200 dark:border-white/10">Assignee</th>
+                                <th className="text-left px-2 py-1.5 text-[10px] font-semibold text-neutral-500 dark:text-neutral-400 border-r border-neutral-200 dark:border-white/10">Due Date</th>
+                                <th className="text-center px-2 py-1.5 text-[10px] font-semibold text-neutral-500 dark:text-neutral-400 w-12">Actions</th>
                               </tr>
                             </thead>
                             <tbody>
                               {tasks.filter(t => !selectedProject || t.project_id === selectedProject).filter(t => t.status === "done").map((task, idx) => (
-                                <tr key={task.id} className="border-b border-gray-200 dark:border-white/10 bg-gray-50/50 dark:bg-white/5">
-                                  <td className="px-1 py-1.5 border-r border-gray-200 dark:border-white/10 text-center">
-                                    <span className="text-[10px] text-gray-400">{idx + 1}</span>
+                                <tr key={task.id} className="border-b border-neutral-200 dark:border-white/10 bg-neutral-50/50 dark:bg-white/5">
+                                  <td className="px-1 py-1.5 border-r border-neutral-200 dark:border-white/10 text-center">
+                                    <span className="text-[10px] text-neutral-400">{idx + 1}</span>
                                   </td>
-                                  <td className="px-2 py-1.5 border-r border-gray-200 dark:border-white/10 text-[10px] text-gray-500 dark:text-gray-400">
+                                  <td className="px-2 py-1.5 border-r border-neutral-200 dark:border-white/10 text-[10px] text-neutral-500 dark:text-neutral-400">
                                     {projects.find(p => p.id === task.project_id)?.name || "-"}
                                   </td>
-                                  <td className="px-2 py-1.5 border-r border-gray-200 dark:border-white/10">
+                                  <td className="px-2 py-1.5 border-r border-neutral-200 dark:border-white/10">
                                     <div className="flex items-center gap-2">
                                       <button
                                         onClick={() => updateTask(task.id, { status: "todo" })}
@@ -1576,11 +1576,11 @@ export default function Office() {
                                         value={task.title}
                                         onChange={(e) => { const updated = tasks.map(t => t.id === task.id ? { ...t, title: e.target.value } : t); setTasks(updated); }}
                                         onBlur={() => updateTask(task.id, { title: task.title })}
-                                        className="text-[11px] text-gray-500 dark:text-gray-400 line-through border-0 bg-transparent outline-none flex-1 w-full"
+                                        className="text-[11px] text-neutral-500 dark:text-neutral-400 line-through border-0 bg-transparent outline-none flex-1 w-full"
                                       />
                                     </div>
                                   </td>
-                                  <td className="px-1 py-1.5 border-r border-gray-200 dark:border-white/10 bg-green-500">
+                                  <td className="px-1 py-1.5 border-r border-neutral-200 dark:border-white/10 bg-green-500">
                                     <select
                                       value={task.status}
                                       onChange={(e) => updateTask(task.id, { status: e.target.value })}
@@ -1592,17 +1592,17 @@ export default function Office() {
                                       <option value="review">Review</option>
                                     </select>
                                   </td>
-                                  <td className="px-2 py-1.5 border-r border-gray-200 dark:border-white/10">
-                                    <span className="text-[10px] px-1 py-0.5 bg-gray-100 dark:bg-white/10 text-gray-500 dark:text-gray-400">{task.priority}</span>
+                                  <td className="px-2 py-1.5 border-r border-neutral-200 dark:border-white/10">
+                                    <span className="text-[10px] px-1 py-0.5 bg-neutral-100 dark:bg-white/10 text-neutral-500 dark:text-neutral-400">{task.priority}</span>
                                   </td>
-                                  <td className="px-2 py-1.5 border-r border-gray-200 dark:border-white/10 text-[11px] text-gray-500 dark:text-gray-400">
+                                  <td className="px-2 py-1.5 border-r border-neutral-200 dark:border-white/10 text-[11px] text-neutral-500 dark:text-neutral-400">
                                     {task.assignee || "-"}
                                   </td>
-                                  <td className="px-2 py-1.5 border-r border-gray-200 dark:border-white/10 text-[11px] text-gray-500 dark:text-gray-400">
+                                  <td className="px-2 py-1.5 border-r border-neutral-200 dark:border-white/10 text-[11px] text-neutral-500 dark:text-neutral-400">
                                     {task.due_date || "-"}
                                   </td>
                                   <td className="px-1 py-1.5 text-center">
-                                    <button onClick={() => deleteTask(task.id)} className="p-0.5 text-gray-400 hover:text-red-500 transition-colors">
+                                    <button onClick={() => deleteTask(task.id)} className="p-0.5 text-neutral-400 hover:text-red-500 transition-colors">
                                       <Trash2 className="w-3 h-3" />
                                     </button>
                                   </td>
@@ -1623,13 +1623,13 @@ export default function Office() {
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
                 <div className="flex items-center justify-between mb-8">
                   <div>
-                    <h1 className="text-2xl font-bold text-[#1A2332] dark:text-white">Compose Newsletter</h1>
-                    <p className="text-gray-500 text-sm mt-1">Will send to {activeCount} active subscribers</p>
+                    <h1 className="text-2xl font-bold text-[#161616] dark:text-white">Compose Newsletter</h1>
+                    <p className="text-neutral-500 text-sm mt-1">Will send to {activeCount} active subscribers</p>
                   </div>
                   <div className="flex gap-3">
                     <button
                       onClick={() => setPreviewOpen(true)}
-                      className="flex items-center gap-2 px-4 py-2 border border-[#1A2332]/20 dark:border-white/20 rounded-xl text-sm font-medium text-[#1A2332] dark:text-white hover:bg-white transition-colors"
+                      className="flex items-center gap-2 px-4 py-2 border border-[#161616]/20 dark:border-white/20 rounded-xl text-sm font-medium text-[#161616] dark:text-white hover:bg-white transition-colors"
                     >
                       <Eye className="w-4 h-4" />
                       Preview
@@ -1637,7 +1637,7 @@ export default function Office() {
                     <button
                       onClick={sendNewsletter}
                       disabled={sending}
-                      className="flex items-center gap-2 px-6 py-2 bg-[#1A2332] hover:bg-[#2A3342] text-white rounded-xl text-sm font-bold transition-colors disabled:opacity-50"
+                      className="flex items-center gap-2 px-6 py-2 bg-[#161616] hover:bg-[#2A2A2C] text-white rounded-xl text-sm font-bold transition-colors disabled:opacity-50"
                     >
                       {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                       {sending ? "Sending..." : "Send Newsletter"}
@@ -1660,7 +1660,7 @@ export default function Office() {
                         ? <><CheckCircle className="w-5 h-5 text-green-500" /><p className="text-green-700 text-sm font-medium">Newsletter sent to {sendResult.count} subscribers!</p></>
                         : <><XCircle className="w-5 h-5 text-red-500" /><p className="text-red-700 text-sm font-medium">{sendResult.error}</p></>
                       }
-                      <button onClick={() => setSendResult(null)} className="ml-auto text-gray-400 hover:text-gray-600"><XCircle className="w-4 h-4" /></button>
+                      <button onClick={() => setSendResult(null)} className="ml-auto text-neutral-400 hover:text-neutral-600"><XCircle className="w-4 h-4" /></button>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -1702,7 +1702,7 @@ export default function Office() {
                   <Card title="Quick Tips" action={<button onClick={addTip} className="flex items-center gap-1 text-[#D4AF7A] text-xs font-semibold hover:text-[#C49A5E]"><Plus className="w-3 h-3" />Add Tip</button>}>
                     {tips.map((tip, i) => (
                       <div key={i} className="flex gap-3 items-start mb-3">
-                        <div className="w-7 h-7 rounded-lg bg-[#1A2332] text-[#D4AF7A] text-xs font-bold flex items-center justify-center flex-shrink-0 mt-1">
+                        <div className="w-7 h-7 rounded-lg bg-[#161616] text-[#D4AF7A] text-xs font-bold flex items-center justify-center flex-shrink-0 mt-1">
                           {String(i + 1).padStart(2, "0")}
                         </div>
                         <div className="flex-1 space-y-2">
@@ -1710,17 +1710,17 @@ export default function Office() {
                             value={tip.title}
                             onChange={e => setTip(i, "title", e.target.value)}
                             placeholder="Tip title"
-                            className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-lg px-3 py-2 text-sm text-[#1A2332] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                            className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-lg px-3 py-2 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
                           />
                           <input
                             value={tip.desc}
                             onChange={e => setTip(i, "desc", e.target.value)}
                             placeholder="Tip description"
-                            className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-lg px-3 py-2 text-sm text-[#1A2332] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                            className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-lg px-3 py-2 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
                           />
                         </div>
                         {tips.length > 1 && (
-                          <button onClick={() => removeTip(i)} className="text-gray-300 hover:text-red-400 mt-1 transition-colors">
+                          <button onClick={() => removeTip(i)} className="text-neutral-300 hover:text-red-400 mt-1 transition-colors">
                             <Trash2 className="w-4 h-4" />
                           </button>
                         )}
@@ -1753,8 +1753,8 @@ export default function Office() {
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
                 <div className="flex items-center justify-between mb-8">
                   <div>
-                    <h1 className="text-2xl font-bold text-[#1A2332] dark:text-white">Welcome Email</h1>
-                    <p className="text-gray-500 text-sm mt-1">Send a customized welcome email to a subscriber</p>
+                    <h1 className="text-2xl font-bold text-[#161616] dark:text-white">Welcome Email</h1>
+                    <p className="text-neutral-500 text-sm mt-1">Send a customized welcome email to a subscriber</p>
                   </div>
                 </div>
 
@@ -1772,7 +1772,7 @@ export default function Office() {
                         ? <><CheckCircle className="w-5 h-5 text-green-500" /><p className="text-green-700 text-sm font-medium">Welcome email sent to {welcomeResult.email}!</p></>
                         : <><XCircle className="w-5 h-5 text-red-500" /><p className="text-red-700 text-sm font-medium">{welcomeResult.error}</p></>
                       }
-                      <button onClick={() => setWelcomeResult(null)} className="ml-auto text-gray-400 hover:text-gray-600"><XCircle className="w-4 h-4" /></button>
+                      <button onClick={() => setWelcomeResult(null)} className="ml-auto text-neutral-400 hover:text-neutral-600"><XCircle className="w-4 h-4" /></button>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -1816,7 +1816,7 @@ export default function Office() {
 
                   <div className="space-y-6">
                     <Card title="Select Recipient">
-                      <p className="text-sm text-gray-500 mb-3">Choose a subscriber to send this email to:</p>
+                      <p className="text-sm text-neutral-500 mb-3">Choose a subscriber to send this email to:</p>
                       <div className="space-y-2 max-h-64 overflow-y-auto">
                         {subscribers.map(sub => (
                           <button
@@ -1825,26 +1825,26 @@ export default function Office() {
                             className={`w-full text-left px-4 py-3 rounded-xl border transition-all ${
                               selectedSubscriber?.id === sub.id 
                                 ? "border-[#D4AF7A] bg-[#D4AF7A]/10" 
-                                : "border-gray-200 dark:border-white/10 hover:border-[#D4AF7A]/50"
+                                : "border-neutral-200 dark:border-white/10 hover:border-[#D4AF7A]/50"
                             }`}
                           >
-                            <p className="text-sm font-medium text-[#1A2332] dark:text-white">{sub.name || "No name"}</p>
-                            <p className="text-xs text-gray-500">{sub.email}</p>
+                            <p className="text-sm font-medium text-[#161616] dark:text-white">{sub.name || "No name"}</p>
+                            <p className="text-xs text-neutral-500">{sub.email}</p>
                           </button>
                         ))}
                       </div>
                     </Card>
 
                     <Card title="Preview">
-                      <div className="bg-gray-50 dark:bg-[#0D1117] rounded-xl p-4 space-y-3">
+                      <div className="bg-neutral-50 dark:bg-[#0D0D0E] rounded-xl p-4 space-y-3">
                         <p className="text-xs text-[#D4AF7A] font-semibold uppercase tracking-wider">Subject</p>
-                        <p className="text-sm text-[#1A2332] dark:text-white">Welcome to the NEEDMO CONSULT Newsletter!</p>
+                        <p className="text-sm text-[#161616] dark:text-white">Welcome to the NEEDMO CONSULT Newsletter!</p>
                         
-                        <div className="border-t border-gray-200 dark:border-white/10 pt-3">
+                        <div className="border-t border-neutral-200 dark:border-white/10 pt-3">
                           <p className="text-xs text-[#D4AF7A] font-semibold uppercase tracking-wider">Preview</p>
-                          <div className="mt-2 p-4 bg-white dark:bg-[#1A2332] rounded-xl">
-                            <h3 className="text-base font-bold text-[#1A2332] dark:text-white mb-2">{welcomeForm.headline}</h3>
-                            <p className="text-sm text-gray-500 mb-3">
+                          <div className="mt-2 p-4 bg-white dark:bg-[#161616] rounded-xl">
+                            <h3 className="text-base font-bold text-[#161616] dark:text-white mb-2">{welcomeForm.headline}</h3>
+                            <p className="text-sm text-neutral-500 mb-3">
                               Hi <strong>{selectedSubscriber?.name || "{Name}"}</strong>, {welcomeForm.intro}
                             </p>
                             <span className="inline-block px-4 py-2 bg-[#D4AF7A] text-white text-xs font-semibold rounded-full">
@@ -1882,7 +1882,7 @@ export default function Office() {
                           setSendingWelcome(false);
                         }}
                         disabled={!selectedSubscriber || sendingWelcome}
-                        className="w-full mt-4 flex items-center justify-center gap-2 px-6 py-3 bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#1A2332] font-bold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full mt-4 flex items-center justify-center gap-2 px-6 py-3 bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#161616] font-bold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {sendingWelcome ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                         {sendingWelcome ? "Sending..." : "Send Welcome Email"}
@@ -1898,14 +1898,14 @@ export default function Office() {
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
                 <div className="flex items-center justify-between mb-8">
                   <div>
-                    <h1 className="text-2xl font-bold text-[#1A2332] dark:text-white">Meetings</h1>
-                    <p className="text-gray-500 text-sm mt-1">Your video calls and sessions</p>
+                    <h1 className="text-2xl font-bold text-[#161616] dark:text-white">Meetings</h1>
+                    <p className="text-neutral-500 text-sm mt-1">Your video calls and sessions</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <button 
                       onClick={fetchMeetings}
                       disabled={loadingMeetings}
-                      className="p-2 text-gray-500 hover:text-[#D4AF7A] transition-colors disabled:opacity-50"
+                      className="p-2 text-neutral-500 hover:text-[#D4AF7A] transition-colors disabled:opacity-50"
                     >
                       <Loader2 className={`w-5 h-5 ${loadingMeetings ? 'animate-spin' : ''}`} />
                     </button>
@@ -1913,7 +1913,7 @@ export default function Office() {
                       href="https://meeting.needmoconsult.com" 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 bg-[#D4AF7A] text-[#1A2332] rounded-xl text-sm font-bold hover:bg-[#C49A5E] transition-colors"
+                      className="flex items-center gap-2 px-4 py-2 bg-[#D4AF7A] text-[#161616] rounded-xl text-sm font-bold hover:bg-[#C49A5E] transition-colors"
                     >
                       <Video className="w-4 h-4" />
                       New Meeting
@@ -1921,40 +1921,40 @@ export default function Office() {
                   </div>
                 </div>
 
-                <div className="bg-white dark:bg-[#1A2332] rounded-2xl overflow-hidden border border-gray-100 dark:border-white/10">
+                <div className="bg-white dark:bg-[#161616] rounded-2xl overflow-hidden border border-neutral-100 dark:border-white/10">
                   {loadingMeetings ? (
                     <div className="flex items-center justify-center p-12">
                       <Loader2 className="w-6 h-6 animate-spin text-[#D4AF7A]" />
                     </div>
                   ) : meetings.length === 0 ? (
                     <div className="text-center p-12">
-                      <Video className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                      <p className="text-gray-500">No meetings yet</p>
+                      <Video className="w-12 h-12 text-neutral-300 mx-auto mb-4" />
+                      <p className="text-neutral-500">No meetings yet</p>
                       <a 
                         href="https://meeting.needmoconsult.com" 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="inline-block mt-4 px-6 py-3 bg-[#D4AF7A] text-[#1A2332] font-bold rounded-xl hover:bg-[#C49A5E] transition-colors"
+                        className="inline-block mt-4 px-6 py-3 bg-[#D4AF7A] text-[#161616] font-bold rounded-xl hover:bg-[#C49A5E] transition-colors"
                       >
                         Create Your First Meeting
                       </a>
                     </div>
                   ) : (
-                    <div className="divide-y divide-gray-100 dark:divide-white/10">
+                    <div className="divide-y divide-neutral-100 dark:divide-white/10">
                       {meetings.map((meeting) => (
-                        <div key={meeting.id} className="p-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+                        <div key={meeting.id} className="p-4 hover:bg-neutral-50 dark:hover:bg-white/5 transition-colors">
                           <div className="flex items-start justify-between">
                             <div className="flex items-start gap-3">
                               <div className="w-10 h-10 rounded-lg bg-[#D4AF7A]/20 flex items-center justify-center shrink-0">
                                 <Video className="w-5 h-5 text-[#D4AF7A]" />
                               </div>
                               <div className="min-w-0">
-                                <h3 className="font-semibold text-[#1A2332] dark:text-white truncate">{meeting.title || "Untitled Meeting"}</h3>
-                                <p className="text-xs text-gray-400 font-mono">ID: {meeting.id}</p>
+                                <h3 className="font-semibold text-[#161616] dark:text-white truncate">{meeting.title || "Untitled Meeting"}</h3>
+                                <p className="text-xs text-neutral-400 font-mono">ID: {meeting.id}</p>
                                 {meeting.description && (
-                                  <p className="text-sm text-gray-500 mt-1 line-clamp-2">{meeting.description}</p>
+                                  <p className="text-sm text-neutral-500 mt-1 line-clamp-2">{meeting.description}</p>
                                 )}
-                                <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-gray-500">
+                                <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-neutral-500">
                                   <span>Created: {new Date(meeting.created_at).toLocaleDateString()}</span>
                                   {meeting.scheduled_start && (
                                     <span>Start: {new Date(meeting.scheduled_start).toLocaleString()}</span>
@@ -1967,7 +1967,7 @@ export default function Office() {
                             </div>
                             <div className="flex flex-col items-end gap-2 shrink-0 ml-4">
                               <span className={`px-2 py-1 text-xs rounded-full ${
-                                meeting.status === "ACTIVE" ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-600"
+                                meeting.status === "ACTIVE" ? "bg-green-100 text-green-700" : "bg-neutral-100 text-neutral-600"
                               }`}>
                                 {meeting.status || "ACTIVE"}
                               </span>
@@ -1975,7 +1975,7 @@ export default function Office() {
                                 href={`https://meeting.needmoconsult.com/meeting/${meeting.id}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="px-3 py-1.5 bg-[#D4AF7A] text-[#1A2332] text-sm font-medium rounded-lg hover:bg-[#C49A5E] transition-colors"
+                                className="px-3 py-1.5 bg-[#D4AF7A] text-[#161616] text-sm font-medium rounded-lg hover:bg-[#C49A5E] transition-colors"
                               >
                                 Join
                               </a>
@@ -1994,56 +1994,56 @@ export default function Office() {
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
                 <div className="flex items-center justify-between mb-8">
                   <div>
-                    <h1 className="text-2xl font-bold text-[#1A2332] dark:text-white">Subscribers</h1>
-                    <p className="text-gray-500 text-sm mt-1">{subscribers.length} total · {activeCount} active</p>
+                    <h1 className="text-2xl font-bold text-[#161616] dark:text-white">Subscribers</h1>
+                    <p className="text-neutral-500 text-sm mt-1">{subscribers.length} total · {activeCount} active</p>
                   </div>
-                  <button onClick={fetchSubscribers} className="px-4 py-2 bg-[#1A2332] text-white rounded-xl text-sm font-medium hover:bg-[#2A3342] transition-colors">
+                  <button onClick={fetchSubscribers} className="px-4 py-2 bg-[#161616] text-white rounded-xl text-sm font-medium hover:bg-[#2A2A2C] transition-colors">
                     Refresh
                   </button>
                 </div>
 
-                <div className="bg-white dark:bg-[#1A2332] rounded-2xl overflow-hidden border border-gray-100 dark:border-white/10">
+                <div className="bg-white dark:bg-[#161616] rounded-2xl overflow-hidden border border-neutral-100 dark:border-white/10">
                   {loadingSubs ? (
                     <div className="flex items-center justify-center py-16">
                       <Loader2 className="w-6 h-6 animate-spin text-[#D4AF7A]" />
                     </div>
                   ) : subscribers.length === 0 ? (
                     <div className="text-center py-16">
-                      <Users className="w-8 h-8 text-gray-300 mx-auto mb-3" />
-                      <p className="text-gray-400 text-sm">No subscribers yet</p>
+                      <Users className="w-8 h-8 text-neutral-300 mx-auto mb-3" />
+                      <p className="text-neutral-400 text-sm">No subscribers yet</p>
                     </div>
                   ) : (
                     <table className="w-full">
                       <thead>
-                        <tr className="border-b border-gray-100 dark:border-white/10">
-                          <th className="text-left px-6 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">Email</th>
-                          <th className="text-left px-6 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">Name</th>
-                          <th className="text-left px-6 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">Status</th>
-                          <th className="text-left px-6 py-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">Joined</th>
+                        <tr className="border-b border-neutral-100 dark:border-white/10">
+                          <th className="text-left px-6 py-4 text-xs font-semibold text-neutral-400 uppercase tracking-wider">Email</th>
+                          <th className="text-left px-6 py-4 text-xs font-semibold text-neutral-400 uppercase tracking-wider">Name</th>
+                          <th className="text-left px-6 py-4 text-xs font-semibold text-neutral-400 uppercase tracking-wider">Status</th>
+                          <th className="text-left px-6 py-4 text-xs font-semibold text-neutral-400 uppercase tracking-wider">Joined</th>
                           <th className="px-6 py-4"></th>
                         </tr>
                       </thead>
                       <tbody>
                         {subscribers.map((sub, i) => (
-                          <tr key={sub.id} className={`border-b border-gray-50 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors ${i === subscribers.length - 1 ? "border-b-0" : ""}`}>
-                            <td className="px-6 py-4 text-sm text-[#1A2332] dark:text-white font-medium">{sub.email}</td>
-                            <td className="px-6 py-4 text-sm text-gray-500">{sub.name || "—"}</td>
+                          <tr key={sub.id} className={`border-b border-neutral-50 dark:border-white/5 hover:bg-neutral-50 dark:hover:bg-white/5 transition-colors ${i === subscribers.length - 1 ? "border-b-0" : ""}`}>
+                            <td className="px-6 py-4 text-sm text-[#161616] dark:text-white font-medium">{sub.email}</td>
+                            <td className="px-6 py-4 text-sm text-neutral-500">{sub.name || "—"}</td>
                             <td className="px-6 py-4">
                               <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                                 sub.status === "active"
                                   ? "bg-green-50 text-green-700"
-                                  : "bg-gray-100 text-gray-500"
+                                  : "bg-neutral-100 text-neutral-500"
                               }`}>
                                 {sub.status || "active"}
                               </span>
                             </td>
-                            <td className="px-6 py-4 text-sm text-gray-400">
+                            <td className="px-6 py-4 text-sm text-neutral-400">
                               {new Date(sub.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                             </td>
                             <td className="px-6 py-4">
                               <button
                                 onClick={() => deleteSubscriber(sub.id)}
-                                className="text-gray-300 hover:text-red-400 transition-colors"
+                                className="text-neutral-300 hover:text-red-400 transition-colors"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
@@ -2082,9 +2082,9 @@ export default function Office() {
 // ─── Helper Components ────────────────────────────────────────────────────────
 function Card({ title, children, action = null }) {
   return (
-    <div className="bg-white dark:bg-[#1A2332] rounded-2xl p-6 border border-gray-100 dark:border-white/10">
+    <div className="bg-white dark:bg-[#161616] rounded-2xl p-6 border border-neutral-100 dark:border-white/10">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-bold text-[#1A2332] dark:text-white uppercase tracking-wider">{title}</h3>
+        <h3 className="text-sm font-bold text-[#161616] dark:text-white uppercase tracking-wider">{title}</h3>
         {action}
       </div>
       <div className="space-y-3">{children}</div>
@@ -2095,11 +2095,11 @@ function Card({ title, children, action = null }) {
 function Field({ label, children }) {
   const child = React.Children.only(children);
   const enhanced = React.cloneElement(child, {
-    className: "w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#1A2332] dark:text-white outline-none focus:border-[#D4AF7A]/60 transition-colors resize-none",
+    className: "w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/60 transition-colors resize-none",
   });
   return (
     <div>
-      <label className="block text-xs font-semibold text-gray-400 mb-1.5 uppercase tracking-wide">{label}</label>
+      <label className="block text-xs font-semibold text-neutral-400 mb-1.5 uppercase tracking-wide">{label}</label>
       {enhanced}
     </div>
   );
@@ -2116,7 +2116,7 @@ function NewsletterPreview({ form, tips }) {
     <div style={{ fontFamily: G, backgroundColor: "#E8E6E1", padding: "32px 16px" }}>
       <div style={{ maxWidth: 580, margin: "0 auto", backgroundColor: "#fff" }}>
         <div style={{ height: 3, backgroundColor: "#D4AF7A" }} />
-        <div style={{ backgroundColor: "#1A2332", padding: "18px 32px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div style={{ backgroundColor: "#161616", padding: "18px 32px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <img src="/brand/logo-on-dark.svg" alt="NeedMo Consult" height={28} style={{ height: 28 }} />
           <p style={{ margin: 0, fontSize: 9, color: "rgba(255,255,255,0.35)", fontFamily: G, letterSpacing: 3, textTransform: "uppercase" }}>Weekly Insights</p>
         </div>
@@ -2126,34 +2126,34 @@ function NewsletterPreview({ form, tips }) {
         </div>
         <div style={{ padding: "44px 32px 36px" }}>
           <p style={{ margin: "0 0 16px", fontSize: 9, color: "#D4AF7A", fontFamily: G, letterSpacing: 5, textTransform: "uppercase" }}>This Week's Edition</p>
-          <h1 style={{ margin: "0 0 20px", fontSize: 32, fontWeight: "normal", color: "#1A2332", lineHeight: 1.15, fontFamily: G, letterSpacing: -0.5 }}>{form.heroTitle || "Your Newsletter Headline"}</h1>
+          <h1 style={{ margin: "0 0 20px", fontSize: 32, fontWeight: "normal", color: "#161616", lineHeight: 1.15, fontFamily: G, letterSpacing: -0.5 }}>{form.heroTitle || "Your Newsletter Headline"}</h1>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 20 }}>
             <div style={{ width: 40, height: 1, backgroundColor: "#D4AF7A" }} />
             <div style={{ flex: 1, height: 1, backgroundColor: "#EEEBE5" }} />
           </div>
           <p style={{ margin: "0 0 24px", fontSize: 15, color: "#5A5A5A", lineHeight: 1.85, fontFamily: G }}>{form.heroIntro || "Intro text will appear here."}</p>
-          <a href="#" style={{ display: "inline-block", backgroundColor: "#1A2332", color: "#D4AF7A", fontSize: 11, textDecoration: "none", padding: "12px 28px", fontFamily: G, letterSpacing: 3, textTransform: "uppercase" }}>Book a Free Strategy Call →</a>
+          <a href="#" style={{ display: "inline-block", backgroundColor: "#161616", color: "#D4AF7A", fontSize: 11, textDecoration: "none", padding: "12px 28px", fontFamily: G, letterSpacing: 3, textTransform: "uppercase" }}>Book a Free Strategy Call →</a>
         </div>
         {activeTips.length > 0 && (
           <div style={{ padding: "36px 32px 0" }}>
             <p style={{ margin: "0 0 6px", fontSize: 9, color: "#D4AF7A", fontFamily: G, letterSpacing: 5, textTransform: "uppercase" }}>Quick Tips</p>
-            <h2 style={{ margin: "0 0 24px", fontSize: 20, fontWeight: "normal", color: "#1A2332", fontFamily: G }}>Actionable Insights For This Week</h2>
+            <h2 style={{ margin: "0 0 24px", fontSize: 20, fontWeight: "normal", color: "#161616", fontFamily: G }}>Actionable Insights For This Week</h2>
             {activeTips.map((tip, i) => (
               <div key={i} style={{ display: "flex", gap: 16, padding: "16px 0", borderTop: "1px solid #EEEBE5", borderBottom: i === activeTips.length - 1 ? "1px solid #EEEBE5" : "none" }}>
                 <p style={{ margin: 0, fontSize: 11, color: "#D4AF7A", fontFamily: G, minWidth: 24, paddingTop: 2 }}>{String(i + 1).padStart(2, "0")}</p>
                 <div>
-                  <p style={{ margin: "0 0 4px", fontSize: 13, color: "#1A2332", fontFamily: G, fontWeight: "bold" }}>{tip.title}</p>
+                  <p style={{ margin: "0 0 4px", fontSize: 13, color: "#161616", fontFamily: G, fontWeight: "bold" }}>{tip.title}</p>
                   <p style={{ margin: 0, fontSize: 12, color: "#777", lineHeight: 1.7, fontFamily: G }}>{tip.desc}</p>
                 </div>
               </div>
             ))}
           </div>
         )}
-        <div style={{ backgroundColor: "#1A2332", padding: "40px 32px" }}>
+        <div style={{ backgroundColor: "#161616", padding: "40px 32px" }}>
           <p style={{ margin: "0 0 16px", fontSize: 9, color: "#D4AF7A", fontFamily: G, letterSpacing: 5, textTransform: "uppercase" }}>Exclusive Subscriber Offer</p>
           <h2 style={{ margin: "0 0 12px", fontSize: 24, fontWeight: "normal", color: "#fff", lineHeight: 1.3, fontFamily: G }}>{form.offerTitle || "Special Offer"}</h2>
           <p style={{ margin: "0 0 24px", fontSize: 13, color: "rgba(255,255,255,0.6)", lineHeight: 1.85, fontFamily: G }}>{form.offerBody || ""}</p>
-          <a href={form.offerUrl} style={{ display: "inline-block", backgroundColor: "#D4AF7A", color: "#1A2332", fontSize: 11, textDecoration: "none", padding: "13px 32px", fontFamily: G, letterSpacing: 3, textTransform: "uppercase" }}>{form.offerLabel} →</a>
+          <a href={form.offerUrl} style={{ display: "inline-block", backgroundColor: "#D4AF7A", color: "#161616", fontSize: 11, textDecoration: "none", padding: "13px 32px", fontFamily: G, letterSpacing: 3, textTransform: "uppercase" }}>{form.offerLabel} →</a>
         </div>
         <div style={{ borderTop: "1px solid #EEEBE5", backgroundColor: "#F9F7F4", padding: "28px 32px", textAlign: "center" }}>
           <img src="/brand/logo-on-light.svg" alt="NeedMo Consult" height={22} style={{ display: "block", margin: "0 auto 6px", height: 22 }} />

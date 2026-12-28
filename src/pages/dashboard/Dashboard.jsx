@@ -12,7 +12,7 @@ import { toast } from 'sonner';
 import { Calendar, Video, Clock, Plus, Trash2, Star } from 'lucide-react';
 
 const SUBSCRIPTION_TIERS = {
-  free: { name: 'Free', color: 'bg-gray-100 text-gray-800' },
+  free: { name: 'Free', color: 'bg-neutral-100 text-neutral-800' },
   pro: { name: 'Pro', color: 'bg-blue-100 text-blue-800' },
   business: { name: 'Business', color: 'bg-purple-100 text-purple-800' },
 };

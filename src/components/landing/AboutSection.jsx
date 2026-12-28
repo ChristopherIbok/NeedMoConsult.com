@@ -20,7 +20,7 @@ const stats = [
 
 export default function AboutSection() {
   return (
-    <section className="py-20 md:py-28 bg-[#F9F7F4] dark:bg-[#1A2332]">
+    <section className="py-20 md:py-28 bg-[#F9F7F4] dark:bg-[#161616]">
       <div className="site-container">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Left Content */}
@@ -34,11 +34,11 @@ export default function AboutSection() {
               Who We Are
             </p>
 
-            <h2 className="text-3xl md:text-4xl font-bold text-[#1A2332] dark:text-white mb-6 leading-tight">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#161616] dark:text-white mb-6 leading-tight">
               Built for Brands That Refuse to Settle
             </h2>
 
-            <div className="space-y-4 text-[#333333] dark:text-gray-300 leading-relaxed mb-8">
+            <div className="space-y-4 text-[#333333] dark:text-neutral-300 leading-relaxed mb-8">
               <p>
                 NEEDMO CONSULT is a results-driven social media agency for
                 businesses, creators, and brands that know they deserve more. We
@@ -59,7 +59,7 @@ export default function AboutSection() {
               {values.map((value) => (
                 <span
                   key={value}
-                  className="px-4 py-2 bg-[#1A2332] dark:bg-white/10 text-white text-sm font-medium rounded-full"
+                  className="px-4 py-2 bg-[#161616] dark:bg-white/10 text-white text-sm font-medium rounded-full"
                 >
                   {value}
                 </span>
@@ -83,7 +83,7 @@ export default function AboutSection() {
             transition={{ delay: 0.2 }}
             className="relative"
           >
-            <div className="bg-white dark:bg-[#1E2830] rounded-3xl p-8 md:p-12 shadow-xl">
+            <div className="bg-white dark:bg-[#1E1E1F] rounded-3xl p-8 md:p-12 shadow-xl">
               <div className="grid gap-8">
                 {stats.map((stat, index) => (
                   <motion.div
@@ -99,11 +99,11 @@ export default function AboutSection() {
                     </div>
                     <div>
                       {/* FIXED LOGIC BELOW */}
-                      <p className="text-3xl md:text-4xl font-bold text-[#1A2332] dark:text-white flex items-baseline">
+                      <p className="text-3xl md:text-4xl font-bold text-[#161616] dark:text-white flex items-baseline">
                         <AnimatedCounter value={stat.numericValue} />
                         <span>{stat.suffix}</span>
                       </p>
-                      <p className="text-gray-500 dark:text-gray-400">
+                      <p className="text-neutral-500 dark:text-neutral-400">
                         {stat.label}
                       </p>
                     </div>
@@ -114,7 +114,7 @@ export default function AboutSection() {
 
           {/* Decorative Elements */}
             <div className="absolute -top-4 -right-4 w-24 h-24 bg-[#D4AF7A]/10 rounded-full blur-xl" />
-            <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-[#1A2332]/5 dark:bg-white/5 rounded-full blur-xl" />
+            <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-[#161616]/5 dark:bg-white/5 rounded-full blur-xl" />
           </motion.div>
         </div>
       </div>

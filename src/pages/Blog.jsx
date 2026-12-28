@@ -41,7 +41,7 @@ export default function Blog() {
   });
 
   return (
-    <div className="min-h-screen bg-[#F4F4F6] dark:bg-[#0D1117]">
+    <div className="min-h-screen bg-[#F6F6F5] dark:bg-[#0D0D0E]">
 
       <SEO
         title="Insights Blog"
@@ -50,7 +50,7 @@ export default function Blog() {
       />
 
       {/* Hero */}
-      <div className="bg-[#F4F4F6] dark:bg-[#121C2D] pt-32 pb-20 border-b border-gray-200 dark:border-transparent">
+      <div className="bg-[#F6F6F5] dark:bg-[#121213] pt-32 pb-20 border-b border-neutral-200 dark:border-transparent">
         <div className="site-container max-w-4xl mx-auto">
           <div className="flex items-center gap-3 mb-6">
             <div className="h-px w-8 bg-[#D4AF7A]" />
@@ -58,10 +58,10 @@ export default function Blog() {
               Brand &amp; Social Intelligence
             </p>
           </div>
-          <h1 className="text-4xl md:text-5xl font-normal text-[#121C2D] dark:text-white mb-5 leading-tight" style={{ fontFamily: "Georgia, serif" }}>
+          <h1 className="text-4xl md:text-5xl font-normal text-[#121213] dark:text-white mb-5 leading-tight" style={{ fontFamily: "Georgia, serif" }}>
             The NEEDMO<br/><em className="text-[#D4AF7A]">Insights</em> Blog
           </h1>
-          <p className="text-[#121C2D]/60 dark:text-white/60 text-lg leading-relaxed max-w-xl" style={{ fontFamily: "Georgia, serif" }}>
+          <p className="text-[#121213]/60 dark:text-white/60 text-lg leading-relaxed max-w-xl" style={{ fontFamily: "Georgia, serif" }}>
             Every newsletter we send becomes a permanent resource here. Strategy, tips and brand intelligence — all in one place.
           </p>
         </div>
@@ -72,13 +72,13 @@ export default function Blog() {
       <div className="site-container max-w-4xl mx-auto py-10">
         {/* Search bar */}
         <div className="relative mb-6">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-neutral-400" />
           <input
             type="text"
             placeholder="Search articles..."
             value={query}
             onChange={e => setQuery(e.target.value)}
-            className="w-full pl-11 pr-4 py-3 border border-gray-200 dark:border-white/10 bg-white dark:bg-[#121C2D]/60 text-[#121C2D] dark:text-white text-sm outline-none focus:border-[#D4AF7A] transition-colors placeholder:text-gray-400 dark:placeholder:text-white/30"
+            className="w-full pl-11 pr-4 py-3 border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121213]/60 text-[#121213] dark:text-white text-sm outline-none focus:border-[#D4AF7A] transition-colors placeholder:text-neutral-400 dark:placeholder:text-white/30"
             style={{ fontFamily: "Georgia, serif" }}
           />
         </div>
@@ -92,8 +92,8 @@ export default function Blog() {
                 onClick={() => setActiveTag(tag)}
                 className={`flex items-center gap-1.5 px-4 py-1.5 text-xs border transition-colors ${
                   activeTag === tag
-                    ? "border-[#D4AF7A] bg-[#D4AF7A] text-[#121C2D]"
-                    : "border-gray-200 dark:border-white/10 text-gray-500 dark:text-white/40 hover:border-[#D4AF7A] hover:text-[#D4AF7A] dark:hover:border-[#D4AF7A] dark:hover:text-[#D4AF7A]"
+                    ? "border-[#D4AF7A] bg-[#D4AF7A] text-[#121213]"
+                    : "border-neutral-200 dark:border-white/10 text-neutral-500 dark:text-white/40 hover:border-[#D4AF7A] hover:text-[#D4AF7A] dark:hover:border-[#D4AF7A] dark:hover:text-[#D4AF7A]"
                 }`}
                 style={{ fontFamily: "Georgia, serif", letterSpacing: "0.1em" }}
               >
@@ -109,22 +109,22 @@ export default function Blog() {
           <div className="flex flex-col gap-6">
             {[1, 2, 3].map(i => (
               <div key={i} className="animate-pulse">
-                <div className="h-3 bg-gray-100 dark:bg-white/10 w-24 mb-4 rounded" />
-                <div className="h-6 bg-gray-100 dark:bg-white/10 w-3/4 mb-3 rounded" />
-                <div className="h-4 bg-gray-100 dark:bg-white/10 w-full mb-2 rounded" />
-                <div className="h-4 bg-gray-100 dark:bg-white/10 w-2/3 rounded" />
+                <div className="h-3 bg-neutral-100 dark:bg-white/10 w-24 mb-4 rounded" />
+                <div className="h-6 bg-neutral-100 dark:bg-white/10 w-3/4 mb-3 rounded" />
+                <div className="h-4 bg-neutral-100 dark:bg-white/10 w-full mb-2 rounded" />
+                <div className="h-4 bg-neutral-100 dark:bg-white/10 w-2/3 rounded" />
               </div>
             ))}
           </div>
         ) : filtered.length === 0 ? (
           <div className="text-center py-24">
-            <BookOpen className="w-8 h-8 text-gray-300 dark:text-white/20 mx-auto mb-4" />
-            <p className="text-gray-400 dark:text-white/40 text-sm" style={{ fontFamily: "Georgia, serif" }}>
+            <BookOpen className="w-8 h-8 text-neutral-300 dark:text-white/20 mx-auto mb-4" />
+            <p className="text-neutral-400 dark:text-white/40 text-sm" style={{ fontFamily: "Georgia, serif" }}>
               {posts.length === 0 ? "No articles published yet. Send your first newsletter to get started." : "No articles match your search."}
             </p>
           </div>
         ) : (
-          <div className="flex flex-col divide-y divide-gray-200 dark:divide-white/10">
+          <div className="flex flex-col divide-y divide-neutral-200 dark:divide-white/10">
             {filtered.map((post, i) => (
               <motion.article
                 key={post.id}
@@ -137,18 +137,18 @@ export default function Blog() {
                   <span className="text-[#D4AF7A] text-xs tracking-[3px] uppercase" style={{ fontFamily: "Georgia, serif" }}>
                     Issue No. {post.issue || "—"}
                   </span>
-                  <span className="text-gray-300 dark:text-white/20 text-xs">·</span>
-                  <span className="flex items-center gap-1.5 text-gray-400 dark:text-white/40 text-xs" style={{ fontFamily: "Georgia, serif" }}>
+                  <span className="text-neutral-300 dark:text-white/20 text-xs">·</span>
+                  <span className="flex items-center gap-1.5 text-neutral-400 dark:text-white/40 text-xs" style={{ fontFamily: "Georgia, serif" }}>
                     <Calendar className="w-3 h-3" />
                     {new Date(post.sent_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
                   </span>
                 </div>
 
-                <h2 className="text-2xl font-normal text-[#121C2D] dark:text-white mb-3 leading-tight group-hover:text-[#D4AF7A] transition-colors" style={{ fontFamily: "Georgia, serif" }}>
+                <h2 className="text-2xl font-normal text-[#121213] dark:text-white mb-3 leading-tight group-hover:text-[#D4AF7A] transition-colors" style={{ fontFamily: "Georgia, serif" }}>
                   {post.hero_title || post.subject}
                 </h2>
 
-                <p className="text-gray-500 dark:text-white/50 text-sm leading-relaxed mb-5 line-clamp-2" style={{ fontFamily: "Georgia, serif" }}>
+                <p className="text-neutral-500 dark:text-white/50 text-sm leading-relaxed mb-5 line-clamp-2" style={{ fontFamily: "Georgia, serif" }}>
                   {post.hero_intro}
                 </p>
 
@@ -165,7 +165,7 @@ export default function Blog() {
 
                 {/* Featured image thumbnail */}
                 {post.image_url && (
-                  <div className="mb-5 overflow-hidden border border-gray-200 dark:border-white/10">
+                  <div className="mb-5 overflow-hidden border border-neutral-200 dark:border-white/10">
                     <img
                       src={post.image_url}
                       alt={post.hero_title}
@@ -176,7 +176,7 @@ export default function Blog() {
 
                 <Link
                   to={createPageUrl("BlogPost") + `?id=${post.id}`}
-                  className="inline-flex items-center gap-2 text-xs text-[#121C2D] dark:text-white border border-[#121C2D] dark:border-white/30 px-5 py-2.5 hover:bg-[#121C2D] hover:text-[#D4AF7A] dark:hover:bg-[#D4AF7A] dark:hover:text-[#121C2D] dark:hover:border-[#D4AF7A] transition-colors"
+                  className="inline-flex items-center gap-2 text-xs text-[#121213] dark:text-white border border-[#121213] dark:border-white/30 px-5 py-2.5 hover:bg-[#121213] hover:text-[#D4AF7A] dark:hover:bg-[#D4AF7A] dark:hover:text-[#121213] dark:hover:border-[#D4AF7A] transition-colors"
                   style={{ fontFamily: "Georgia, serif", letterSpacing: "0.15em", textTransform: "uppercase" }}
                 >
                   Read Article <ArrowRight className="w-3 h-3" />

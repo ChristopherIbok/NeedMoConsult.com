@@ -25,7 +25,7 @@ export default function CaseStudyRelated({ relatedSlugs }) {
   if (!related.length) return null;
 
   return (
-    <section className="py-16 bg-[#F7F7F7] dark:bg-[#1A2332]">
+    <section className="py-16 bg-[#F7F7F7] dark:bg-[#161616]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -33,7 +33,7 @@ export default function CaseStudyRelated({ relatedSlugs }) {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-[#1A2332] dark:text-white">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#161616] dark:text-white">
             More Success Stories
           </h2>
         </motion.div>
@@ -47,7 +47,7 @@ export default function CaseStudyRelated({ relatedSlugs }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-white dark:bg-[#1E2830] rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group"
+                className="bg-white dark:bg-[#1E1E1F] rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group"
               >
                 <div className="relative h-48 overflow-hidden">
                   <img
@@ -55,7 +55,7 @@ export default function CaseStudyRelated({ relatedSlugs }) {
                     alt={cs.client}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1A2332]/80 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#161616]/80 to-transparent" />
                   <div className="absolute bottom-4 left-4 text-4xl">
                     {cs.logo}
                   </div>
@@ -64,10 +64,10 @@ export default function CaseStudyRelated({ relatedSlugs }) {
                   <p className="text-[#D4AF7A] text-xs font-semibold uppercase tracking-wider mb-1">
                     {cs.industry}
                   </p>
-                  <h3 className="font-bold text-[#1A2332] dark:text-white text-lg mb-2">
+                  <h3 className="font-bold text-[#161616] dark:text-white text-lg mb-2">
                     {cs.client}
                   </h3>
-                  <p className="text-sm text-[#555] dark:text-gray-400 mb-4 line-clamp-2">
+                  <p className="text-sm text-[#555] dark:text-neutral-400 mb-4 line-clamp-2">
                     {cs.tagline}
                   </p>
                   <Link
@@ -94,7 +94,7 @@ export default function CaseStudyRelated({ relatedSlugs }) {
               className={`w-2 h-2 rounded-full transition-all ${
                 i === current % related.length
                   ? "bg-[#D4AF7A] w-6"
-                  : "bg-gray-300 dark:bg-white/20"
+                  : "bg-neutral-300 dark:bg-white/20"
               }`}
             />
           ))}

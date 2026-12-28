@@ -38,10 +38,10 @@ function Meeting({ token, meetingId, onLeave }) {
   }
 
   return (
-    <div className="bg-slate-800 rounded-xl p-4">
+    <div className="bg-neutral-800 rounded-xl p-4">
       <div className="flex justify-between items-center mb-4">
         <div className="text-white">
-          <span className="text-slate-400">Participants:</span> {participantCount}
+          <span className="text-neutral-400">Participants:</span> {participantCount}
         </div>
         <button
           onClick={handleLeave}
@@ -53,8 +53,8 @@ function Meeting({ token, meetingId, onLeave }) {
 
       <div className="grid grid-cols-2 gap-4 mb-4">
         {self && (
-          <div className="bg-slate-900 rounded-lg p-4">
-            <div className="text-slate-400 text-sm mb-2">You</div>
+          <div className="bg-neutral-900 rounded-lg p-4">
+            <div className="text-neutral-400 text-sm mb-2">You</div>
             <div className="text-white mb-2">{self.name || "You"}</div>
             <div className="flex gap-2">
               <button
@@ -74,7 +74,7 @@ function Meeting({ token, meetingId, onLeave }) {
         )}
       </div>
 
-      <div className="text-slate-500 text-sm text-center">
+      <div className="text-neutral-500 text-sm text-center">
         Status: {roomJoined ? "Joined" : roomJoined === false ? "Not joined" : "Connecting..."}
       </div>
     </div>
@@ -210,8 +210,8 @@ export default function Call() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
-      <div className="bg-slate-800 rounded-xl p-8 w-full max-w-md">
+    <div className="min-h-screen bg-neutral-900 flex items-center justify-center p-4">
+      <div className="bg-neutral-800 rounded-xl p-8 w-full max-w-md">
         <h1 className="text-2xl font-bold text-white mb-6 text-center">NeedMo Meeting</h1>
         
         {error && (
@@ -220,32 +220,32 @@ export default function Call() {
         
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="block text-slate-400 mb-1">Email</label>
+            <label className="block text-neutral-400 mb-1">Email</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-slate-700 text-white rounded-lg px-4 py-2"
+              className="w-full bg-neutral-700 text-white rounded-lg px-4 py-2"
               required
             />
           </div>
           <div>
-            <label className="block text-slate-400 mb-1">Password</label>
+            <label className="block text-neutral-400 mb-1">Password</label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-slate-700 text-white rounded-lg px-4 py-2"
+              className="w-full bg-neutral-700 text-white rounded-lg px-4 py-2"
               required
             />
           </div>
           <div>
-            <label className="block text-slate-400 mb-1">Your Name</label>
+            <label className="block text-neutral-400 mb-1">Your Name</label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full bg-slate-700 text-white rounded-lg px-4 py-2"
+              className="w-full bg-neutral-700 text-white rounded-lg px-4 py-2"
               placeholder="Enter your name"
             />
           </div>
@@ -259,12 +259,12 @@ export default function Call() {
         </form>
 
         <div className="mt-4">
-          <label className="block text-slate-400 mb-1">Meeting ID</label>
+          <label className="block text-neutral-400 mb-1">Meeting ID</label>
           <input
             type="text"
             value={roomSlug}
             onChange={(e) => setRoomSlug(e.target.value)}
-            className="w-full bg-slate-700 text-white rounded-lg px-4 py-2"
+            className="w-full bg-neutral-700 text-white rounded-lg px-4 py-2"
             placeholder="Enter meeting ID"
           />
         </div>
@@ -285,7 +285,7 @@ export default function Call() {
           Create New Meeting
         </button>
 
-        <p className="text-slate-500 text-sm mt-6 text-center">
+        <p className="text-neutral-500 text-sm mt-6 text-center">
           Powered by Cloudflare RealtimeKit
         </p>
       </div>

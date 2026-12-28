@@ -25,7 +25,7 @@ const values = [
 
 export default function ValueProps() {
   return (
-    <section className="py-20 md:py-28 bg-[#F7F7F7] dark:bg-[#1A2332]">
+    <section className="py-20 md:py-28 bg-[#F7F7F7] dark:bg-[#161616]">
       <div className="site-container">
         <div className="grid md:grid-cols-3 gap-10 lg:gap-16">
           {values.map((value, index) => (
@@ -44,11 +44,11 @@ export default function ValueProps() {
                 <value.icon className="w-8 h-8 text-[#D4AF7A]" />
               </motion.div>
 
-              <h3 className="text-xl font-bold text-[#1A2332] dark:text-white mb-4">
+              <h3 className="text-xl font-bold text-[#161616] dark:text-white mb-4">
                 {value.title}
               </h3>
 
-              <p className="text-[#333333] dark:text-gray-400 leading-relaxed max-w-xs mx-auto">
+              <p className="text-[#333333] dark:text-neutral-400 leading-relaxed max-w-xs mx-auto">
                 {value.description}
               </p>
             </motion.div>

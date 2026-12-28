@@ -8,21 +8,21 @@ export default function PageNotFound() {
   const { user, isAuthenticated } = useAuth();
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-slate-50">
+    <div className="min-h-screen flex items-center justify-center p-6 bg-neutral-50">
       <div className="max-w-md w-full">
         <div className="text-center space-y-6">
           <div className="space-y-2">
-            <h1 className="text-7xl font-light text-slate-300">404</h1>
-            <div className="h-0.5 w-16 bg-slate-200 mx-auto"></div>
+            <h1 className="text-7xl font-light text-neutral-300">404</h1>
+            <div className="h-0.5 w-16 bg-neutral-200 mx-auto"></div>
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-2xl font-medium text-slate-800">
+            <h2 className="text-2xl font-medium text-neutral-800">
               Page Not Found
             </h2>
-            <p className="text-slate-600 leading-relaxed">
+            <p className="text-neutral-600 leading-relaxed">
               The page{" "}
-              <span className="font-medium text-slate-700">"{pageName}"</span>{" "}
+              <span className="font-medium text-neutral-700">"{pageName}"</span>{" "}
               could not be found in this application.
             </p>
           </div>
@@ -30,7 +30,7 @@ export default function PageNotFound() {
           <div className="pt-6">
             <button
               onClick={() => (window.location.href = "/")}
-              className="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500"
+              className="inline-flex items-center px-4 py-2 text-sm font-medium text-neutral-700 bg-white border border-neutral-200 rounded-lg hover:bg-neutral-50 hover:border-neutral-300 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-neutral-500"
             >
               <svg
                 className="w-4 h-4 mr-2"

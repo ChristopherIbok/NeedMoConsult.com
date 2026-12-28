@@ -65,15 +65,15 @@ export default function NewsletterPopup() {
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
           >
-            <div className="bg-white dark:bg-[#1A2332] rounded-3xl shadow-2xl w-full max-w-md pointer-events-auto overflow-hidden">
+            <div className="bg-white dark:bg-[#161616] rounded-3xl shadow-2xl w-full max-w-md pointer-events-auto overflow-hidden">
               <div className="h-2 bg-gradient-to-r from-[#D4AF7A] to-[#FF9A6C]" />
 
               <div className="p-8 relative">
                 <button
                   onClick={dismiss}
-                  className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/20 transition-colors"
+                  className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-200 dark:hover:bg-white/20 transition-colors"
                 >
-                  <X className="w-4 h-4 text-gray-600 dark:text-white" />
+                  <X className="w-4 h-4 text-neutral-600 dark:text-white" />
                 </button>
 
                 {!done ? (
@@ -82,10 +82,10 @@ export default function NewsletterPopup() {
                       <Mail className="w-7 h-7 text-[#D4AF7A]" />
                     </div>
 
-                    <h2 className="text-2xl font-bold text-[#1A2332] dark:text-white mb-2">
+                    <h2 className="text-2xl font-bold text-[#161616] dark:text-white mb-2">
                       Stay in the Loop
                     </h2>
-                    <p className="text-gray-500 dark:text-gray-400 text-sm mb-6">
+                    <p className="text-neutral-500 dark:text-neutral-400 text-sm mb-6">
                       Get exclusive social media tips, case studies, and growth
                       strategies delivered straight to your inbox.
                     </p>
@@ -114,7 +114,7 @@ export default function NewsletterPopup() {
                       </Button>
                     </form>
 
-                    <p className="text-center text-xs text-gray-400 mt-4">
+                    <p className="text-center text-xs text-neutral-400 mt-4">
                       No spam, ever. Unsubscribe anytime.
                     </p>
                   </>
@@ -127,10 +127,10 @@ export default function NewsletterPopup() {
                     <div className="w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mx-auto mb-4">
                       <Sparkles className="w-8 h-8 text-green-500" />
                     </div>
-                    <h3 className="text-xl font-bold text-[#1A2332] dark:text-white mb-2">
+                    <h3 className="text-xl font-bold text-[#161616] dark:text-white mb-2">
                       You're in!
                     </h3>
-                    <p className="text-gray-500 dark:text-gray-400 text-sm">
+                    <p className="text-neutral-500 dark:text-neutral-400 text-sm">
                       Check your inbox — a welcome email is on its way.
                     </p>
                   </motion.div>

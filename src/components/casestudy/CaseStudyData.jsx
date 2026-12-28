@@ -154,7 +154,7 @@ export const caseStudies = [
       { month: "Month 4", followers: 6200 },
     ],
     engagementData: [
-      { label: "Before", value: 1.8, color: "#94a3b8" },
+      { label: "Before", value: 1.8, color: "#A4A29E" },
       { label: "After", value: 8.5, color: "#D4AF7A" },
     ],
     topPosts: [
@@ -376,7 +376,7 @@ export const caseStudies = [
       { month: "Month 3", followers: 14500 },
     ],
     engagementData: [
-      { label: "Before", value: 0, color: "#94a3b8" },
+      { label: "Before", value: 0, color: "#A4A29E" },
       { label: "After", value: 12.4, color: "#D4AF7A" },
     ],
     topPosts: [
@@ -549,7 +549,7 @@ export const caseStudies = [
       { month: "Month 6", followers: 14400 },
     ],
     engagementData: [
-      { label: "Before", value: 2.1, color: "#94a3b8" },
+      { label: "Before", value: 2.1, color: "#A4A29E" },
       { label: "After", value: 7.9, color: "#D4AF7A" },
     ],
     topPosts: [

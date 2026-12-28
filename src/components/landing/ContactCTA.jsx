@@ -24,8 +24,8 @@ export default function ContactCTA() {
   return (
     <section className="relative py-16 md:py-28 overflow-hidden">
       {/* Solid two-tone navy background */}
-      <div className="absolute inset-0 bg-[#1A2332]" />
-      <div className="absolute inset-0 bg-gradient-to-br from-[#1A2332] via-[#1E2A3A] to-[#2A3E5C]" />
+      <div className="absolute inset-0 bg-[#161616]" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#161616] via-[#1E2A3A] to-[#2A3E5C]" />
 
       {/* Dot pattern */}
       <div className="absolute inset-0 opacity-[0.04]"
@@ -49,7 +49,7 @@ export default function ContactCTA() {
           </p>
 
           <Link to={createPageUrl("Contact")} className="block sm:inline-block">
-            <button className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#D4AF7A] hover:bg-[#C49A5E] active:scale-[0.98] text-[#1A2332] font-bold rounded-md transition-all min-h-[52px] px-6 sm:px-10 text-sm sm:text-base">
+            <button className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#D4AF7A] hover:bg-[#C49A5E] active:scale-[0.98] text-[#161616] font-bold rounded-md transition-all min-h-[52px] px-6 sm:px-10 text-sm sm:text-base">
               <span className="hidden sm:inline">Book a Free 30-Minute Strategy Call</span>
               <span className="sm:hidden">Book a Free Strategy Call</span>
               <ArrowRight className="w-4 h-4 flex-shrink-0" />

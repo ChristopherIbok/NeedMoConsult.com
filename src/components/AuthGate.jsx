@@ -47,7 +47,7 @@ export default function AuthGate({ onAuth }) {
   return (
     <div className="min-h-screen relative flex items-center justify-center px-4">
       <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center" />
-      <div className="absolute inset-0 bg-gradient-to-br from-[#1A2332]/90 via-[#0D1117]/85 to-[#1A2332]/90" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#161616]/90 via-[#0D0D0E]/85 to-[#161616]/90" />
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#D4AF7A]/5 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-[#D4AF7A]/3 rounded-full blur-3xl" />
@@ -55,7 +55,7 @@ export default function AuthGate({ onAuth }) {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className={`relative w-full max-w-sm bg-[#0F1824]/80 backdrop-blur-sm rounded-2xl p-8 border border-white/10 ${shake ? "animate-shake" : ""}`}
+        className={`relative w-full max-w-sm bg-[#111112]/80 backdrop-blur-sm rounded-2xl p-8 border border-white/10 ${shake ? "animate-shake" : ""}`}
         style={{ boxShadow: "0 24px 60px rgba(0,0,0,0.5)" }}
       >
         <div className="flex justify-center mb-4">
@@ -97,7 +97,7 @@ export default function AuthGate({ onAuth }) {
         <button
           onClick={handleSubmit}
           disabled={loading}
-          className="w-full bg-gradient-to-r from-[#D4AF7A] to-[#C49A5E] hover:from-[#C49A5E] hover:to-[#D4AF7A] text-[#1A2332] font-bold py-3 rounded-xl transition-all text-sm shadow-lg shadow-[#D4AF7A]/20 disabled:opacity-50"
+          className="w-full bg-gradient-to-r from-[#D4AF7A] to-[#C49A5E] hover:from-[#C49A5E] hover:to-[#D4AF7A] text-[#161616] font-bold py-3 rounded-xl transition-all text-sm shadow-lg shadow-[#D4AF7A]/20 disabled:opacity-50"
         >
           {loading ? "Signing in..." : "Sign In"}
         </button>

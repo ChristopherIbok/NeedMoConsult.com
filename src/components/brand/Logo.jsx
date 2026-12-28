@@ -3,13 +3,13 @@ import { useTheme } from "@/components/ui/ThemeProvider";
 
 /**
  * NeedMo Consult logo.
- * The artwork lives in /public/brand. "on-dark" has white lettering, "on-light" has navy.
+ * The artwork lives in /public/brand. "on-dark" has white lettering, "on-light" has black.
  *
  * - LogoHorizontal : N beside needmo / CONSULT (header, documents)
  * - LogoStacked    : N above needmo / CONSULT (hero, square spaces)
  * - LogoFooter     : side by side, always for dark backgrounds
  * - NMark          : the gold N alone
- * - NMIcon         : the gold N on a navy tile (app icon, favicon)
+ * - NMIcon         : the gold N on a black tile (app icon, favicon)
  * - LogoBadge      : square profile picture
  */
 const ART = {
@@ -65,7 +65,7 @@ export function NMIcon({ size = 40, className = "" }) {
 export function LogoBadge({ size = 120, className = "" }) {
   return (
     <div
-      className={`flex items-center justify-center rounded-full bg-[#1A2332] ${className}`}
+      className={`flex items-center justify-center rounded-full bg-[#161616] ${className}`}
       style={{ width: size, height: size }}
     >
       <NMark size={size * 0.46} />

@@ -85,7 +85,7 @@ export default function About() {
         url="https://needmoconsult.com/About"
       />
       {/* Hero */}
-      <section className="py-20 md:py-28 bg-gradient-to-b from-white to-[#F7F7F7] dark:from-[#0F1419] dark:to-[#1A2332]">
+      <section className="py-20 md:py-28 bg-gradient-to-b from-white to-[#F7F7F7] dark:from-[#0E0E0F] dark:to-[#161616]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -95,17 +95,17 @@ export default function About() {
               <p className="text-[#D4AF7A] text-sm font-semibold uppercase tracking-widest mb-4">
                 About Us
               </p>
-              <h1 className="text-4xl md:text-5xl font-bold text-[#1A2332] dark:text-white mb-6 leading-tight">
+              <h1 className="text-4xl md:text-5xl font-bold text-[#161616] dark:text-white mb-6 leading-tight">
                 Built for Brands That Refuse to Settle
               </h1>
-              <p className="text-lg text-[#333333] dark:text-gray-400 leading-relaxed mb-6">
+              <p className="text-lg text-[#333333] dark:text-neutral-400 leading-relaxed mb-6">
                 NeedMo Consult is a results-driven social media agency for
                 businesses, creators, and brands that know they deserve more. We
                 don't believe in vanity metrics. We believe in strategy,
                 creativity, and consistency — and we measure success by the
                 results we deliver.
               </p>
-              <p className="text-lg text-[#333333] dark:text-gray-400 leading-relaxed">
+              <p className="text-lg text-[#333333] dark:text-neutral-400 leading-relaxed">
                 Whether you're a local business building your first social
                 presence or an established brand scaling to new platforms, we're
                 here to help you show up online with confidence, clarity, and
@@ -125,12 +125,12 @@ export default function About() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: index * 0.1 + 0.2 }}
-                    className="bg-white dark:bg-[#1E2830] rounded-2xl p-6 text-center shadow-lg"
+                    className="bg-white dark:bg-[#1E1E1F] rounded-2xl p-6 text-center shadow-lg"
                   >
                     <p className="text-3xl font-bold text-[#D4AF7A]">
                       {stat.value}
                     </p>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                    <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
                       {stat.label}
                     </p>
                   </motion.div>
@@ -142,7 +142,7 @@ export default function About() {
       </section>
 
       {/* Mission */}
-      <section className="py-20 bg-[#1A2332] dark:bg-[#0A0F14]">
+      <section className="py-20 bg-[#161616] dark:bg-[#0A0F14]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -153,7 +153,7 @@ export default function About() {
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
               Our Mission
             </h2>
-            <p className="text-xl text-gray-300 leading-relaxed">
+            <p className="text-xl text-neutral-300 leading-relaxed">
               To empower businesses and creators with strategic, creative, and
               results-driven social media solutions that build real connections
               and drive measurable growth.
@@ -163,7 +163,7 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section className="py-20 bg-white dark:bg-[#0F1419]">
+      <section className="py-20 bg-white dark:bg-[#0E0E0F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -174,7 +174,7 @@ export default function About() {
             <p className="text-[#D4AF7A] text-sm font-semibold uppercase tracking-widest mb-4">
               What We Stand For
             </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#1A2332] dark:text-white">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#161616] dark:text-white">
               Our Core Values
             </h2>
           </motion.div>
@@ -192,10 +192,10 @@ export default function About() {
                 <div className="w-14 h-14 rounded-2xl bg-[#D4AF7A]/10 flex items-center justify-center mx-auto mb-5">
                   <value.icon className="w-7 h-7 text-[#D4AF7A]" />
                 </div>
-                <h3 className="text-lg font-bold text-[#1A2332] dark:text-white mb-3">
+                <h3 className="text-lg font-bold text-[#161616] dark:text-white mb-3">
                   {value.title}
                 </h3>
-                <p className="text-[#333333] dark:text-gray-400 text-sm leading-relaxed">
+                <p className="text-[#333333] dark:text-neutral-400 text-sm leading-relaxed">
                   {value.description}
                 </p>
               </motion.div>
@@ -205,7 +205,7 @@ export default function About() {
       </section>
 
       {/* Team */}
-      <section className="py-20 bg-[#F7F7F7] dark:bg-[#1A2332]">
+      <section className="py-20 bg-[#F7F7F7] dark:bg-[#161616]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -216,10 +216,10 @@ export default function About() {
             <p className="text-[#D4AF7A] text-sm font-semibold uppercase tracking-widest mb-4">
               Meet The Team
             </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#1A2332] dark:text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#161616] dark:text-white mb-4">
               The People Behind the Magic
             </h2>
-            <p className="text-lg text-[#333333] dark:text-gray-400 max-w-2xl mx-auto">
+            <p className="text-lg text-[#333333] dark:text-neutral-400 max-w-2xl mx-auto">
               A small but mighty team of strategists, creatives, and growth
               experts dedicated to your success.
             </p>
@@ -233,7 +233,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white dark:bg-[#1E2830] rounded-2xl overflow-hidden shadow-lg"
+                className="bg-white dark:bg-[#1E1E1F] rounded-2xl overflow-hidden shadow-lg"
               >
                 <div className="aspect-square overflow-hidden">
                   <img
@@ -246,13 +246,13 @@ export default function About() {
                   />
                 </div>
                 <div className="p-6 text-center">
-                  <h3 className="text-lg font-bold text-[#1A2332] dark:text-white mb-1">
+                  <h3 className="text-lg font-bold text-[#161616] dark:text-white mb-1">
                     {member.name}
                   </h3>
                   <p className="text-[#D4AF7A] text-sm font-medium mb-3">
                     {member.role}
                   </p>
-                  <p className="text-[#333333] dark:text-gray-400 text-sm">
+                  <p className="text-[#333333] dark:text-neutral-400 text-sm">
                     {member.bio}
                   </p>
                 </div>
@@ -263,7 +263,7 @@ export default function About() {
       </section>
 
       {/* Why Us */}
-      <section className="py-20 bg-white dark:bg-[#0F1419]">
+      <section className="py-20 bg-white dark:bg-[#0E0E0F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -274,7 +274,7 @@ export default function About() {
               <p className="text-[#D4AF7A] text-sm font-semibold uppercase tracking-widest mb-4">
                 Why Choose Us
               </p>
-              <h2 className="text-3xl md:text-4xl font-bold text-[#1A2332] dark:text-white mb-6">
+              <h2 className="text-3xl md:text-4xl font-bold text-[#161616] dark:text-white mb-6">
                 What Sets NEEDMO Apart
               </h2>
               <div className="space-y-6">
@@ -308,10 +308,10 @@ export default function About() {
                       <TrendingUp className="w-4 h-4 text-[#D4AF7A]" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-[#1A2332] dark:text-white mb-1">
+                      <h3 className="font-bold text-[#161616] dark:text-white mb-1">
                         {item.title}
                       </h3>
-                      <p className="text-[#333333] dark:text-gray-400 text-sm">
+                      <p className="text-[#333333] dark:text-neutral-400 text-sm">
                         {item.desc}
                       </p>
                     </div>

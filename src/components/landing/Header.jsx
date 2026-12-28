@@ -35,7 +35,7 @@ export default function Header() {
       <header
         className={`fixed inset-x-0 top-0 z-50 w-full transition-all duration-300 ${
           isScrolled
-            ? "bg-white/90 dark:bg-[#0D1117]/90 backdrop-blur-md shadow-lg"
+            ? "bg-white/90 dark:bg-[#0D0D0E]/90 backdrop-blur-md shadow-lg"
             : "bg-transparent"
         }`}
       >
@@ -54,10 +54,10 @@ export default function Header() {
                   to={createPageUrl(item.page)}
                   className="text-sm font-medium transition-colors relative group"
                   style={{
-                    color: isDark ? "#FFFFFF" : "#2D2D3A",
+                    color: isDark ? "#FFFFFF" : "#2B2B2D",
                   }}
                   onMouseEnter={(e) => e.currentTarget.style.color = "#D4AF7A"}
-                  onMouseLeave={(e) => e.currentTarget.style.color = isDark ? "#FFFFFF" : "#2D2D3A"}
+                  onMouseLeave={(e) => e.currentTarget.style.color = isDark ? "#FFFFFF" : "#2B2B2D"}
                 >
                   {item.name}
                   <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#D4AF7A] transition-all group-hover:w-full" />
@@ -83,7 +83,7 @@ export default function Header() {
                 onClick={toggleTheme}
                 whileTap={{ rotate: 180, scale: 0.85 }}
                 transition={{ duration: 0.3 }}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
                 aria-label="Toggle theme"
               >
                 <AnimatePresence mode="wait" initial={false}>
@@ -95,7 +95,7 @@ export default function Header() {
                       exit={{ rotate: 90, opacity: 0 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <Moon className="w-5 h-5 text-[#121C2D]" />
+                      <Moon className="w-5 h-5 text-[#121213]" />
                     </motion.span>
                   ) : (
                     <motion.span
@@ -112,7 +112,7 @@ export default function Header() {
               </motion.button>
 
               <Link to={createPageUrl("Contact")} className="hidden md:block">
-                <Button className="bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#121C2D] font-semibold px-6 transition-all hover:scale-105 btn-ripple">
+                <Button className="bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#121213] font-semibold px-6 transition-all hover:scale-105 btn-ripple">
                   Book Free Strategy Call
                 </Button>
               </Link>

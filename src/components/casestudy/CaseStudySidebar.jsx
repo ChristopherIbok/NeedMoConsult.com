@@ -14,32 +14,32 @@ export default function CaseStudySidebar({ study }) {
       initial={{ opacity: 0, x: 20 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
-      className="bg-[#F7F7F7] dark:bg-[#1A2332] rounded-2xl p-6 space-y-4 sticky top-28"
+      className="bg-[#F7F7F7] dark:bg-[#161616] rounded-2xl p-6 space-y-4 sticky top-28"
     >
-      <h3 className="text-lg font-bold text-[#1A2332] dark:text-white mb-6">
+      <h3 className="text-lg font-bold text-[#161616] dark:text-white mb-6">
         Project Details
       </h3>
       {infoItems.map((item) => (
         <div
           key={item.key}
-          className="bg-white dark:bg-[#1E2830] rounded-xl p-4 flex items-start gap-3"
+          className="bg-white dark:bg-[#1E1E1F] rounded-xl p-4 flex items-start gap-3"
         >
           <span className="text-2xl">{item.icon}</span>
           <div>
-            <div className="text-xs text-gray-400 uppercase tracking-wider mb-0.5">
+            <div className="text-xs text-neutral-400 uppercase tracking-wider mb-0.5">
               {item.label}
             </div>
-            <div className="text-sm font-medium text-[#1A2332] dark:text-white">
+            <div className="text-sm font-medium text-[#161616] dark:text-white">
               {study[item.key]}
             </div>
           </div>
         </div>
       ))}
       {study.website && (
-        <div className="bg-white dark:bg-[#1E2830] rounded-xl p-4 flex items-start gap-3">
+        <div className="bg-white dark:bg-[#1E1E1F] rounded-xl p-4 flex items-start gap-3">
           <span className="text-2xl">🔗</span>
           <div>
-            <div className="text-xs text-gray-400 uppercase tracking-wider mb-0.5">
+            <div className="text-xs text-neutral-400 uppercase tracking-wider mb-0.5">
               Website
             </div>
             <a

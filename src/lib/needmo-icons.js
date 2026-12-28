@@ -110,7 +110,7 @@ export function NeedMoIcon({ name, size = 20, className = "" }) {
 export function createZoomStyleToolbar() {
   return {
     container: {
-      background: "rgba(26, 35, 50, 0.95)",
+      background: "rgba(22,22,22, 0.95)",
       backdropFilter: "blur(10px)",
       borderRadius: "12px",
       padding: "8px 16px",
@@ -151,7 +151,7 @@ export function createZoomStyleToolbar() {
 
 export const zoomColors = {
   background: {
-    primary: "#1A2332",
+    primary: "#161616",
     secondary: "#2D3748",
     hover: "#3A4A5E",
     dark: "#141414",
@@ -163,11 +163,11 @@ export const zoomColors = {
   },
   text: {
     primary: "#FFFFFF",
-    secondary: "#A0AEC0",
-    muted: "#718096",
+    secondary: "#A4A29E",
+    muted: "#77756F",
   },
   border: {
-    default: "#4A5568",
+    default: "#484745",
     hover: "#D4AF7A",
   },
   status: {
@@ -188,7 +188,7 @@ export const zoomLayout = {
   sidebar: {
     width: "320px",
     position: "right",
-    background: "rgba(26, 35, 50, 0.95)",
+    background: "rgba(22,22,22, 0.95)",
   },
   participant: {
     borderRadius: "8px",

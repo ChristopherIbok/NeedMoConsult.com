@@ -44,7 +44,7 @@ export default function Contact() {
       />
 
       {/* Hero */}
-      <section className="py-20 md:py-28 bg-gradient-to-b from-white to-[#F4F4F6] dark:from-[#0D1117] dark:to-[#121C2D]">
+      <section className="py-20 md:py-28 bg-gradient-to-b from-white to-[#F6F6F5] dark:from-[#0D0D0E] dark:to-[#121213]">
         <div className="site-container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -54,10 +54,10 @@ export default function Contact() {
             <p className="text-[#D4AF7A] text-sm font-semibold uppercase tracking-widest mb-4">
               Get In Touch
             </p>
-            <h1 className="text-4xl md:text-5xl font-bold text-[#121C2D] dark:text-white mb-6">
+            <h1 className="text-4xl md:text-5xl font-bold text-[#121213] dark:text-white mb-6">
               Let's Talk About Your Brand
             </h1>
-            <p className="text-lg text-[#2D2D3A] dark:text-gray-400">
+            <p className="text-lg text-[#2B2B2D] dark:text-neutral-400">
               Book a free 30-minute strategy call or reach out directly — we'd
               love to hear from you.
             </p>
@@ -66,7 +66,7 @@ export default function Contact() {
       </section>
 
       {/* Contact Info + Booking */}
-      <section className="py-20 bg-white dark:bg-[#0D1117]">
+      <section className="py-20 bg-white dark:bg-[#0D0D0E]">
         <div className="site-container">
           <div className="grid lg:grid-cols-3 gap-12">
 
@@ -76,7 +76,7 @@ export default function Contact() {
               animate={{ opacity: 1, x: 0 }}
               className="lg:col-span-1"
             >
-              <div className="bg-[#121C2D] dark:bg-[#0D1117] rounded-3xl p-8 text-white h-full">
+              <div className="bg-[#121213] dark:bg-[#0D0D0E] rounded-3xl p-8 text-white h-full">
                 <h2 className="text-2xl font-bold mb-8">Contact Information</h2>
 
                 <div className="space-y-6">
@@ -87,7 +87,7 @@ export default function Contact() {
                     <Mail className="w-3.5 h-3.5 mt-1 text-[#D4AF7A]" />
                     <div>
                       <p className="font-medium">Email</p>
-                      <p className="text-gray-400">hello@needmoconsult.com</p>
+                      <p className="text-neutral-400">hello@needmoconsult.com</p>
                     </div>
                   </a>
 
@@ -98,7 +98,7 @@ export default function Contact() {
                     <Phone className="w-3.5 h-3.5 mt-1 text-[#D4AF7A]" />
                     <div>
                       <p className="font-medium">Phone</p>
-                      <p className="text-gray-400">+234 (706) 898-4590</p>
+                      <p className="text-neutral-400">+234 (706) 898-4590</p>
                     </div>
                   </a>
 
@@ -106,7 +106,7 @@ export default function Contact() {
                     <MapPin className="w-3.5 h-3.5 mt-1 text-[#D4AF7A]" />
                     <div>
                       <p className="font-medium">Location</p>
-                      <p className="text-gray-400">Remote-First Agency</p>
+                      <p className="text-neutral-400">Remote-First Agency</p>
                     </div>
                   </div>
 
@@ -114,14 +114,14 @@ export default function Contact() {
                     <Clock className="w-3.5 h-3.5 mt-1 text-[#D4AF7A]" />
                     <div>
                       <p className="font-medium">Your Local Time</p>
-                      <p className="text-gray-400">{localTime}</p>
-                      <p className="text-gray-500 text-sm">{timezone}</p>
+                      <p className="text-neutral-400">{localTime}</p>
+                      <p className="text-neutral-500 text-sm">{timezone}</p>
                     </div>
                   </div>
                 </div>
 
                 <div className="mt-10 pt-8 border-t border-white/10">
-                  <p className="text-sm text-gray-400 mb-4">Follow us</p>
+                  <p className="text-sm text-neutral-400 mb-4">Follow us</p>
                   <div className="flex gap-4">
                     {[
                       { Icon: Instagram, href: "https://instagram.com/needmoconsult", label: "Instagram" },
@@ -144,7 +144,7 @@ export default function Contact() {
                 </div>
 
                 <div className="mt-8 p-4 bg-white/5 rounded-xl">
-                  <p className="text-sm text-gray-400 italic">
+                  <p className="text-sm text-neutral-400 italic">
                     Our team typically responds within 24 hours during business days.
                   </p>
                 </div>

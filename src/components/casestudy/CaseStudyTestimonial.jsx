@@ -13,7 +13,7 @@ export default function CaseStudyTestimonial({ testimonial }) {
           <div className="text-6xl text-[#D4AF7A]/30 font-serif leading-none mb-4">
             "
           </div>
-          <blockquote className="text-xl md:text-2xl text-[#1A2332] dark:text-white italic leading-[1.8] mb-10 font-light">
+          <blockquote className="text-xl md:text-2xl text-[#161616] dark:text-white italic leading-[1.8] mb-10 font-light">
             {testimonial.quote}
           </blockquote>
 
@@ -24,10 +24,10 @@ export default function CaseStudyTestimonial({ testimonial }) {
               className="w-16 h-16 rounded-full object-cover border-2 border-[#D4AF7A]/30"
             />
             <div className="text-left">
-              <div className="font-bold text-[#1A2332] dark:text-white">
+              <div className="font-bold text-[#161616] dark:text-white">
                 {testimonial.name}
               </div>
-              <div className="text-sm text-[#555] dark:text-gray-400">
+              <div className="text-sm text-[#555] dark:text-neutral-400">
                 {testimonial.title}
               </div>
               <div className="text-sm text-[#D4AF7A] font-medium">

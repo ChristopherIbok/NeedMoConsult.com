@@ -67,7 +67,7 @@ export default function HeroSection() {
           className="w-full h-full object-cover object-center"
         />
         {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0D1117]/80 via-[#0D1117]/60 to-[#0D1117]/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0D0D0E]/80 via-[#0D0D0E]/60 to-[#0D0D0E]/90" />
       </div>
 
       {/* ── Main content ── */}
@@ -130,7 +130,7 @@ export default function HeroSection() {
               <Link to={createPageUrl("Contact")} className="block">
                 <Button
                   size="lg"
-                  className="w-full sm:w-auto bg-[#D4AF7A] hover:bg-[#C49A5E] active:scale-[0.98] text-[#1A2332] font-semibold px-8 py-4 text-base sm:text-lg transition-all min-h-[52px] btn-ripple"
+                  className="w-full sm:w-auto bg-[#D4AF7A] hover:bg-[#C49A5E] active:scale-[0.98] text-[#161616] font-semibold px-8 py-4 text-base sm:text-lg transition-all min-h-[52px] btn-ripple"
                 >
                   Book a Free Strategy Call
                   <ArrowRight className="ml-2 w-5 h-5" />
@@ -140,7 +140,7 @@ export default function HeroSection() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="w-full sm:w-auto border-2 border-[#1A2332] dark:border-white text-[#1A2332] dark:text-white hover:bg-[#1A2332] hover:text-white dark:hover:F9F7F4 dark:hover:text-[#1A2332] active:scale-[0.98] font-semibold px-8 py-4 text-base sm:text-lg transition-all min-h-[52px]"
+                  className="w-full sm:w-auto border-2 border-[#161616] dark:border-white text-[#161616] dark:text-white hover:bg-[#161616] hover:text-white dark:hover:F9F7F4 dark:hover:text-[#161616] active:scale-[0.98] font-semibold px-8 py-4 text-base sm:text-lg transition-all min-h-[52px]"
                 >
                   See Our Services
                 </Button>
@@ -198,7 +198,7 @@ export default function HeroSection() {
               <motion.div
                 animate={{ y: [0, 15, 0] }}
                 transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="absolute top-20 right-10 w-32 h-32 rounded-full bg-[#1A2332] dark:F9F7F4/10"
+                className="absolute top-20 right-10 w-32 h-32 rounded-full bg-[#161616] dark:F9F7F4/10"
               />
 
               {/* Small gold circle */}
@@ -212,20 +212,20 @@ export default function HeroSection() {
               <motion.div
                 animate={{ y: [0, 10, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.75 }}
-                className="absolute bottom-20 right-0 F9F7F4 dark:bg-[#1E2830] rounded-2xl shadow-2xl p-6 w-64"
+                className="absolute bottom-20 right-0 F9F7F4 dark:bg-[#1E1E1F] rounded-2xl shadow-2xl p-6 w-64"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#D4AF7A] to-[#E0C48A]" />
                   <div>
-                    <p className="font-semibold text-[#1A2332] dark:text-white text-sm">@needmoconsult</p>
-                    <p className="text-xs text-gray-500">Just now</p>
+                    <p className="font-semibold text-[#161616] dark:text-white text-sm">@needmoconsult</p>
+                    <p className="text-xs text-neutral-500">Just now</p>
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full w-full" />
-                  <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full w-3/4" />
+                  <div className="h-2 bg-neutral-200 dark:bg-neutral-700 rounded-full w-full" />
+                  <div className="h-2 bg-neutral-200 dark:bg-neutral-700 rounded-full w-3/4" />
                 </div>
-                <div className="flex items-center gap-4 mt-4 text-gray-500 text-xs">
+                <div className="flex items-center gap-4 mt-4 text-neutral-500 text-xs">
                   <span>❤️ 2.4K</span>
                   <span>💬 186</span>
                   <span>📤 89</span>
@@ -236,12 +236,12 @@ export default function HeroSection() {
               <motion.div
                 animate={{ y: [0, -15, 0] }}
                 transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1.25 }}
-                className="absolute top-10 left-0 F9F7F4 dark:bg-[#1E2830] rounded-2xl shadow-2xl p-5 w-48"
+                className="absolute top-10 left-0 F9F7F4 dark:bg-[#1E1E1F] rounded-2xl shadow-2xl p-5 w-48"
               >
-                <p className="text-xs text-gray-500 mb-1">Engagement Rate</p>
+                <p className="text-xs text-neutral-500 mb-1">Engagement Rate</p>
                 <p className="text-2xl font-bold text-[#D4AF7A]">+250%</p>
                 <div className="flex items-center gap-1 mt-2">
-                  <div className="w-full h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                  <div className="w-full h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-full overflow-hidden">
                     <div className="w-[85%] h-full bg-[#D4AF7A] rounded-full" />
                   </div>
                 </div>

@@ -51,7 +51,7 @@ export default function PrivacyPolicy() {
       />
 
       {/* Hero */}
-      <section className="py-20 bg-gradient-to-b from-white to-[#F7F7F7] dark:from-[#0F1419] dark:to-[#1A2332]">
+      <section className="py-20 bg-gradient-to-b from-white to-[#F7F7F7] dark:from-[#0E0E0F] dark:to-[#161616]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -61,10 +61,10 @@ export default function PrivacyPolicy() {
             <p className="text-[#D4AF7A] text-sm font-semibold uppercase tracking-widest mb-4">
               Legal
             </p>
-            <h1 className="text-4xl md:text-5xl font-bold text-[#1A2332] dark:text-white mb-4">
+            <h1 className="text-4xl md:text-5xl font-bold text-[#161616] dark:text-white mb-4">
               Privacy Policy
             </h1>
-            <p className="text-gray-500 dark:text-gray-400 text-sm">
+            <p className="text-neutral-500 dark:text-neutral-400 text-sm">
               Last updated: February 26, 2026
             </p>
           </motion.div>
@@ -72,13 +72,13 @@ export default function PrivacyPolicy() {
       </section>
 
       {/* Content */}
-      <section className="py-16 bg-white dark:bg-[#0F1419]">
+      <section className="py-16 bg-white dark:bg-[#0E0E0F]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-[#333333] dark:text-gray-300 text-base leading-relaxed mb-10"
+            className="text-[#333333] dark:text-neutral-300 text-base leading-relaxed mb-10"
           >
             At NEEDMO CONSULT, we are committed to protecting your privacy. This
             Privacy Policy explains how we collect, use, disclose, and safeguard
@@ -93,10 +93,10 @@ export default function PrivacyPolicy() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 + i * 0.05 }}
               >
-                <h2 className="text-xl font-bold text-[#1A2332] dark:text-white mb-3">
+                <h2 className="text-xl font-bold text-[#161616] dark:text-white mb-3">
                   {section.title}
                 </h2>
-                <p className="text-[#333333] dark:text-gray-300 text-sm leading-relaxed whitespace-pre-line">
+                <p className="text-[#333333] dark:text-neutral-300 text-sm leading-relaxed whitespace-pre-line">
                   {section.content}
                 </p>
               </motion.div>

@@ -23,7 +23,7 @@ function Field({ className, ...props }) {
 function FieldLabel({ className, ...props }) {
   return (
     <label
-      className={cn("text-sm font-medium text-[#121C2D] dark:text-white", className)}
+      className={cn("text-sm font-medium text-[#121213] dark:text-white", className)}
       {...props}
     />
   );

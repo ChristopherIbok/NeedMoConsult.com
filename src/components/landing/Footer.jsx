@@ -38,7 +38,7 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#121C2D] dark:bg-[#0D1117]">
+    <footer className="bg-[#121213] dark:bg-[#0D0D0E]">
       <div className="site-container section-y-sm">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
 
@@ -49,7 +49,7 @@ export default function Footer() {
                 <LogoFooter />
               </Link>
             </div>
-            <p className="text-gray-400 text-sm">Your Brand Deserves More</p>
+            <p className="text-neutral-400 text-sm">Your Brand Deserves More</p>
             <div className="flex items-center justify-center md:justify-start gap-4">
               {socials.map((social) => (
                 <a
@@ -57,7 +57,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-500 hover:text-[#D4AF7A] transition-colors"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-neutral-500 hover:text-[#D4AF7A] transition-colors"
                   aria-label={social.label}
                 >
                   <social.icon className="w-3.5 h-3.5" />
@@ -74,7 +74,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <Link
                     to={createPageUrl(link.page)}
-                    className="block min-h-[44px] flex items-center justify-center md:justify-start text-gray-400 text-sm hover:text-[#D4AF7A] transition-colors leading-[2.2]"
+                    className="block min-h-[44px] flex items-center justify-center md:justify-start text-neutral-400 text-sm hover:text-[#D4AF7A] transition-colors leading-[2.2]"
                   >
                     {link.name}
                   </Link>
@@ -91,7 +91,7 @@ export default function Footer() {
                 <li key={service.name}>
                   <Link
                     to={createPageUrl(service.page)}
-                    className="block min-h-[44px] flex items-center justify-center md:justify-start text-gray-400 text-sm hover:text-[#D4AF7A] transition-colors leading-[2.2]"
+                    className="block min-h-[44px] flex items-center justify-center md:justify-start text-neutral-400 text-sm hover:text-[#D4AF7A] transition-colors leading-[2.2]"
                   >
                     {service.name}
                   </Link>
@@ -107,7 +107,7 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:hello@needmoconsult.com"
-                  className="min-h-[44px] flex items-center justify-center md:justify-start gap-3 text-gray-400 text-sm hover:text-[#D4AF7A] transition-colors"
+                  className="min-h-[44px] flex items-center justify-center md:justify-start gap-3 text-neutral-400 text-sm hover:text-[#D4AF7A] transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#D4AF7A] flex-shrink-0" />
                   hello@needmoconsult.com
@@ -116,7 +116,7 @@ export default function Footer() {
               <li>
                 <a
                   href="tel:+2347068984590"
-                  className="min-h-[44px] flex items-center justify-center md:justify-start gap-3 text-gray-400 text-sm hover:text-[#D4AF7A] transition-colors"
+                  className="min-h-[44px] flex items-center justify-center md:justify-start gap-3 text-neutral-400 text-sm hover:text-[#D4AF7A] transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#D4AF7A] flex-shrink-0" />
                   +234 (706) 898-4590
@@ -124,7 +124,7 @@ export default function Footer() {
               </li>
               <li className="min-h-[44px] flex items-center justify-center md:justify-start gap-3">
                 <MapPin className="w-3.5 h-3.5 text-[#D4AF7A] flex-shrink-0" />
-                <span className="text-gray-400 text-sm">Remote-First Agency</span>
+                <span className="text-neutral-400 text-sm">Remote-First Agency</span>
               </li>
             </ul>
           </div>
@@ -132,20 +132,20 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-white/10 flex flex-col items-center gap-3 md:flex-row md:justify-between">
-          <p className="text-gray-500 text-xs sm:text-sm text-center">
+          <p className="text-neutral-500 text-xs sm:text-sm text-center">
             © 2026 NEEDMO CONSULT. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
             <Link
               to={createPageUrl("PrivacyPolicy")}
-              className="text-gray-500 text-xs sm:text-sm hover:text-[#D4AF7A] transition-colors"
+              className="text-neutral-500 text-xs sm:text-sm hover:text-[#D4AF7A] transition-colors"
             >
               Privacy Policy
             </Link>
-            <span className="text-gray-600">·</span>
+            <span className="text-neutral-600">·</span>
             <Link
               to={createPageUrl("TermsOfUse")}
-              className="text-gray-500 text-xs sm:text-sm hover:text-[#D4AF7A] transition-colors"
+              className="text-neutral-500 text-xs sm:text-sm hover:text-[#D4AF7A] transition-colors"
             >
               Terms of Use
             </Link>

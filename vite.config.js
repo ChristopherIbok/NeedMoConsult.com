@@ -21,6 +21,7 @@ export default defineConfig({
   },
   build: {
     target: 'esnext',
+    assetsDir: 'app',
     commonjsOptions: {
       transformMixedEsModules: true,
     },

@@ -99,16 +99,16 @@ export default function Pricing() {
       />
 
       {/* Hero */}
-      <section className="py-20 md:py-28 bg-gradient-to-b from-[#F9F7F4] to-white dark:from-[#0E0E0F] dark:to-[#161616]">
+      <section className="py-20 md:py-28 bg-gradient-to-b from-sand-light to-white dark:from-night dark:to-night-2">
         <div className="site-container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-center max-w-3xl mx-auto"
           >
-            <p className="text-[#D4AF7A] text-sm font-semibold uppercase tracking-widest mb-4">Transparent Pricing</p>
-            <h1 className="text-4xl md:text-5xl font-bold text-[#161616] dark:text-white mb-6">Simple, Flexible Pricing</h1>
-            <p className="text-lg text-[#555555] dark:text-neutral-400 mb-4">Choose a package that fits your goals. No hidden fees, no surprises.</p>
+            <p className="text-brand text-sm font-semibold uppercase tracking-widest mb-4">Transparent Pricing</p>
+            <h1 className="text-4xl md:text-5xl font-bold text-ink dark:text-white mb-6">Simple, Flexible Pricing</h1>
+            <p className="text-lg text-ink-mute dark:text-neutral-400 mb-4">Choose a package that fits your goals. No hidden fees, no surprises.</p>
             <div className="flex items-center justify-center gap-3 mt-2">
               <label className="text-sm text-neutral-500 dark:text-neutral-400">Currency:</label>
               <select
@@ -124,7 +124,7 @@ export default function Pricing() {
                     setExchangeRate(1);
                   }
                 }}
-                className="text-sm border border-neutral-200 dark:border-[#2E2E30] bg-white dark:bg-[#1E1E1F] text-[#161616] dark:text-white rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#D4AF7A] cursor-pointer"
+                className="text-sm border border-neutral-200 dark:border-night-3 bg-white dark:bg-night-2 text-ink dark:text-white rounded-lg px-3 py-1.5 focus:outline-none focus:border-brand cursor-pointer"
               >
                 {Object.entries(CURRENCY_SYMBOL).map(([code, symbol]) => (
                   <option key={code} value={code}>{symbol} {code}</option>
@@ -136,7 +136,7 @@ export default function Pricing() {
       </section>
 
       {/* Pricing Cards */}
-      <section className="py-20 bg-[#F9F7F4] dark:bg-[#0E0E0F]">
+      <section className="py-20 bg-sand-light dark:bg-night">
         <div className="site-container">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {packages.map((pkg, index) => (
@@ -146,25 +146,25 @@ export default function Pricing() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08 }}
-                className={`relative bg-white dark:bg-[#1E1E1F] rounded-2xl p-4 sm:p-6 border-2 transition-all duration-300 hover:border-[#D4AF7A] ${
+                className={`relative bg-white dark:bg-night-2 rounded-2xl p-4 sm:p-6 border-2 transition-all duration-300 hover:border-brand ${
                   pkg.popular
-                    ? "border-[#D4AF7A] scale-[1.02] shadow-xl"
-                    : "border-neutral-200 dark:border-[#2E2E30] overflow-hidden"
+                    ? "border-brand scale-[1.02] shadow-xl"
+                    : "border-neutral-200 dark:border-night-3 overflow-hidden"
                 }`}
               >
                 {pkg.popular && (
-                  <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#D4AF7A] text-[#161616] font-semibold px-4 py-1 whitespace-nowrap">
+                  <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand text-onbrand font-semibold px-4 py-1 whitespace-nowrap">
                     <Star className="w-3 h-3 mr-1 fill-current" />
                     Most Popular
                   </Badge>
                 )}
 
                 <div className="text-center mb-4 sm:mb-6 pt-2">
-                  <h3 className="text-lg sm:text-xl font-bold text-[#161616] dark:text-white mb-1 sm:mb-2">{pkg.name}</h3>
+                  <h3 className="text-lg sm:text-xl font-bold text-ink dark:text-white mb-1 sm:mb-2">{pkg.name}</h3>
                   <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 italic mb-3 sm:mb-4">{pkg.target}</p>
                   <div>
                     <span className="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400 block mb-1 uppercase tracking-wider">Starting at</span>
-                    <span className="text-3xl sm:text-4xl font-bold text-[#161616] dark:text-white">{formatPrice(pkg.basePrice)}</span>
+                    <span className="text-3xl sm:text-4xl font-bold text-ink dark:text-white">{formatPrice(pkg.basePrice)}</span>
                     <span className="text-neutral-500 dark:text-neutral-400 text-sm">/mo</span>
                   </div>
                 </div>
@@ -175,8 +175,8 @@ export default function Pricing() {
                     <ul className="space-y-1.5 sm:space-y-2">
                       {pkg.features.map((feature) => (
                         <li key={feature} className="flex items-start gap-2">
-                          <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D4AF7A] flex-shrink-0 mt-0.5" />
-                          <span className="text-xs sm:text-sm text-[#333333] dark:text-neutral-300 leading-tight">{feature}</span>
+                          <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand flex-shrink-0 mt-0.5" />
+                          <span className="text-xs sm:text-sm text-ink-soft dark:text-neutral-300 leading-tight">{feature}</span>
                         </li>
                       ))}
                     </ul>
@@ -201,8 +201,8 @@ export default function Pricing() {
                 <Link to={createPageUrl("Contact")} className="block">
                   <Button className={`w-full font-semibold transition-all hover:scale-[1.02] text-sm sm:text-base ${
                     pkg.popular
-                      ? "bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#161616]"
-                      : "bg-[#161616] hover:bg-[#2A2A2C] text-white dark:bg-white dark:text-[#161616] dark:hover:bg-neutral-100"
+                      ? "bg-brand hover:bg-brand-hover text-onbrand"
+                      : "bg-panel hover:bg-panel-hover text-white dark:bg-white dark:text-ink dark:hover:bg-neutral-100"
                   }`}>
                     Get Started
                   </Button>
@@ -217,8 +217,8 @@ export default function Pricing() {
             viewport={{ once: true }}
             className="text-center mt-12"
           >
-            <p className="text-[#555555] dark:text-neutral-400 mb-2">Need something custom? Let's build a package that fits your exact needs.</p>
-            <Link to={createPageUrl("Contact")} className="text-[#D4AF7A] font-medium hover:underline inline-flex items-center gap-1">
+            <p className="text-ink-mute dark:text-neutral-400 mb-2">Need something custom? Let's build a package that fits your exact needs.</p>
+            <Link to={createPageUrl("Contact")} className="text-brand font-medium hover:underline inline-flex items-center gap-1">
               Contact us for custom pricing <ArrowRight className="w-4 h-4" />
             </Link>
           </motion.div>
@@ -226,7 +226,7 @@ export default function Pricing() {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 bg-white dark:bg-[#161616]">
+      <section className="py-20 bg-white dark:bg-night-2">
         <div className="site-container max-w-3xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -234,8 +234,8 @@ export default function Pricing() {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <HelpCircle className="w-10 h-10 text-[#D4AF7A] mx-auto mb-4" />
-            <h2 className="text-3xl md:text-4xl font-bold text-[#161616] dark:text-white mb-4">Frequently Asked Questions</h2>
+            <HelpCircle className="w-10 h-10 text-brand mx-auto mb-4" />
+            <h2 className="text-3xl md:text-4xl font-bold text-ink dark:text-white mb-4">Frequently Asked Questions</h2>
           </motion.div>
 
           <Accordion type="single" collapsible className="space-y-4">
@@ -247,11 +247,11 @@ export default function Pricing() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.05 }}
               >
-                <AccordionItem value={`item-${index}`} className="bg-[#F9F7F4] dark:bg-[#1E1E1F] rounded-xl px-6 border-none shadow-sm">
-                  <AccordionTrigger className="text-left font-semibold text-[#161616] dark:text-white hover:no-underline py-5">
+                <AccordionItem value={`item-${index}`} className="bg-sand-light dark:bg-night-2 rounded-xl px-6 border-none shadow-sm">
+                  <AccordionTrigger className="text-left font-semibold text-ink dark:text-white hover:no-underline py-5">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-[#555555] dark:text-neutral-400 pb-5">
+                  <AccordionContent className="text-ink-mute dark:text-neutral-400 pb-5">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>

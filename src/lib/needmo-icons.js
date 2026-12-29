@@ -110,7 +110,7 @@ export function NeedMoIcon({ name, size = 20, className = "" }) {
 export function createZoomStyleToolbar() {
   return {
     container: {
-      background: "rgba(22,22,22, 0.95)",
+      background: "rgba(148,102,63, 0.95)",
       backdropFilter: "blur(10px)",
       borderRadius: "12px",
       padding: "8px 16px",
@@ -121,15 +121,15 @@ export function createZoomStyleToolbar() {
       padding: "8px 12px",
       transition: "all 0.15s ease",
       "&:hover": {
-        background: "rgba(212, 175, 122, 0.1)",
+        background: "rgba(148, 102, 63, 0.1)",
       },
       "&:active": {
         transform: "scale(0.95)",
       },
     },
     buttonActive: {
-      background: "rgba(212, 175, 122, 0.2)",
-      color: "#D4AF7A",
+      background: "rgba(148, 102, 63, 0.2)",
+      color: "#94663F",
     },
     buttonMuted: {
       background: "rgba(245, 101, 101, 0.2)",
@@ -151,15 +151,15 @@ export function createZoomStyleToolbar() {
 
 export const zoomColors = {
   background: {
-    primary: "#161616",
-    secondary: "#2D3748",
-    hover: "#3A4A5E",
-    dark: "#141414",
+    primary: "#94663F",
+    secondary: "#7E5533",
+    hover: "#7E5533",
+    dark: "#3A281B",
   },
   accent: {
-    primary: "#D4AF7A",
-    hover: "#C49A5E",
-    blue: "#0E72ED",
+    primary: "#94663F",
+    hover: "#7E5533",
+    blue: "#94663F",
   },
   text: {
     primary: "#FFFFFF",
@@ -168,7 +168,7 @@ export const zoomColors = {
   },
   border: {
     default: "#484745",
-    hover: "#D4AF7A",
+    hover: "#94663F",
   },
   status: {
     success: "#48BB78",
@@ -188,7 +188,7 @@ export const zoomLayout = {
   sidebar: {
     width: "320px",
     position: "right",
-    background: "rgba(22,22,22, 0.95)",
+    background: "rgba(148,102,63, 0.95)",
   },
   participant: {
     borderRadius: "8px",

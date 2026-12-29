@@ -65,8 +65,8 @@ export default function NewsletterPopup() {
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
           >
-            <div className="bg-white dark:bg-[#161616] rounded-3xl shadow-2xl w-full max-w-md pointer-events-auto overflow-hidden">
-              <div className="h-2 bg-gradient-to-r from-[#D4AF7A] to-[#FF9A6C]" />
+            <div className="bg-white dark:bg-night-2 rounded-3xl shadow-2xl w-full max-w-md pointer-events-auto overflow-hidden">
+              <div className="h-2 bg-gradient-to-r from-brand to-sand" />
 
               <div className="p-8 relative">
                 <button
@@ -78,11 +78,11 @@ export default function NewsletterPopup() {
 
                 {!done ? (
                   <>
-                    <div className="w-14 h-14 rounded-2xl bg-[#D4AF7A]/10 flex items-center justify-center mb-5">
-                      <Mail className="w-7 h-7 text-[#D4AF7A]" />
+                    <div className="w-14 h-14 rounded-2xl bg-brand/10 flex items-center justify-center mb-5">
+                      <Mail className="w-7 h-7 text-brand" />
                     </div>
 
-                    <h2 className="text-2xl font-bold text-[#161616] dark:text-white mb-2">
+                    <h2 className="text-2xl font-bold text-ink dark:text-white mb-2">
                       Stay in the Loop
                     </h2>
                     <p className="text-neutral-500 dark:text-neutral-400 text-sm mb-6">
@@ -107,7 +107,7 @@ export default function NewsletterPopup() {
                       />
                       <Button
                         type="submit"
-                        className="w-full h-11 bg-[#D4AF7A] hover:bg-[#C49A5E] text-white font-semibold"
+                        className="w-full h-11 bg-brand hover:bg-brand-hover text-onbrand font-semibold"
                         disabled={submitting}
                       >
                         {submitting ? "Subscribing..." : "Subscribe — It's Free"}
@@ -127,7 +127,7 @@ export default function NewsletterPopup() {
                     <div className="w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mx-auto mb-4">
                       <Sparkles className="w-8 h-8 text-green-500" />
                     </div>
-                    <h3 className="text-xl font-bold text-[#161616] dark:text-white mb-2">
+                    <h3 className="text-xl font-bold text-ink dark:text-white mb-2">
                       You're in!
                     </h3>
                     <p className="text-neutral-500 dark:text-neutral-400 text-sm">

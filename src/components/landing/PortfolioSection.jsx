@@ -96,7 +96,7 @@ export default function PortfolioSection() {
     : portfolioItems.filter((item) => item.category === activeCategory);
 
   return (
-    <section className="py-20 md:py-28 bg-[#F9F7F4] dark:bg-[#161616]">
+    <section className="py-20 md:py-28 bg-sand-light dark:bg-night-2">
       <div className="site-container">
 
         {/* Header */}
@@ -107,11 +107,11 @@ export default function PortfolioSection() {
           transition={{ delay: 0.1 }}
           className="text-center mb-12"
         >
-          <p className="text-[#D4AF7A] text-sm font-semibold uppercase tracking-widest mb-4">Our Work</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-[#161616] dark:text-white mb-4">
+          <p className="text-brand text-sm font-semibold uppercase tracking-widest mb-4">Our Work</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-ink dark:text-white mb-4">
             Work That Speaks for Itself
           </h2>
-          <p className="text-lg text-[#555555] dark:text-neutral-400 max-w-2xl mx-auto">
+          <p className="text-lg text-ink-mute dark:text-neutral-400 max-w-2xl mx-auto">
             Real campaigns. Real results. Real growth for brands like yours.
           </p>
         </motion.div>
@@ -124,8 +124,8 @@ export default function PortfolioSection() {
               onClick={() => setActiveCategory(cat.id)}
               className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all whitespace-nowrap ${
                 activeCategory === cat.id
-                  ? "bg-[#D4AF7A] text-[#161616]"
-                  : "bg-white dark:bg-[#1E1E1F] text-[#333333] dark:text-neutral-300 border border-neutral-200 dark:border-[#2E2E30] hover:border-[#D4AF7A]"
+                  ? "bg-brand text-onbrand"
+                  : "bg-white dark:bg-night-2 text-ink-soft dark:text-neutral-300 border border-neutral-200 dark:border-night-3 hover:border-brand"
               }`}
             >
               {cat.label}
@@ -144,7 +144,7 @@ export default function PortfolioSection() {
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ delay: 0.05 + index * 0.08 }}
                 whileHover={{ y: -8 }}
-                className={`group relative bg-white dark:bg-[#1E1E1F] rounded-2xl overflow-hidden shadow-lg transition-all duration-300 hover:shadow-2xl ${
+                className={`group relative bg-white dark:bg-night-2 rounded-2xl overflow-hidden shadow-lg transition-all duration-300 hover:shadow-2xl ${
                   item.featured ? "md:col-span-2 lg:col-span-1" : ""
                 }`}
               >
@@ -157,7 +157,7 @@ export default function PortfolioSection() {
                   />
 
                   {/* Hover overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#161616]/90 via-[#161616]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                  <div className="absolute inset-0 bg-gradient-to-t from-panel/90 via-panel/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
                     <p className="text-white/90 text-sm mb-3">{item.description}</p>
                     <div className="flex flex-wrap gap-2">
                       {Object.entries(item.results).map(([key, value]) => (
@@ -172,28 +172,28 @@ export default function PortfolioSection() {
                   {item.type === "video" && (
                     <button
                       onClick={() => setSelectedItem(item)}
-                      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-[#D4AF7A] rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-lg"
+                      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-brand rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-lg"
                     >
                       <Play className="w-6 h-6 text-white fill-white ml-1" />
                     </button>
                   )}
 
                   {item.featured && (
-                    <Badge className="absolute top-4 left-4 bg-[#D4AF7A] text-[#161616] font-semibold">
+                    <Badge className="absolute top-4 left-4 bg-brand text-onbrand font-semibold">
                       Featured Project
                     </Badge>
                   )}
 
-                  <Badge className="absolute top-4 right-4 bg-white/90 dark:bg-[#1E1E1F]/90 text-[#333333] dark:text-neutral-300">
+                  <Badge className="absolute top-4 right-4 bg-white/90 dark:bg-night-2/90 text-ink-soft dark:text-neutral-300">
                     {categories.find((c) => c.id === item.category)?.label}
                   </Badge>
                 </div>
 
                 {/* Card content */}
                 <div className="p-6">
-                  <p className="text-sm text-[#D4AF7A] font-medium mb-1">{item.client}</p>
-                  <h3 className="text-lg font-bold text-[#161616] dark:text-white mb-2">{item.project}</h3>
-                  <button className="text-sm text-[#D4AF7A] font-medium flex items-center gap-1 hover:underline">
+                  <p className="text-sm text-brand font-medium mb-1">{item.client}</p>
+                  <h3 className="text-lg font-bold text-ink dark:text-white mb-2">{item.project}</h3>
+                  <button className="text-sm text-brand font-medium flex items-center gap-1 hover:underline">
                     View Details <ExternalLink className="w-3 h-3" />
                   </button>
                 </div>
@@ -208,7 +208,7 @@ export default function PortfolioSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="bg-white dark:bg-[#1E1E1F] rounded-2xl p-8 md:p-12 shadow-sm"
+          className="bg-white dark:bg-night-2 rounded-2xl p-8 md:p-12 shadow-sm"
         >
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
@@ -220,8 +220,8 @@ export default function PortfolioSection() {
                 transition={{ delay: 0.1 + index * 0.08 }}
                 className="text-center"
               >
-                <stat.icon className="w-8 h-8 text-[#D4AF7A] mx-auto mb-3" />
-                <p className="text-3xl md:text-4xl font-bold text-[#161616] dark:text-white flex items-baseline justify-center">
+                <stat.icon className="w-8 h-8 text-brand mx-auto mb-3" />
+                <p className="text-3xl md:text-4xl font-bold text-ink dark:text-white flex items-baseline justify-center">
                   <AnimatedCounter value={stat.numericValue} />
                   <span>{stat.suffix}</span>
                 </p>

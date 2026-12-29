@@ -40,7 +40,7 @@ const services = [
 
 export default function ServicesOverview() {
   return (
-    <section className="py-20 md:py-28 F9F7F4 dark:bg-[#0E0E0F]">
+    <section className="py-20 md:py-28 bg-white dark:bg-night">
       <div className="site-container">
         {/* Header */}
         <motion.div
@@ -50,13 +50,13 @@ export default function ServicesOverview() {
           transition={{ delay: 0.2 }}
           className="text-center mb-16"
         >
-          <p className="text-[#D4AF7A] text-sm font-semibold uppercase tracking-widest mb-4">
+          <p className="text-brand text-sm font-semibold uppercase tracking-widest mb-4">
             What We Do
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-[#161616] dark:text-white mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-ink dark:text-white mb-4">
             Our Services
           </h2>
-          <p className="text-lg text-[#333333] dark:text-neutral-400 max-w-2xl mx-auto">
+          <p className="text-lg text-ink-soft dark:text-neutral-400 max-w-2xl mx-auto">
             End-to-end social media management tailored to your growth goals
           </p>
         </motion.div>
@@ -76,22 +76,22 @@ export default function ServicesOverview() {
                 damping: 22,
               }}
               whileHover={{ y: -8, scale: 1.01, transition: { duration: 0.2 } }}
-              className="group relative F9F7F4 dark:bg-[#1E1E1F] border border-neutral-200 dark:border-[#2E2E30] rounded-2xl p-8 transition-shadow duration-300 hover:shadow-xl hover:shadow-black/5 dark:hover:shadow-black/20"
+              className="group relative bg-white dark:bg-night-2 border border-neutral-200 dark:border-night-3 rounded-2xl p-8 transition-shadow duration-300 hover:shadow-xl hover:shadow-black/5 dark:hover:shadow-black/20"
             >
               <div className="flex items-start gap-5">
-                <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-[#D4AF7A]/10 flex items-center justify-center group-hover:bg-[#D4AF7A] transition-colors">
-                  <service.icon className="w-6 h-6 text-[#D4AF7A] group-hover:text-white transition-colors" />
+                <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center group-hover:bg-brand transition-colors">
+                  <service.icon className="w-6 h-6 text-brand group-hover:text-white transition-colors" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-xl font-bold text-[#161616] dark:text-white mb-3">
+                  <h3 className="text-xl font-bold text-ink dark:text-white mb-3">
                     {service.title}
                   </h3>
-                  <p className="text-[#333333] dark:text-neutral-400 leading-relaxed mb-4">
+                  <p className="text-ink-soft dark:text-neutral-400 leading-relaxed mb-4">
                     {service.description}
                   </p>
                   <Link
                     to={createPageUrl("Services")}
-                    className="inline-flex items-center text-[#D4AF7A] font-medium text-sm hover:underline group-hover:gap-2 transition-all"
+                    className="inline-flex items-center text-brand font-medium text-sm hover:underline group-hover:gap-2 transition-all"
                   >
                     Learn More
                     <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
@@ -113,7 +113,7 @@ export default function ServicesOverview() {
           <Link to={createPageUrl("Services")}>
             <Button
               size="lg"
-              className="bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#161616] font-semibold px-8 transition-all hover:scale-105 btn-ripple"
+              className="bg-brand hover:bg-brand-hover text-onbrand font-semibold px-8 transition-all hover:scale-105 btn-ripple"
             >
               View All Services
               <ArrowRight className="ml-2 w-5 h-5" />

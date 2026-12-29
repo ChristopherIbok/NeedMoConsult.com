@@ -31,7 +31,7 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   return (
-    <section className="py-20 md:py-28 F9F7F4 dark:bg-[#0E0E0F]">
+    <section className="py-20 md:py-28 bg-white dark:bg-night">
       <div className="site-container">
         {/* Header */}
         <motion.div
@@ -41,13 +41,13 @@ export default function TestimonialsSection() {
           transition={{ delay: 0.2 }}
           className="text-center mb-16"
         >
-          <p className="text-[#D4AF7A] text-sm font-semibold uppercase tracking-widest mb-4">
+          <p className="text-brand text-sm font-semibold uppercase tracking-widest mb-4">
             Client Success
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-[#161616] dark:text-white mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-ink dark:text-white mb-4">
             Brands That Trust NEEDMO
           </h2>
-          <p className="text-lg text-[#333333] dark:text-neutral-400 max-w-2xl mx-auto">
+          <p className="text-lg text-ink-soft dark:text-neutral-400 max-w-2xl mx-auto">
             Real results from real partnerships
           </p>
         </motion.div>
@@ -62,11 +62,11 @@ export default function TestimonialsSection() {
               viewport={{ once: true }}
               transition={{ delay: 0.2 + index * 0.15 }}
               whileHover={{ y: -6, scale: 1.02, transition: { duration: 0.2 } }}
-              className="F9F7F4 dark:bg-[#1E1E1F] rounded-2xl p-6 md:p-8 shadow-lg shadow-black/5 dark:shadow-black/20 flex-shrink-0 w-[calc(100vw-56px)] sm:w-[340px] md:w-auto snap-start cursor-default hover:shadow-xl hover:shadow-black/10 dark:hover:shadow-black/30 transition-shadow duration-300"
+              className="bg-white dark:bg-night-2 rounded-2xl p-6 md:p-8 shadow-lg shadow-black/5 dark:shadow-black/20 flex-shrink-0 w-[calc(100vw-56px)] sm:w-[340px] md:w-auto snap-start cursor-default hover:shadow-xl hover:shadow-black/10 dark:hover:shadow-black/30 transition-shadow duration-300"
             >
-              <Quote className="w-8 h-8 md:w-10 md:h-10 text-[#D4AF7A] mb-4 md:mb-6" />
+              <Quote className="w-8 h-8 md:w-10 md:h-10 text-brand mb-4 md:mb-6" />
 
-              <p className="text-[#333333] dark:text-neutral-300 leading-relaxed italic mb-5 text-sm md:text-base">
+              <p className="text-ink-soft dark:text-neutral-300 leading-relaxed italic mb-5 text-sm md:text-base">
                 "{testimonial.quote}"
               </p>
 
@@ -74,7 +74,7 @@ export default function TestimonialsSection() {
                 {[...Array(5)].map((_, i) => (
                   <Star
                     key={i}
-                    className="w-4 h-4 text-[#D4AF7A] fill-current"
+                    className="w-4 h-4 text-brand fill-current"
                   />
                 ))}
               </div>
@@ -87,7 +87,7 @@ export default function TestimonialsSection() {
                   loading="lazy"
                 />
                 <div>
-                  <p className="font-semibold text-[#161616] dark:text-white text-sm md:text-base">
+                  <p className="font-semibold text-ink dark:text-white text-sm md:text-base">
                     {testimonial.name}
                   </p>
                   <p className="text-xs md:text-sm text-neutral-500 dark:text-neutral-400">

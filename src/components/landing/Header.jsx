@@ -34,8 +34,10 @@ export default function Header() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 w-full transition-all duration-300 ${
+          isHomeHero && !isScrolled ? "on-brown " : ""
+        }${
           isScrolled
-            ? "bg-white/90 dark:bg-[#0D0D0E]/90 backdrop-blur-md shadow-lg"
+            ? "bg-white/90 dark:bg-night/90 backdrop-blur-md shadow-lg"
             : "bg-transparent"
         }`}
       >
@@ -54,13 +56,13 @@ export default function Header() {
                   to={createPageUrl(item.page)}
                   className="text-sm font-medium transition-colors relative group"
                   style={{
-                    color: isDark ? "#FFFFFF" : "#2B2B2D",
+                    color: isDark ? "#FFFFFF" : "#2A211B",
                   }}
-                  onMouseEnter={(e) => e.currentTarget.style.color = "#D4AF7A"}
-                  onMouseLeave={(e) => e.currentTarget.style.color = isDark ? "#FFFFFF" : "#2B2B2D"}
+                  onMouseEnter={(e) => e.currentTarget.style.color = "rgb(var(--brand))"}
+                  onMouseLeave={(e) => e.currentTarget.style.color = isDark ? "#FFFFFF" : "#2A211B"}
                 >
                   {item.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#D4AF7A] transition-all group-hover:w-full" />
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand transition-all group-hover:w-full" />
                 </Link>
               ))}
             </nav>
@@ -72,11 +74,11 @@ export default function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 whileTap={{ scale: 0.9 }}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-[#D4AF7A]/20 transition-colors"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-brand/20 transition-colors"
                 aria-label="Start Video Call"
                 title="Start Video Call"
               >
-                <Video className="w-5 h-5 text-[#D4AF7A]" />
+                <Video className="w-5 h-5 text-brand" />
               </motion.a>
 
               <motion.button
@@ -95,7 +97,7 @@ export default function Header() {
                       exit={{ rotate: 90, opacity: 0 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <Moon className="w-5 h-5 text-[#121213]" />
+                      <Moon className={`w-5 h-5 ${isDark ? "text-white" : "text-ink"}`} />
                     </motion.span>
                   ) : (
                     <motion.span
@@ -112,7 +114,7 @@ export default function Header() {
               </motion.button>
 
               <Link to={createPageUrl("Contact")} className="hidden md:block">
-                <Button className="bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#121213] font-semibold px-6 transition-all hover:scale-105 btn-ripple">
+                <Button className="bg-brand hover:bg-brand-hover text-onbrand font-semibold px-6 transition-all hover:scale-105 btn-ripple">
                   Book Free Strategy Call
                 </Button>
               </Link>
@@ -124,7 +126,7 @@ export default function Header() {
       {/* Mobile bottom navigation */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-[#D4AF7A]/15 bg-white/90 px-3 py-3 shadow-[0_-18px_40px_rgba(15,23,42,0.12)] backdrop-blur-xl dark:border-white/10 dark:bg-[#081018]/90 lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-brand/15 bg-white/90 px-3 py-3 shadow-[0_-18px_40px_rgba(90,59,36,0.12)] backdrop-blur-xl dark:border-white/10 dark:bg-night/90 lg:hidden"
       >
         <div className="mx-auto grid max-w-3xl grid-cols-5 gap-2">
           {navItems.map((item) => {
@@ -133,7 +135,7 @@ export default function Header() {
               <Link
                 key={item.name}
                 to={createPageUrl(item.page)}
-                className="group flex h-12 w-12 items-center justify-center rounded-3xl border border-transparent bg-transparent text-[#8C7A5E] transition duration-200 hover:border-transparent hover:text-[#D4AF7A] active:scale-[0.98] dark:text-[#8C7A5E]"
+                className="group flex h-12 w-12 items-center justify-center rounded-3xl border border-transparent bg-transparent text-ink-mute transition duration-200 hover:border-transparent hover:text-brand active:scale-[0.98] dark:text-ink-mute"
                 aria-label={item.name}
               >
                 <Icon className="w-6 h-6" />

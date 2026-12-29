@@ -92,24 +92,24 @@ export default function Portfolio() {
       />
 
       {/* Hero */}
-      <section className="py-20 md:py-28 bg-gradient-to-b from-[#F9F7F4] to-white dark:from-[#0E0E0F] dark:to-[#161616]">
+      <section className="py-20 md:py-28 bg-gradient-to-b from-sand-light to-white dark:from-night dark:to-night-2">
         <div className="site-container">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center max-w-3xl mx-auto">
-            <p className="text-[#D4AF7A] text-sm font-semibold uppercase tracking-widest mb-4">Our Work</p>
-            <h1 className="text-4xl md:text-5xl font-bold text-[#161616] dark:text-white mb-6">Work That Speaks for Itself</h1>
-            <p className="text-lg text-[#555555] dark:text-neutral-400">Real campaigns. Real results. Real growth for brands like yours.</p>
+            <p className="text-brand text-sm font-semibold uppercase tracking-widest mb-4">Our Work</p>
+            <h1 className="text-4xl md:text-5xl font-bold text-ink dark:text-white mb-6">Work That Speaks for Itself</h1>
+            <p className="text-lg text-ink-mute dark:text-neutral-400">Real campaigns. Real results. Real growth for brands like yours.</p>
           </motion.div>
         </div>
       </section>
 
       {/* Stats */}
-      <section className="py-12 bg-white dark:bg-[#0E0E0F]">
+      <section className="py-12 bg-white dark:bg-night">
         <div className="site-container">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
               <motion.div key={stat.label} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.08 }} className="text-center">
-                <stat.icon className="w-8 h-8 text-[#D4AF7A] mx-auto mb-3" />
-                <p className="text-3xl md:text-4xl font-bold text-[#161616] dark:text-white">{stat.value}</p>
+                <stat.icon className="w-8 h-8 text-brand mx-auto mb-3" />
+                <p className="text-3xl md:text-4xl font-bold text-ink dark:text-white">{stat.value}</p>
                 <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">{stat.label}</p>
               </motion.div>
             ))}
@@ -118,7 +118,7 @@ export default function Portfolio() {
       </section>
 
       {/* Portfolio Grid */}
-      <section className="py-20 bg-[#F9F7F4] dark:bg-[#161616]">
+      <section className="py-20 bg-sand-light dark:bg-night-2">
         <div className="site-container">
           {/* Filter Tabs */}
           <div className="flex flex-wrap justify-center gap-3 mb-12 overflow-x-auto pb-2">
@@ -128,8 +128,8 @@ export default function Portfolio() {
                 onClick={() => setActiveCategory(cat.id)}
                 className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all whitespace-nowrap ${
                   activeCategory === cat.id
-                    ? "bg-[#D4AF7A] text-[#161616]"
-                    : "bg-white dark:bg-[#1E1E1F] text-[#333333] dark:text-neutral-300 border border-neutral-200 dark:border-[#2E2E30] hover:border-[#D4AF7A]"
+                    ? "bg-brand text-onbrand"
+                    : "bg-white dark:bg-night-2 text-ink-soft dark:text-neutral-300 border border-neutral-200 dark:border-night-3 hover:border-brand"
                 }`}
               >
                 {cat.label}
@@ -150,7 +150,7 @@ export default function Portfolio() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     transition={{ delay: index * 0.05 }}
-                    className="group break-inside-avoid bg-white dark:bg-[#1E1E1F] rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
+                    className="group break-inside-avoid bg-white dark:bg-night-2 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
                   >
                     {/* Thumbnail */}
                     <div className={`relative ${aspectClass} overflow-hidden`}>
@@ -171,7 +171,7 @@ export default function Portfolio() {
                         />
                       )}
                       {/* Hover overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#161616]/90 via-[#161616]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+                      <div className="absolute inset-0 bg-gradient-to-t from-panel/90 via-panel/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
                         <p className="text-white/90 text-sm mb-3 line-clamp-2">{item.description}</p>
                         <div className="flex flex-wrap gap-2">
                           {Object.entries(item.results || {}).filter(([, value]) => value).map(([key, value]) => (
@@ -183,15 +183,15 @@ export default function Portfolio() {
                       {(item.type === "video" || item.type === "self") && (
                         <button
                           onClick={() => setSelectedItem(item)}
-                          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-[#D4AF7A] rounded-full flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110"
+                          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-brand rounded-full flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110"
                         >
                           <Play className="w-6 h-6 text-white fill-white ml-1" />
                         </button>
                       )}
                       {item.featured && (
-                        <Badge className="absolute top-4 left-4 bg-[#D4AF7A] text-[#161616] font-semibold">Featured</Badge>
+                        <Badge className="absolute top-4 left-4 bg-brand text-onbrand font-semibold">Featured</Badge>
                       )}
-                      <Badge className="absolute top-4 right-4 bg-white/90 dark:bg-[#1E1E1F]/90 text-[#333333] dark:text-neutral-300">
+                      <Badge className="absolute top-4 right-4 bg-white/90 dark:bg-night-2/90 text-ink-soft dark:text-neutral-300">
                         {categories.find((c) => c.id === item.category)?.label}
                       </Badge>
                       {/* Orientation tag */}
@@ -204,8 +204,8 @@ export default function Portfolio() {
 
                     {/* Card footer */}
                     <div className="p-5">
-                      <p className="text-sm text-[#D4AF7A] font-medium mb-1">{item.client}</p>
-                      <h3 className="text-base font-bold text-[#161616] dark:text-white">{item.project}</h3>
+                      <p className="text-sm text-brand font-medium mb-1">{item.client}</p>
+                      <h3 className="text-base font-bold text-ink dark:text-white">{item.project}</h3>
                     </div>
                   </motion.div>
                 );
@@ -216,13 +216,13 @@ export default function Portfolio() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-white dark:bg-[#0E0E0F]">
+      <section className="py-20 bg-white dark:bg-night">
         <div className="site-container max-w-3xl mx-auto text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#161616] dark:text-white mb-4">Ready to See Your Brand Here?</h2>
-            <p className="text-lg text-[#555555] dark:text-neutral-400 mb-8">Let's create scroll-stopping content and real results for your business.</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-ink dark:text-white mb-4">Ready to See Your Brand Here?</h2>
+            <p className="text-lg text-ink-mute dark:text-neutral-400 mb-8">Let's create scroll-stopping content and real results for your business.</p>
             <Link to={createPageUrl("Contact")}>
-              <Button size="lg" className="bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#161616] font-semibold px-8">
+              <Button size="lg" className="bg-brand hover:bg-brand-hover text-onbrand font-semibold px-8">
                 Start Your Project <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </Link>

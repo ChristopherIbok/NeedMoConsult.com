@@ -20,7 +20,7 @@ const stats = [
 
 export default function AboutSection() {
   return (
-    <section className="py-20 md:py-28 bg-[#F9F7F4] dark:bg-[#161616]">
+    <section className="py-20 md:py-28 bg-sand-light dark:bg-night-2">
       <div className="site-container">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Left Content */}
@@ -30,15 +30,15 @@ export default function AboutSection() {
             viewport={{ once: true }}
             transition={{ delay:0.2}}
           >
-            <p className="text-[#D4AF7A] text-sm font-semibold uppercase tracking-widest mb-4">
+            <p className="text-brand text-sm font-semibold uppercase tracking-widest mb-4">
               Who We Are
             </p>
 
-            <h2 className="text-3xl md:text-4xl font-bold text-[#161616] dark:text-white mb-6 leading-tight">
+            <h2 className="text-3xl md:text-4xl font-bold text-ink dark:text-white mb-6 leading-tight">
               Built for Brands That Refuse to Settle
             </h2>
 
-            <div className="space-y-4 text-[#333333] dark:text-neutral-300 leading-relaxed mb-8">
+            <div className="space-y-4 text-ink-soft dark:text-neutral-300 leading-relaxed mb-8">
               <p>
                 NEEDMO CONSULT is a results-driven social media agency for
                 businesses, creators, and brands that know they deserve more. We
@@ -59,7 +59,7 @@ export default function AboutSection() {
               {values.map((value) => (
                 <span
                   key={value}
-                  className="px-4 py-2 bg-[#161616] dark:bg-white/10 text-white text-sm font-medium rounded-full"
+                  className="px-4 py-2 bg-panel on-brown dark:bg-white/10 text-white text-sm font-medium rounded-full"
                 >
                   {value}
                 </span>
@@ -68,7 +68,7 @@ export default function AboutSection() {
 
             <Link
               to={createPageUrl("About")}
-              className="inline-flex items-center text-[#D4AF7A] font-semibold hover:underline group"
+              className="inline-flex items-center text-brand font-semibold hover:underline group"
             >
               Learn More About Us
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
@@ -83,7 +83,7 @@ export default function AboutSection() {
             transition={{ delay: 0.2 }}
             className="relative"
           >
-            <div className="bg-white dark:bg-[#1E1E1F] rounded-3xl p-8 md:p-12 shadow-xl">
+            <div className="bg-white dark:bg-night-2 rounded-3xl p-8 md:p-12 shadow-xl">
               <div className="grid gap-8">
                 {stats.map((stat, index) => (
                   <motion.div
@@ -94,12 +94,12 @@ export default function AboutSection() {
                     transition={{ delay: 0.2 + index * 0.1 }} // Fast transition
                     className="flex items-center gap-5"
                   >
-                    <div className="w-14 h-14 rounded-2xl bg-[#D4AF7A]/10 flex items-center justify-center flex-shrink-0">
-                      <stat.icon className="w-7 h-7 text-[#D4AF7A]" />
+                    <div className="w-14 h-14 rounded-2xl bg-brand/10 flex items-center justify-center flex-shrink-0">
+                      <stat.icon className="w-7 h-7 text-brand" />
                     </div>
                     <div>
                       {/* FIXED LOGIC BELOW */}
-                      <p className="text-3xl md:text-4xl font-bold text-[#161616] dark:text-white flex items-baseline">
+                      <p className="text-3xl md:text-4xl font-bold text-ink dark:text-white flex items-baseline">
                         <AnimatedCounter value={stat.numericValue} />
                         <span>{stat.suffix}</span>
                       </p>
@@ -113,8 +113,8 @@ export default function AboutSection() {
             </div>
 
           {/* Decorative Elements */}
-            <div className="absolute -top-4 -right-4 w-24 h-24 bg-[#D4AF7A]/10 rounded-full blur-xl" />
-            <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-[#161616]/5 dark:bg-white/5 rounded-full blur-xl" />
+            <div className="absolute -top-4 -right-4 w-24 h-24 bg-brand/10 rounded-full blur-xl" />
+            <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-panel/5 dark:bg-white/5 rounded-full blur-xl" />
           </motion.div>
         </div>
       </div>

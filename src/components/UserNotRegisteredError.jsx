@@ -5,9 +5,9 @@ const UserNotRegisteredError = () => {
     <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-b from-white to-neutral-50">
       <div className="max-w-md w-full p-8 bg-white rounded-lg shadow-lg border border-neutral-100">
         <div className="text-center">
-          <div className="inline-flex items-center justify-center w-16 h-16 mb-6 rounded-full bg-[#D4AF7A]/10">
+          <div className="inline-flex items-center justify-center w-16 h-16 mb-6 rounded-full bg-brand/10">
             <svg
-              className="w-8 h-8 text-[#D4AF7A]"
+              className="w-8 h-8 text-brand"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"

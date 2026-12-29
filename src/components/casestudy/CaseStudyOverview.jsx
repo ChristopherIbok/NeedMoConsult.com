@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 export default function CaseStudyOverview({ study }) {
   return (
-    <section className="py-16 md:py-20 bg-[#F7F7F7] dark:bg-[#161616]">
+    <section className="py-16 md:py-20 bg-sand-light dark:bg-night-2">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-3 gap-8 md:gap-12">
           {/* Challenge */}
@@ -11,10 +11,10 @@ export default function CaseStudyOverview({ study }) {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="bg-white dark:bg-[#1E1E1F] rounded-2xl p-8 shadow-sm"
+            className="bg-white dark:bg-night-2 rounded-2xl p-8 shadow-sm"
           >
             <div className="text-4xl mb-4">🎯</div>
-            <h3 className="text-xl font-bold text-[#161616] dark:text-white mb-4">
+            <h3 className="text-xl font-bold text-ink dark:text-white mb-4">
               The Challenge
             </h3>
             <p className="text-[#555] dark:text-neutral-400 leading-relaxed text-[1rem]">
@@ -28,10 +28,10 @@ export default function CaseStudyOverview({ study }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="bg-white dark:bg-[#1E1E1F] rounded-2xl p-8 shadow-sm"
+            className="bg-white dark:bg-night-2 rounded-2xl p-8 shadow-sm"
           >
             <div className="text-4xl mb-4">💡</div>
-            <h3 className="text-xl font-bold text-[#161616] dark:text-white mb-4">
+            <h3 className="text-xl font-bold text-ink dark:text-white mb-4">
               Our Approach
             </h3>
             <p className="text-[#555] dark:text-neutral-400 leading-relaxed text-[1rem]">
@@ -45,19 +45,19 @@ export default function CaseStudyOverview({ study }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="bg-white dark:bg-[#1E1E1F] rounded-2xl p-8 shadow-sm"
+            className="bg-white dark:bg-night-2 rounded-2xl p-8 shadow-sm"
           >
             <div className="text-4xl mb-4">📈</div>
-            <h3 className="text-xl font-bold text-[#161616] dark:text-white mb-4">
+            <h3 className="text-xl font-bold text-ink dark:text-white mb-4">
               The Results
             </h3>
             <div className="space-y-4">
               {study.results.map((r, i) => (
                 <div key={i}>
-                  <div className="text-3xl font-bold text-[#D4AF7A]">
+                  <div className="text-3xl font-bold text-brand">
                     {r.metric}
                   </div>
-                  <div className="text-[#161616] dark:text-white font-semibold text-sm">
+                  <div className="text-ink dark:text-white font-semibold text-sm">
                     {r.label}
                   </div>
                   <div className="text-xs text-neutral-400">{r.detail}</div>

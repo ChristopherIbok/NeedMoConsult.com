@@ -6,7 +6,7 @@ export default function CaseStudyGallery({ gallery }) {
   const [selected, setSelected] = useState(null);
 
   return (
-    <section className="py-16 bg-white dark:bg-[#0E0E0F]">
+    <section className="py-16 bg-white dark:bg-night">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -14,7 +14,7 @@ export default function CaseStudyGallery({ gallery }) {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-[#161616] dark:text-white mb-3">
+          <h2 className="text-3xl md:text-4xl font-bold text-ink dark:text-white mb-3">
             The Work
           </h2>
           <p className="text-[#555] dark:text-neutral-400">
@@ -38,7 +38,7 @@ export default function CaseStudyGallery({ gallery }) {
                 alt={item.caption}
                 className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-[#161616]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-2 p-4">
+              <div className="absolute inset-0 bg-panel/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-2 p-4">
                 {item.type === "video" ? (
                   <Play className="w-10 h-10 text-white fill-white" />
                 ) : (

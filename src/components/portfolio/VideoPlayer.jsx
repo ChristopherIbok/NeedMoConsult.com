@@ -42,7 +42,7 @@ export default function VideoPlayer({
         title: "0",
         byline: "0",
         portrait: "0",
-        color: "D4AF7A",
+        color: "94663F",
         autoplay: "1",
       });
       return `https://player.vimeo.com/video/${videoId}?${params}`;
@@ -91,16 +91,16 @@ export default function VideoPlayer({
               loading="lazy"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-panel/50 to-transparent" />
 <motion.button
   onClick={() => setPlaying(true)}
   animate={{ scale: [1, 1.1, 1] }}
   transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 group focus:outline-none focus-visible:ring-4 focus-visible:ring-[#D4AF7A] rounded-full"
+  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 group focus:outline-none focus-visible:ring-4 focus-visible:ring-brand rounded-full"
   aria-label={`Play video: ${title}`}
 >
   <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="36" cy="36" r="36" fill="#D4AF7A" />
+    <circle cx="36" cy="36" r="36" fill="rgb(var(--brand))" />
     <polygon points="28,20 28,52 54,36" fill="white" />
   </svg>
 </motion.button>

@@ -8,7 +8,7 @@ import { ArrowRight } from "lucide-react";
 export default function CaseStudyCTA() {
   return (
     <section className="relative py-20 md:py-28 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-[#161616] via-[#2A2A2C] to-[#D4AF7A]" />
+      <div className="absolute inset-0 bg-gradient-to-br from-panel via-panel to-brand" />
       <div className="absolute inset-0 opacity-5">
         <div
           className="absolute inset-0"
@@ -36,7 +36,7 @@ export default function CaseStudyCTA() {
           <Link to={createPageUrl("Contact")}>
             <Button
               size="lg"
-              className="bg-white text-[#161616] hover:bg-neutral-100 font-bold px-10 py-6 text-lg transition-all hover:scale-105 hover:shadow-2xl mb-6"
+              className="bg-white text-ink hover:bg-neutral-100 font-bold px-10 py-6 text-lg transition-all hover:scale-105 hover:shadow-2xl mb-6"
             >
               Book Your Free Strategy Call
               <ArrowRight className="ml-2 w-5 h-5" />

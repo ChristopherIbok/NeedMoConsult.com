@@ -38,7 +38,7 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#121213] dark:bg-[#0D0D0E]">
+    <footer className="bg-panel on-brown dark:bg-night">
       <div className="site-container section-y-sm">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
 
@@ -57,7 +57,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-neutral-500 hover:text-[#D4AF7A] transition-colors"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-neutral-500 hover:text-brand transition-colors"
                   aria-label={social.label}
                 >
                   <social.icon className="w-3.5 h-3.5" />
@@ -74,7 +74,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <Link
                     to={createPageUrl(link.page)}
-                    className="block min-h-[44px] flex items-center justify-center md:justify-start text-neutral-400 text-sm hover:text-[#D4AF7A] transition-colors leading-[2.2]"
+                    className="block min-h-[44px] flex items-center justify-center md:justify-start text-neutral-400 text-sm hover:text-brand transition-colors leading-[2.2]"
                   >
                     {link.name}
                   </Link>
@@ -91,7 +91,7 @@ export default function Footer() {
                 <li key={service.name}>
                   <Link
                     to={createPageUrl(service.page)}
-                    className="block min-h-[44px] flex items-center justify-center md:justify-start text-neutral-400 text-sm hover:text-[#D4AF7A] transition-colors leading-[2.2]"
+                    className="block min-h-[44px] flex items-center justify-center md:justify-start text-neutral-400 text-sm hover:text-brand transition-colors leading-[2.2]"
                   >
                     {service.name}
                   </Link>
@@ -107,23 +107,23 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:hello@needmoconsult.com"
-                  className="min-h-[44px] flex items-center justify-center md:justify-start gap-3 text-neutral-400 text-sm hover:text-[#D4AF7A] transition-colors"
+                  className="min-h-[44px] flex items-center justify-center md:justify-start gap-3 text-neutral-400 text-sm hover:text-brand transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#D4AF7A] flex-shrink-0" />
+                  <Mail className="w-3.5 h-3.5 text-brand flex-shrink-0" />
                   hello@needmoconsult.com
                 </a>
               </li>
               <li>
                 <a
                   href="tel:+2347068984590"
-                  className="min-h-[44px] flex items-center justify-center md:justify-start gap-3 text-neutral-400 text-sm hover:text-[#D4AF7A] transition-colors"
+                  className="min-h-[44px] flex items-center justify-center md:justify-start gap-3 text-neutral-400 text-sm hover:text-brand transition-colors"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#D4AF7A] flex-shrink-0" />
+                  <Phone className="w-3.5 h-3.5 text-brand flex-shrink-0" />
                   +234 (706) 898-4590
                 </a>
               </li>
               <li className="min-h-[44px] flex items-center justify-center md:justify-start gap-3">
-                <MapPin className="w-3.5 h-3.5 text-[#D4AF7A] flex-shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-brand flex-shrink-0" />
                 <span className="text-neutral-400 text-sm">Remote-First Agency</span>
               </li>
             </ul>
@@ -138,14 +138,14 @@ export default function Footer() {
           <div className="flex items-center gap-4">
             <Link
               to={createPageUrl("PrivacyPolicy")}
-              className="text-neutral-500 text-xs sm:text-sm hover:text-[#D4AF7A] transition-colors"
+              className="text-neutral-500 text-xs sm:text-sm hover:text-brand transition-colors"
             >
               Privacy Policy
             </Link>
             <span className="text-neutral-600">·</span>
             <Link
               to={createPageUrl("TermsOfUse")}
-              className="text-neutral-500 text-xs sm:text-sm hover:text-[#D4AF7A] transition-colors"
+              className="text-neutral-500 text-xs sm:text-sm hover:text-brand transition-colors"
             >
               Terms of Use
             </Link>

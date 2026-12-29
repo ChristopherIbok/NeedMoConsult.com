@@ -84,18 +84,18 @@ export default function BookingWidget() {
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-white dark:bg-[#0E0E0F] rounded-3xl p-12 text-center shadow-lg"
+        className="bg-white dark:bg-night rounded-3xl p-12 text-center shadow-lg"
       >
         <div className="w-20 h-20 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mx-auto mb-6">
           <CheckCircle className="w-10 h-10 text-green-600 dark:text-green-400" />
         </div>
-        <h3 className="text-2xl font-bold text-[#161616] dark:text-white mb-3">
+        <h3 className="text-2xl font-bold text-ink dark:text-white mb-3">
           Booking Confirmed!
         </h3>
         <p className="text-neutral-500 dark:text-neutral-400 mb-2">
           Your call is scheduled for
         </p>
-        <p className="text-[#D4AF7A] font-semibold text-lg mb-6">
+        <p className="text-brand font-semibold text-lg mb-6">
           {formatDate(selectedDate)} at {selectedTime}
         </p>
         
@@ -119,11 +119,11 @@ export default function BookingWidget() {
   }
 
   return (
-    <div className="bg-white dark:bg-[#0E0E0F] rounded-3xl shadow-lg overflow-hidden">
+    <div className="bg-white dark:bg-night rounded-3xl shadow-lg overflow-hidden">
       {/* Header */}
-      <div className="h-2 bg-gradient-to-r from-[#D4AF7A] to-[#FF9A6C]" />
+      <div className="h-2 bg-gradient-to-r from-brand to-sand" />
       <div className="p-8">
-        <h3 className="text-2xl font-bold text-[#161616] dark:text-white mb-2">
+        <h3 className="text-2xl font-bold text-ink dark:text-white mb-2">
           Book a Free Strategy Call
         </h3>
         <p className="text-neutral-500 dark:text-neutral-400 text-sm mb-8">
@@ -137,13 +137,13 @@ export default function BookingWidget() {
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold transition-colors ${
                   step >= s
-                    ? "bg-[#D4AF7A] text-white"
+                    ? "bg-brand text-onbrand"
                     : "bg-neutral-100 dark:bg-white/10 text-neutral-400"
                 }`}
               >
                 {s}
               </div>
-              <span className={`text-sm ${step >= s ? "text-[#161616] dark:text-white font-medium" : "text-neutral-400"}`}>
+              <span className={`text-sm ${step >= s ? "text-ink dark:text-white font-medium" : "text-neutral-400"}`}>
                 {s === 1 ? "Pick a time" : "Your details"}
               </span>
               {s < 2 && <div className="w-8 h-px bg-neutral-200 dark:bg-white/10" />}
@@ -200,7 +200,7 @@ export default function BookingWidget() {
             <Button
               onClick={() => setStep(2)}
               disabled={!selectedDate || !selectedTime}
-              className="w-full bg-[#D4AF7A] hover:bg-[#C49A5E] text-white font-semibold h-12 disabled:opacity-40"
+              className="w-full bg-brand hover:bg-brand-hover text-onbrand font-semibold h-12 disabled:opacity-40"
             >
               Continue
             </Button>
@@ -214,17 +214,17 @@ export default function BookingWidget() {
             className="space-y-4"
           >
             {/* Selected time summary */}
-            <div className="flex items-center gap-3 p-4 bg-[#D4AF7A]/10 rounded-xl mb-6">
-              <CalendarIcon className="w-5 h-5 text-[#D4AF7A]" />
+            <div className="flex items-center gap-3 p-4 bg-brand/10 rounded-xl mb-6">
+              <CalendarIcon className="w-5 h-5 text-brand" />
               <div>
-                <p className="text-sm font-semibold text-[#161616] dark:text-white">
+                <p className="text-sm font-semibold text-ink dark:text-white">
                   {formatDate(selectedDate)} at {selectedTime}
                 </p>
                 <p className="text-xs text-neutral-500">30 minute strategy call</p>
               </div>
               <button
                 onClick={() => setStep(1)}
-                className="ml-auto text-xs text-[#D4AF7A] hover:underline"
+                className="ml-auto text-xs text-brand hover:underline"
               >
                 Change
               </button>
@@ -306,7 +306,7 @@ export default function BookingWidget() {
               <Button
                 onClick={handleSubmit}
                 disabled={!formData.name || !formData.email || submitting}
-                className="flex-1 h-12 bg-[#D4AF7A] hover:bg-[#C49A5E] text-white font-semibold disabled:opacity-40"
+                className="flex-1 h-12 bg-brand hover:bg-brand-hover text-onbrand font-semibold disabled:opacity-40"
               >
                 {submitting ? "Booking..." : "Confirm Booking"}
               </Button>

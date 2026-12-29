@@ -4,6 +4,7 @@ import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { Arches } from "@/components/brand/Logo";
 
 // ── Inline animated counter (no external dependency) ─────────────────────────
 function useAnimatedCounter(target, duration = 1500) {
@@ -57,7 +58,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section className="relative min-h-[85vh] md:min-h-screen flex items-center pt-20 overflow-hidden">
+    <section className="on-brown relative min-h-[85vh] md:min-h-screen flex items-center pt-20 overflow-hidden">
 
       {/* Background image */}
       <div className="absolute inset-0">
@@ -67,7 +68,7 @@ export default function HeroSection() {
           className="w-full h-full object-cover object-center"
         />
         {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0D0D0E]/80 via-[#0D0D0E]/60 to-[#0D0D0E]/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-panel/90 via-panel/85 to-panel" />
       </div>
 
       {/* ── Main content ── */}
@@ -86,7 +87,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-[#D4AF7A] text-xs sm:text-sm font-semibold uppercase tracking-widest"
+              className="text-brand text-xs sm:text-sm font-semibold uppercase tracking-widest"
             >
               Serving clients in {region} and beyond
             </motion.p>
@@ -102,7 +103,7 @@ export default function HeroSection() {
               <br />
               <span className="relative inline-block">
                 Deserves More
-                <span className="absolute -bottom-2 left-0 w-full h-1 bg-[#D4AF7A] rounded-full" />
+                <span className="absolute -bottom-2 left-0 w-full h-1 bg-brand rounded-full" />
               </span>
               .
             </motion.h1>
@@ -130,7 +131,7 @@ export default function HeroSection() {
               <Link to={createPageUrl("Contact")} className="block">
                 <Button
                   size="lg"
-                  className="w-full sm:w-auto bg-[#D4AF7A] hover:bg-[#C49A5E] active:scale-[0.98] text-[#161616] font-semibold px-8 py-4 text-base sm:text-lg transition-all min-h-[52px] btn-ripple"
+                  className="w-full sm:w-auto bg-brand hover:bg-brand-hover active:scale-[0.98] text-onbrand font-semibold px-8 py-4 text-base sm:text-lg transition-all min-h-[52px] btn-ripple"
                 >
                   Book a Free Strategy Call
                   <ArrowRight className="ml-2 w-5 h-5" />
@@ -140,7 +141,7 @@ export default function HeroSection() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="w-full sm:w-auto border-2 border-[#161616] dark:border-white text-[#161616] dark:text-white hover:bg-[#161616] hover:text-white dark:hover:F9F7F4 dark:hover:text-[#161616] active:scale-[0.98] font-semibold px-8 py-4 text-base sm:text-lg transition-all min-h-[52px]"
+                  className="w-full sm:w-auto border-2 border-white/70 bg-transparent text-white hover:bg-white hover:text-ink active:scale-[0.98] font-semibold px-8 py-4 text-base sm:text-lg transition-all min-h-[52px]"
                 >
                   See Our Services
                 </Button>
@@ -170,7 +171,7 @@ export default function HeroSection() {
                     <AnimatedCounter value={stat.value} />
                     <span className="ml-0.5">{stat.suffix}</span>
                   </div>
-                  <p className="text-xs sm:text-sm text-white/60 font-medium mt-0.5">
+                  <p className="text-xs sm:text-sm text-white/80 font-medium mt-0.5">
                     {stat.label}
                   </p>
                 </motion.div>
@@ -187,37 +188,19 @@ export default function HeroSection() {
           >
             <div className="relative w-full aspect-square">
 
-              {/* Main gold circle */}
-              <motion.div
-                animate={{ y: [0, -20, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-gradient-to-br from-[#D4AF7A] to-[#E0C48A] shadow-2xl shadow-[#D4AF7A]/30"
-              />
-
-              {/* Navy circle */}
-              <motion.div
-                animate={{ y: [0, 15, 0] }}
-                transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="absolute top-20 right-10 w-32 h-32 rounded-full bg-[#161616] dark:F9F7F4/10"
-              />
-
-              {/* Small gold circle */}
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute bottom-32 left-10 w-20 h-20 rounded-full bg-[#D4AF7A]/30"
-              />
+              {/* The two arches from the logo: need, then more */}
+              <Arches rise className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[88%] w-auto text-sand" />
 
               {/* Post card */}
               <motion.div
                 animate={{ y: [0, 10, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.75 }}
-                className="absolute bottom-20 right-0 F9F7F4 dark:bg-[#1E1E1F] rounded-2xl shadow-2xl p-6 w-64"
+                className="absolute bottom-20 right-0 bg-white dark:bg-night-2 rounded-2xl shadow-2xl p-6 light-card w-64"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#D4AF7A] to-[#E0C48A]" />
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-brand to-brand" />
                   <div>
-                    <p className="font-semibold text-[#161616] dark:text-white text-sm">@needmoconsult</p>
+                    <p className="font-semibold text-ink dark:text-white text-sm">@needmoconsult</p>
                     <p className="text-xs text-neutral-500">Just now</p>
                   </div>
                 </div>
@@ -236,13 +219,13 @@ export default function HeroSection() {
               <motion.div
                 animate={{ y: [0, -15, 0] }}
                 transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1.25 }}
-                className="absolute top-10 left-0 F9F7F4 dark:bg-[#1E1E1F] rounded-2xl shadow-2xl p-5 w-48"
+                className="absolute top-10 left-0 bg-white dark:bg-night-2 rounded-2xl shadow-2xl p-5 light-card w-48"
               >
                 <p className="text-xs text-neutral-500 mb-1">Engagement Rate</p>
-                <p className="text-2xl font-bold text-[#D4AF7A]">+250%</p>
+                <p className="text-2xl font-bold text-brand">+250%</p>
                 <div className="flex items-center gap-1 mt-2">
                   <div className="w-full h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-full overflow-hidden">
-                    <div className="w-[85%] h-full bg-[#D4AF7A] rounded-full" />
+                    <div className="w-[85%] h-full bg-brand rounded-full" />
                   </div>
                 </div>
               </motion.div>
@@ -258,15 +241,15 @@ export default function HeroSection() {
         initial={{ opacity: 0 }}
         animate={{ opacity: scrolled ? 0 : 1 }}
         transition={{ duration: 0.4 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 pointer-events-none"
       >
-        <span className="text-xs text-white/60 font-medium tracking-widest uppercase">Scroll</span>
+        <span className="text-xs text-white/80 font-medium tracking-widest uppercase">Scroll</span>
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 1.5, repeat: Infinity }}
           className="w-6 h-10 border-2 border-white/30 rounded-full flex items-start justify-center p-2"
         >
-          <div className="w-1 h-2 bg-[#D4AF7A] rounded-full" />
+          <div className="w-1 h-2 bg-brand rounded-full" />
         </motion.div>
       </motion.div>
 

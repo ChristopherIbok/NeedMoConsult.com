@@ -11,20 +11,20 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
+  background: #D3C09A;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a1a1a1;
+  background: #B59F78;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #4a4a4a;
+  background: #6B4C34;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #5a5a5a;
+  background: #7F5C41;
 }
 
 /* Custom scrollbar */
@@ -38,20 +38,20 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
+  background: #D3C09A;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a1a1a1;
+  background: #B59F78;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #4a4a4a;
+  background: #6B4C34;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #5a5a5a;
+  background: #7F5C41;
 }
 
 /* Animation utilities */
@@ -90,7 +90,7 @@
 }
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(255, 107, 53, 0.35);
+  box-shadow: 0 8px 24px rgba(148, 102, 63, 0.35);
 }
 
 /* Image zoom on hover */
@@ -117,7 +117,7 @@
   left: 0;
   width: 0;
   height: 2px;
-  background: #D4AF7A;
+  background: rgb(var(--brand));
   transition: width 0.25s ease;
   border-radius: 2px;
 }
@@ -156,7 +156,7 @@
 
 /* Selection color */
 ::selection {
-  background-color: rgba(255, 107, 53, 0.3);
+  background-color: rgba(148, 102, 63, 0.3);
 }
 
 /* Remove tap highlight on mobile, use custom active feedback */
@@ -331,3 +331,17 @@ input.input-error {
     scroll-snap-align: start;
   }
 }
+
+/* The arches rise one after the other */
+@keyframes archRise {
+  from { transform: translateY(230px); }
+  to { transform: none; }
+}
+.arches-rise path { animation: archRise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s backwards; }
+.arches-rise path + path { animation-delay: 0.65s; }
+@media (prefers-reduced-motion: reduce) { .arches-rise path { animation: none; } }
+/* White cards that sit on a brown section use brown again */
+.light-card { --brand: 148 102 63; --onbrand: 255 255 255; }
+.light-card .text-neutral-500, .light-card .text-neutral-400 { color: #7D6B57; }
+.dark .light-card { --brand: 232 217 181; --onbrand: 42 33 27; }
+.dark .light-card .text-neutral-500 { color: rgb(255 255 255 / 0.75); }

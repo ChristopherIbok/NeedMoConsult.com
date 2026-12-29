@@ -202,20 +202,20 @@ export default function Services() {
         structuredData={servicesStructuredData}
       />
       {/* Hero */}
-      <section className="py-20 md:py-28 bg-gradient-to-b from-white to-[#F6F6F5] dark:from-[#0D0D0E] dark:to-[#121213]">
+      <section className="py-20 md:py-28 bg-gradient-to-b from-white to-sand-light dark:from-night dark:to-night">
         <div className="site-container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-center max-w-3xl mx-auto"
           >
-            <p className="text-[#D4AF7A] text-sm font-semibold uppercase tracking-widest mb-4">
+            <p className="text-brand text-sm font-semibold uppercase tracking-widest mb-4">
               Our Services
             </p>
-            <h1 className="text-[clamp(2.25rem,6vw,4rem)] font-bold text-[#121213] dark:text-white mb-6">
+            <h1 className="text-[clamp(2.25rem,6vw,4rem)] font-bold text-ink dark:text-white mb-6">
               Everything You Need to Win on Social
             </h1>
-            <p className="text-[clamp(1rem,2.2vw,1.125rem)] text-[#2B2B2D] dark:text-neutral-400 leading-relaxed">
+            <p className="text-[clamp(1rem,2.2vw,1.125rem)] text-ink dark:text-neutral-400 leading-relaxed">
               From content creation to paid advertising, we offer comprehensive
               social media solutions tailored to your goals and budget.
             </p>
@@ -224,7 +224,7 @@ export default function Services() {
       </section>
 
       {/* Services Detail */}
-      <section className="py-20 bg-white dark:bg-[#0D0D0E]">
+      <section className="py-20 bg-white dark:bg-night">
         <div className="site-container">
           <div className="space-y-24">
             {mainServices.map((service, index) => (
@@ -239,25 +239,25 @@ export default function Services() {
               >
                 {/* Content */}
                 <div className={index % 2 === 1 ? "lg:col-start-2" : ""}>
-                  <div className="w-14 h-14 rounded-2xl bg-[#D4AF7A]/10 flex items-center justify-center mb-6">
-                    <service.icon className="w-7 h-7 text-[#D4AF7A]" />
+                  <div className="w-14 h-14 rounded-2xl bg-brand/10 flex items-center justify-center mb-6">
+                    <service.icon className="w-7 h-7 text-brand" />
                   </div>
 
-                  <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] font-bold text-[#121213] dark:text-white mb-3">
+                  <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] font-bold text-ink dark:text-white mb-3">
                     {service.title}
                   </h2>
-                  <p className="text-[clamp(1rem,2.2vw,1.125rem)] text-[#D4AF7A] font-medium mb-4">
+                  <p className="text-[clamp(1rem,2.2vw,1.125rem)] text-brand font-medium mb-4">
                     {service.subtitle}
                   </p>
-                  <p className="text-[clamp(0.95rem,2vw,1.05rem)] text-[#2B2B2D] dark:text-neutral-400 leading-relaxed mb-8">
+                  <p className="text-[clamp(0.95rem,2vw,1.05rem)] text-ink dark:text-neutral-400 leading-relaxed mb-8">
                     {service.description}
                   </p>
 
                   <ul className="grid sm:grid-cols-2 gap-3 mb-8">
                     {service.features.map((feature) => (
                       <li key={feature} className="flex min-w-0 items-start gap-3">
-                        <Check className="w-[clamp(0.8rem,1.5vw,0.9rem)] h-[clamp(0.8rem,1.5vw,0.9rem)] text-[#D4AF7A] flex-shrink-0 mt-0.5" />
-                        <span className="text-[clamp(0.9rem,1.8vw,1rem)] text-[#2B2B2D] dark:text-neutral-300 break-words">
+                        <Check className="w-[clamp(0.8rem,1.5vw,0.9rem)] h-[clamp(0.8rem,1.5vw,0.9rem)] text-brand flex-shrink-0 mt-0.5" />
+                        <span className="text-[clamp(0.9rem,1.8vw,1rem)] text-ink dark:text-neutral-300 break-words">
                           {feature}
                         </span>
                       </li>
@@ -265,7 +265,7 @@ export default function Services() {
                   </ul>
 
                   <Link to={createPageUrl("Contact")}>
-                    <Button className="bg-[#D4AF7A] hover:bg-[#C49A5E] text-white font-semibold">
+                    <Button className="bg-brand hover:bg-brand-hover text-onbrand font-semibold">
                       Get Started
                       <ArrowRight className="w-3.5 h-3.5 ml-2" />
                     </Button>
@@ -278,7 +278,7 @@ export default function Services() {
                     index % 2 === 1 ? "lg:col-start-1" : ""
                   }`}
                 >
-                  <div className="bg-[#F6F6F5] dark:bg-[#1E1E1F] rounded-3xl p-8 md:p-12">
+                  <div className="bg-sand-light dark:bg-night-2 rounded-3xl p-8 md:p-12">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {service.subServices.map((sub, i) => (
                         <motion.div
@@ -287,10 +287,10 @@ export default function Services() {
                           whileInView={{ opacity: 1, scale: 1 }}
                           viewport={{ once: true }}
                           transition={{ delay: i * 0.1 }}
-                          className="bg-white dark:bg-[#0D0D0E] rounded-2xl p-6 text-center shadow-lg min-w-0 overflow-hidden"
+                          className="bg-white dark:bg-night rounded-2xl p-6 text-center shadow-lg min-w-0 overflow-hidden"
                         >
-                          <sub.icon className="w-[clamp(2rem,4vw,2.5rem)] h-[clamp(2rem,4vw,2.5rem)] text-[#D4AF7A] mx-auto mb-3" />
-                          <p className="text-[clamp(0.95rem,2vw,1rem)] font-medium text-[#121213] dark:text-white break-words">
+                          <sub.icon className="w-[clamp(2rem,4vw,2.5rem)] h-[clamp(2rem,4vw,2.5rem)] text-brand mx-auto mb-3" />
+                          <p className="text-[clamp(0.95rem,2vw,1rem)] font-medium text-ink dark:text-white break-words">
                             {sub.name}
                           </p>
                         </motion.div>
@@ -299,7 +299,7 @@ export default function Services() {
                   </div>
 
                   {/* Decorative */}
-                  <div className="hidden lg:block absolute -top-4 -right-4 w-24 h-24 bg-[#D4AF7A]/10 rounded-full blur-xl" />
+                  <div className="hidden lg:block absolute -top-4 -right-4 w-24 h-24 bg-brand/10 rounded-full blur-xl" />
                 </div>
               </motion.div>
             ))}
@@ -308,7 +308,7 @@ export default function Services() {
       </section>
 
       {/* Process Section */}
-      <section className="py-20 bg-[#F6F6F5] dark:bg-[#121213]">
+      <section className="py-20 bg-sand-light dark:bg-night">
         <div className="site-container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -316,10 +316,10 @@ export default function Services() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <p className="text-[#D4AF7A] text-sm font-semibold uppercase tracking-widest mb-4">
+            <p className="text-brand text-sm font-semibold uppercase tracking-widest mb-4">
               Our Process
             </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#121213] dark:text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-ink dark:text-white mb-4">
               How We Work With You
             </h2>
           </motion.div>
@@ -355,17 +355,17 @@ export default function Services() {
                 transition={{ delay: index * 0.1 }}
                 className="relative"
               >
-                <p className="text-[clamp(3rem,8vw,4rem)] font-bold text-[#D4AF7A]/20 mb-4">
+                <p className="text-[clamp(3rem,8vw,4rem)] font-bold text-brand/20 mb-4">
                   {item.step}
                 </p>
-                <h3 className="text-[clamp(1.25rem,2.5vw,1.5rem)] font-bold text-[#121213] dark:text-white mb-2">
+                <h3 className="text-[clamp(1.25rem,2.5vw,1.5rem)] font-bold text-ink dark:text-white mb-2">
                   {item.title}
                 </h3>
-                <p className="text-[clamp(0.95rem,1.8vw,1rem)] text-[#2B2B2D] dark:text-neutral-400">
+                <p className="text-[clamp(0.95rem,1.8vw,1rem)] text-ink dark:text-neutral-400">
                   {item.desc}
                 </p>
                 {index < 3 && (
-                  <div className="hidden md:block absolute top-8 right-0 w-1/2 border-t-2 border-dashed border-[#D4AF7A]/30" />
+                  <div className="hidden md:block absolute top-8 right-0 w-1/2 border-t-2 border-dashed border-brand/30" />
                 )}
               </motion.div>
             ))}

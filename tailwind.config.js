@@ -13,6 +13,22 @@ module.exports = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			/* NeedMo brand. The values live in src/index.css */
+  			'brand': 'rgb(var(--brand) / <alpha-value>)',
+  			'brand-hover': 'rgb(var(--brand-hover) / <alpha-value>)',
+  			'onbrand': 'rgb(var(--onbrand) / <alpha-value>)',
+  			'panel': 'rgb(var(--panel) / <alpha-value>)',
+  			'panel-hover': 'rgb(var(--panel-hover) / <alpha-value>)',
+  			'night': 'rgb(var(--night) / <alpha-value>)',
+  			'night-2': 'rgb(var(--night-2) / <alpha-value>)',
+  			'night-3': 'rgb(var(--night-3) / <alpha-value>)',
+  			'ink': 'rgb(var(--ink) / <alpha-value>)',
+  			'ink-soft': 'rgb(var(--ink-soft) / <alpha-value>)',
+  			'ink-mute': 'rgb(var(--ink-mute) / <alpha-value>)',
+  			'sand': 'rgb(var(--sand) / <alpha-value>)',
+  			'sand-light': 'rgb(var(--sand-light) / <alpha-value>)',
+  			'sand-line': 'rgb(var(--sand-line) / <alpha-value>)',
+  			neutral: {"50": "#FBF7EE", "100": "#F6EFDF", "200": "#EDE2CB", "300": "#DCCDB0", "400": "rgb(var(--n-400) / <alpha-value>)", "500": "rgb(var(--n-500) / <alpha-value>)", "600": "#6A5946", "700": "#614833", "800": "#4A3526", "900": "#3A281B", "950": "#2E1F14"},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

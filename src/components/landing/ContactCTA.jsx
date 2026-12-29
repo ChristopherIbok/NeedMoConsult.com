@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { motion } from "framer-motion";
+import { Arches } from "@/components/brand/Logo";
 import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
 
 export default function ContactCTA() {
@@ -22,10 +23,9 @@ export default function ContactCTA() {
   }, []);
 
   return (
-    <section className="relative py-16 md:py-28 overflow-hidden">
-      {/* Solid two-tone navy background */}
-      <div className="absolute inset-0 bg-[#161616]" />
-      <div className="absolute inset-0 bg-gradient-to-br from-[#161616] via-[#1E2A3A] to-[#2A3E5C]" />
+    <section className="on-brown relative py-16 md:py-28 overflow-hidden">
+      <div className="absolute inset-0 bg-panel" />
+      <Arches className="absolute bottom-0 right-6 h-[78%] w-auto text-white/[0.08]" />
 
       {/* Dot pattern */}
       <div className="absolute inset-0 opacity-[0.04]"
@@ -39,7 +39,7 @@ export default function ContactCTA() {
           viewport={{ once: true }}
           transition={{ delay: 0.15 }}
         >
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-5 leading-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-5 leading-tight text-balance">
             Let's Talk About What Your Brand Needs More Of
           </h2>
 
@@ -49,7 +49,7 @@ export default function ContactCTA() {
           </p>
 
           <Link to={createPageUrl("Contact")} className="block sm:inline-block">
-            <button className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#D4AF7A] hover:bg-[#C49A5E] active:scale-[0.98] text-[#161616] font-bold rounded-md transition-all min-h-[52px] px-6 sm:px-10 text-sm sm:text-base">
+            <button className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-hover active:scale-[0.98] text-onbrand font-bold rounded-md transition-all min-h-[52px] px-6 sm:px-10 text-sm sm:text-base">
               <span className="hidden sm:inline">Book a Free 30-Minute Strategy Call</span>
               <span className="sm:hidden">Book a Free Strategy Call</span>
               <ArrowRight className="w-4 h-4 flex-shrink-0" />
@@ -59,15 +59,15 @@ export default function ContactCTA() {
           {/* Contact info */}
           <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-8 mt-10 text-white/70 text-sm">
             <a href="mailto:hello@needmoconsult.com" className="flex items-center gap-2 hover:text-white transition-colors min-h-[44px]">
-              <Mail className="w-4 h-4 flex-shrink-0 text-[#D4AF7A]" />
+              <Mail className="w-4 h-4 flex-shrink-0 text-brand" />
               hello@needmoconsult.com
             </a>
             <a href="tel:+2347068984590" className="flex items-center gap-2 hover:text-white transition-colors min-h-[44px]">
-              <Phone className="w-4 h-4 flex-shrink-0 text-[#D4AF7A]" />
+              <Phone className="w-4 h-4 flex-shrink-0 text-brand" />
               +234 (706) 898-4590
             </a>
             <span className="flex items-center gap-2 min-h-[44px]">
-              <MapPin className="w-4 h-4 flex-shrink-0 text-[#D4AF7A]" />
+              <MapPin className="w-4 h-4 flex-shrink-0 text-brand" />
               Remote-First Agency
             </span>
           </div>

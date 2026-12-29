@@ -51,14 +51,14 @@ function ProjectProgress({ projects, tasks, selectedProject }) {
     : Math.round((tasks.filter(t => t.status === "done").length / Math.max(tasks.length, 1)) * 100);
 
   return (
-    <div className="mb-6 bg-white dark:bg-[#161616] rounded-xl p-4 border border-neutral-100 dark:border-white/10">
+    <div className="mb-6 bg-white dark:bg-night-2 rounded-xl p-4 border border-neutral-100 dark:border-white/10">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-sm font-medium text-[#161616] dark:text-white">Task Progress</span>
-        <span className="text-sm font-bold text-[#D4AF7A]">{currentProgress}%</span>
+        <span className="text-sm font-medium text-ink dark:text-white">Task Progress</span>
+        <span className="text-sm font-bold text-brand">{currentProgress}%</span>
       </div>
       <div className="h-2 bg-neutral-100 dark:bg-white/10 rounded-full overflow-hidden">
         <div 
-          className="h-full bg-gradient-to-r from-[#D4AF7A] to-green-500 rounded-full transition-all duration-500"
+          className="h-full bg-gradient-to-r from-brand to-green-500 rounded-full transition-all duration-500"
           style={{ width: `${currentProgress}%` }}
         />
       </div>
@@ -91,7 +91,7 @@ function KanbanBoard({ projects, tasks, onUpdateTask, onDeleteTask, currentUser,
                   status === "in_progress" ? "bg-blue-500" :
                   status === "review" ? "bg-amber-500" : "bg-green-500"
                 }`} />
-                <h3 className="text-sm font-semibold text-[#161616] dark:text-white">{STATUS_LABELS[status]}</h3>
+                <h3 className="text-sm font-semibold text-ink dark:text-white">{STATUS_LABELS[status]}</h3>
                 <span className="text-xs text-neutral-400 bg-neutral-100 dark:bg-white/10 px-2 py-0.5 rounded-full">{columnTasks.length}</span>
               </div>
             </div>
@@ -145,7 +145,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
 
   return (
     <div 
-      className={`bg-white dark:bg-[#161616] rounded-xl p-4 border shadow-sm hover:shadow-md transition-all group ${task.status === "done" ? "opacity-60" : ""}`}
+      className={`bg-white dark:bg-night-2 rounded-xl p-4 border shadow-sm hover:shadow-md transition-all group ${task.status === "done" ? "opacity-60" : ""}`}
     >
       <div className="flex items-start gap-3 mb-2">
         <button
@@ -153,7 +153,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
           className={`mt-0.5 flex-shrink-0 w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all ${
             task.status === "done"
               ? "bg-green-500 border-green-500"
-              : "border-neutral-300 dark:border-neutral-600 hover:border-[#D4AF7A]"
+              : "border-neutral-300 dark:border-neutral-600 hover:border-brand"
           }`}
         >
           {task.status === "done" && <CheckCircle className="w-3 h-3 text-white" />}
@@ -166,12 +166,12 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
               onBlur={saveTitle}
               onKeyDown={e => e.key === "Enter" && saveTitle()}
               autoFocus
-              className="w-full bg-transparent border-b border-[#D4AF7A] text-sm font-medium text-[#161616] dark:text-white outline-none"
+              className="w-full bg-transparent border-b border-brand text-sm font-medium text-ink dark:text-white outline-none"
             />
           ) : (
             <h4
               onClick={() => setIsEditing(true)}
-              className={`text-sm font-medium text-[#161616] dark:text-white cursor-pointer hover:text-[#D4AF7A] ${task.status === "done" ? "line-through" : ""}`}
+              className={`text-sm font-medium text-ink dark:text-white cursor-pointer hover:text-brand ${task.status === "done" ? "line-through" : ""}`}
             >
               {task.title}
             </h4>
@@ -185,7 +185,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
             <MoreVertical className="w-4 h-4 text-neutral-400" />
           </button>
           {showMenu && (
-            <div className="absolute right-0 top-8 bg-white dark:bg-[#111112] rounded-xl shadow-xl border border-neutral-100 dark:border-white/10 py-1 z-10 w-36">
+            <div className="absolute right-0 top-8 bg-white dark:bg-night rounded-xl shadow-xl border border-neutral-100 dark:border-white/10 py-1 z-10 w-36">
               <button
                 onClick={() => { toggleDone(); setShowMenu(false); }}
                 className="w-full px-3 py-2 text-left text-xs text-neutral-600 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-white/5"
@@ -221,7 +221,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
         </div>
       </div>
       
-      <p className="text-xs text-[#D4AF7A] mb-3 truncate">{projectName}</p>
+      <p className="text-xs text-brand mb-3 truncate">{projectName}</p>
       
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -261,7 +261,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
       {/* Quick Actions - Current as text, next as button, others as clickable text */}
       <div className="mt-3 pt-2 border-t border-neutral-100 dark:border-white/5 flex items-center gap-2 flex-wrap">
         {/* Current status - shown as text */}
-        <span className="text-xs text-[#D4AF7A] font-medium">
+        <span className="text-xs text-brand font-medium">
           {STATUS_LABELS[task.status]}
         </span>
         
@@ -269,7 +269,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
         {task.status !== "todo" && (
           <button
             onClick={(e) => { e.stopPropagation(); onUpdate(task.id, { status: "todo" }); }}
-            className="text-xs text-neutral-400 hover:text-[#D4AF7A] underline"
+            className="text-xs text-neutral-400 hover:text-brand underline"
           >
             To Do
           </button>
@@ -277,7 +277,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
         {task.status !== "in_progress" && (
           <button
             onClick={(e) => { e.stopPropagation(); onUpdate(task.id, { status: "in_progress" }); }}
-            className="text-xs text-neutral-400 hover:text-[#D4AF7A] underline"
+            className="text-xs text-neutral-400 hover:text-brand underline"
           >
             In Progress
           </button>
@@ -285,7 +285,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
         {task.status !== "review" && (
           <button
             onClick={(e) => { e.stopPropagation(); onUpdate(task.id, { status: "review" }); }}
-            className="text-xs text-neutral-400 hover:text-[#D4AF7A] underline"
+            className="text-xs text-neutral-400 hover:text-brand underline"
           >
             Review
           </button>
@@ -293,7 +293,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
         {task.status !== "done" && (
           <button
             onClick={(e) => { e.stopPropagation(); onUpdate(task.id, { status: "done" }); }}
-            className="text-xs text-neutral-400 hover:text-[#D4AF7A] underline"
+            className="text-xs text-neutral-400 hover:text-brand underline"
           >
             Done
           </button>
@@ -303,7 +303,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
         {task.status === "todo" && (
           <button
             onClick={(e) => { e.stopPropagation(); onUpdate(task.id, { status: "in_progress" }); }}
-            className="ml-auto px-2 py-1 text-xs bg-[#D4AF7A] text-[#161616] rounded hover:bg-[#C49A5E]"
+            className="ml-auto px-2 py-1 text-xs bg-brand text-onbrand rounded hover:bg-brand-hover"
           >
             → In Progress
           </button>
@@ -311,7 +311,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
         {task.status === "in_progress" && (
           <button
             onClick={(e) => { e.stopPropagation(); onUpdate(task.id, { status: "review" }); }}
-            className="ml-auto px-2 py-1 text-xs border border-[#D4AF7A] text-[#D4AF7A] rounded hover:bg-[#D4AF7A]/10"
+            className="ml-auto px-2 py-1 text-xs border border-brand text-brand rounded hover:bg-brand/10"
           >
             → Review
           </button>
@@ -319,7 +319,7 @@ function TaskCard({ task, projectName, onUpdate, onDelete, currentUser, onViewDe
         {task.status === "review" && (
           <button
             onClick={(e) => { e.stopPropagation(); onUpdate(task.id, { status: "done" }); }}
-            className="ml-auto px-2 py-1 text-xs bg-[#161616] text-white rounded hover:bg-[#2A2A2C]"
+            className="ml-auto px-2 py-1 text-xs bg-panel on-brown text-white rounded hover:bg-panel-hover"
           >
             → Done
           </button>
@@ -728,13 +728,13 @@ export default function Office() {
   const unreadContacts = contacts.filter(c => !c.is_read).length;
 
   return (
-    <div className="min-h-screen bg-[#F2F2F0] dark:bg-[#0E0E0F]">
+    <div className="min-h-screen bg-sand-light dark:bg-night">
       {/* Header Nav */}
-      <header className="bg-[#161616] border-b border-white/10 px-4 md:px-6 py-3 md:py-4">
+      <header className="bg-panel on-brown border-b border-white/10 px-4 md:px-6 py-3 md:py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#D4AF7A] to-[#C49A5E] flex items-center justify-center">
-              <Briefcase className="w-4 h-4 text-[#161616]" />
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand to-brand-hover flex items-center justify-center">
+              <Briefcase className="w-4 h-4 text-ink" />
             </div>
             <span className="text-white font-bold text-lg hidden sm:block">NEEDMO Office</span>
           </div>
@@ -759,7 +759,7 @@ export default function Office() {
               onClick={() => setTab(item.id)}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1 ${
                 tab === item.id
-                  ? "bg-[#D4AF7A] text-[#161616]"
+                  ? "bg-brand text-onbrand"
                   : "text-white/60 hover:text-white hover:bg-white/10"
               }`}
             >
@@ -774,13 +774,13 @@ export default function Office() {
             <button
               onClick={() => setEmailMenuOpen(!emailMenuOpen)}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1 ${
-                (tab === "compose" || tab === "welcome") ? "bg-[#D4AF7A] text-[#161616]" : "text-white/60 hover:text-white hover:bg-white/10"
+                (tab === "compose" || tab === "welcome") ? "bg-brand text-onbrand" : "text-white/60 hover:text-white hover:bg-white/10"
               }`}
             >
               Email ▾
             </button>
             {emailMenuOpen && (
-              <div className="absolute top-full mt-1 right-0 bg-[#161616] border border-white/10 rounded-lg shadow-xl py-1 min-w-[150px] z-50">
+              <div className="absolute top-full mt-1 right-0 bg-panel on-brown border border-white/10 rounded-lg shadow-xl py-1 min-w-[150px] z-50">
                 <button
                   onClick={() => { setTab("compose"); setEmailMenuOpen(false); }}
                   className="w-full px-4 py-2 text-left text-sm text-white/60 hover:text-white hover:bg-white/5"
@@ -815,7 +815,7 @@ export default function Office() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#161616] border-b border-white/10 px-4 py-4 space-y-2">
+        <div className="md:hidden bg-panel on-brown border-b border-white/10 px-4 py-4 space-y-2">
           <div className="flex flex-col gap-2">
             {[
               { id: "projects", label: "Projects & Tasks" },
@@ -826,7 +826,7 @@ export default function Office() {
                 onClick={() => { setTab(item.id); setMobileMenuOpen(false); }}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-all text-left ${
                   tab === item.id
-                    ? "bg-[#D4AF7A] text-[#161616]"
+                    ? "bg-brand text-onbrand"
                     : "text-white/60 hover:text-white hover:bg-white/10"
                 }`}
               >
@@ -837,7 +837,7 @@ export default function Office() {
             <button
               onClick={() => { setTab("compose"); setMobileMenuOpen(false); }}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all text-left ${
-                tab === "compose" ? "bg-[#D4AF7A] text-[#161616]" : "text-white/60 hover:text-white hover:bg-white/10"
+                tab === "compose" ? "bg-brand text-onbrand" : "text-white/60 hover:text-white hover:bg-white/10"
               }`}
             >
               Newsletter
@@ -845,7 +845,7 @@ export default function Office() {
             <button
               onClick={() => { setTab("welcome"); setMobileMenuOpen(false); }}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all text-left ${
-                tab === "welcome" ? "bg-[#D4AF7A] text-[#161616]" : "text-white/60 hover:text-white hover:bg-white/10"
+                tab === "welcome" ? "bg-brand text-onbrand" : "text-white/60 hover:text-white hover:bg-white/10"
               }`}
             >
               Welcome Email
@@ -853,7 +853,7 @@ export default function Office() {
             <button
               onClick={() => { setTab("meetings"); setMobileMenuOpen(false); }}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all text-left flex items-center gap-2 ${
-                tab === "meetings" ? "bg-[#D4AF7A] text-[#161616]" : "text-white/60 hover:text-white hover:bg-white/10"
+                tab === "meetings" ? "bg-brand text-onbrand" : "text-white/60 hover:text-white hover:bg-white/10"
               }`}
             >
               <Video className="w-4 h-4" />
@@ -865,7 +865,7 @@ export default function Office() {
               href="https://meeting.needmoconsult.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/60 hover:text-[#D4AF7A] text-sm flex items-center gap-2 px-4 py-2"
+              className="text-white/60 hover:text-brand text-sm flex items-center gap-2 px-4 py-2"
             >
               <Video className="w-4 h-4" />
               Start Meeting
@@ -892,7 +892,7 @@ export default function Office() {
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                   <div>
-                    <h1 className="text-xl sm:text-2xl font-bold text-[#161616] dark:text-white">Projects & Tasks</h1>
+                    <h1 className="text-xl sm:text-2xl font-bold text-ink dark:text-white">Projects & Tasks</h1>
                     <p className="text-neutral-500 text-sm mt-1">{projects.length} projects · {tasks.filter(t => t.status !== "done").length} active tasks</p>
                   </div>
                   <div className="flex gap-2 sm:gap-3">
@@ -907,14 +907,14 @@ export default function Office() {
                         }
                         setShowNewTask(true);
                       }}
-                      className="flex items-center gap-2 px-4 py-2 border border-[#161616]/20 dark:border-white/20 rounded-xl text-sm font-medium text-[#161616] dark:text-white hover:bg-white dark:hover:bg-white/5 transition-colors"
+                      className="flex items-center gap-2 px-4 py-2 border border-panel/20 dark:border-white/20 rounded-xl text-sm font-medium text-ink dark:text-white hover:bg-white dark:hover:bg-white/5 transition-colors"
                     >
                       <CheckSquare className="w-4 h-4" />
                       Add Task
                     </button>
                     <button
                       onClick={() => setShowNewProject(true)}
-                      className="flex items-center gap-2 px-6 py-2 bg-[#161616] hover:bg-[#2A2A2C] text-white rounded-xl text-sm font-bold transition-colors"
+                      className="flex items-center gap-2 px-6 py-2 bg-panel on-brown hover:bg-panel-hover text-white rounded-xl text-sm font-bold transition-colors"
                     >
                       <Plus className="w-4 h-4" />
                       New Project
@@ -926,7 +926,7 @@ export default function Office() {
                 {projects.length > 0 && (
                   <div className="mb-4 flex items-center gap-3 overflow-x-auto pb-2">
                     {projects.map(p => (
-                      <div key={p.id} className="flex items-center gap-2 px-4 py-2 bg-[#161616] text-white rounded-lg flex-shrink-0">
+                      <div key={p.id} className="flex items-center gap-2 px-4 py-2 bg-panel on-brown text-white rounded-lg flex-shrink-0">
                         <input
                           value={p.name}
                           onChange={(e) => {
@@ -967,7 +967,7 @@ export default function Office() {
                     ))}
                     <button
                       onClick={() => setShowNewProject(true)}
-                      className="flex items-center gap-1 px-3 py-2 border-2 border-dashed border-[#D4AF7A] text-[#D4AF7A] rounded-lg text-sm font-medium hover:bg-[#D4AF7A]/10 transition-colors flex-shrink-0"
+                      className="flex items-center gap-1 px-3 py-2 border-2 border-dashed border-brand text-brand rounded-lg text-sm font-medium hover:bg-brand/10 transition-colors flex-shrink-0"
                     >
                       <Plus className="w-4 h-4" />
                       Add Project
@@ -990,9 +990,9 @@ export default function Office() {
                         animate={{ scale: 1, opacity: 1 }}
                         exit={{ scale: 0.95, opacity: 0 }}
                         onClick={e => e.stopPropagation()}
-                        className="bg-white dark:bg-[#161616] rounded-2xl p-6 w-full max-w-md border border-neutral-100 dark:border-white/10"
+                        className="bg-white dark:bg-night-2 rounded-2xl p-6 w-full max-w-md border border-neutral-100 dark:border-white/10"
                       >
-                        <h3 className="text-lg font-bold text-[#161616] dark:text-white mb-4">New Project</h3>
+                        <h3 className="text-lg font-bold text-ink dark:text-white mb-4">New Project</h3>
                         <div className="space-y-4">
                           <div>
                             <label className="block text-xs font-semibold text-neutral-400 mb-1">Project Name *</label>
@@ -1000,7 +1000,7 @@ export default function Office() {
                               value={newProject.name}
                               onChange={e => setNewProject({ ...newProject, name: e.target.value })}
                               placeholder="Client Website Redesign"
-                              className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                              className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-ink dark:text-white outline-none focus:border-brand/50"
                             />
                           </div>
                           <div>
@@ -1009,7 +1009,7 @@ export default function Office() {
                               value={newProject.client}
                               onChange={e => setNewProject({ ...newProject, client: e.target.value })}
                               placeholder="Client Name"
-                              className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                              className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-ink dark:text-white outline-none focus:border-brand/50"
                             />
                           </div>
                           <div className="grid grid-cols-2 gap-3">
@@ -1018,7 +1018,7 @@ export default function Office() {
                               <select
                                 value={newProject.priority}
                                 onChange={e => setNewProject({ ...newProject, priority: e.target.value })}
-                                className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                                className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-ink dark:text-white outline-none focus:border-brand/50"
                               >
                                 <option value="low">Low</option>
                                 <option value="medium">Medium</option>
@@ -1032,7 +1032,7 @@ export default function Office() {
                                 type="date"
                                 value={newProject.due_date}
                                 onChange={e => setNewProject({ ...newProject, due_date: e.target.value })}
-                                className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                                className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-ink dark:text-white outline-none focus:border-brand/50"
                               />
                             </div>
                           </div>
@@ -1042,7 +1042,7 @@ export default function Office() {
                               value={newProject.budget}
                               onChange={e => setNewProject({ ...newProject, budget: e.target.value })}
                               placeholder="₦500,000"
-                              className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                              className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-ink dark:text-white outline-none focus:border-brand/50"
                             />
                           </div>
                         </div>
@@ -1056,7 +1056,7 @@ export default function Office() {
                           <button
                             onClick={createProject}
                             disabled={!newProject.name.trim()}
-                            className="flex-1 px-4 py-2 bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#161616] font-bold rounded-xl text-sm transition-colors disabled:opacity-50"
+                            className="flex-1 px-4 py-2 bg-brand hover:bg-brand-hover text-onbrand font-bold rounded-xl text-sm transition-colors disabled:opacity-50"
                           >
                             Create Project
                           </button>
@@ -1081,16 +1081,16 @@ export default function Office() {
                         animate={{ scale: 1, opacity: 1 }}
                         exit={{ scale: 0.95, opacity: 0 }}
                         onClick={e => e.stopPropagation()}
-                        className="bg-white dark:bg-[#161616] rounded-2xl p-6 w-full max-w-md border border-neutral-100 dark:border-white/10"
+                        className="bg-white dark:bg-night-2 rounded-2xl p-6 w-full max-w-md border border-neutral-100 dark:border-white/10"
                       >
-                        <h3 className="text-lg font-bold text-[#161616] dark:text-white mb-4">New Task</h3>
+                        <h3 className="text-lg font-bold text-ink dark:text-white mb-4">New Task</h3>
                         <div className="space-y-4">
                           <div>
                             <label className="block text-xs font-semibold text-neutral-400 mb-1">Project *</label>
                             <select
                               value={selectedProject || ""}
                               onChange={e => setSelectedProject(Number(e.target.value))}
-                              className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                              className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-ink dark:text-white outline-none focus:border-brand/50"
                             >
                               <option value="">Select Project</option>
                               {projects.map(p => (
@@ -1104,7 +1104,7 @@ export default function Office() {
                               value={newTask.title}
                               onChange={e => setNewTask({ ...newTask, title: e.target.value })}
                               placeholder="Design homepage mockups"
-                              className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                              className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-ink dark:text-white outline-none focus:border-brand/50"
                             />
                           </div>
                           <div className="grid grid-cols-2 gap-3">
@@ -1113,7 +1113,7 @@ export default function Office() {
                               <select
                                 value={newTask.status}
                                 onChange={e => setNewTask({ ...newTask, status: e.target.value })}
-                                className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                                className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-ink dark:text-white outline-none focus:border-brand/50"
                               >
                                 <option value="todo">To Do</option>
                                 <option value="in_progress">In Progress</option>
@@ -1126,7 +1126,7 @@ export default function Office() {
                               <select
                                 value={newTask.priority}
                                 onChange={e => setNewTask({ ...newTask, priority: e.target.value })}
-                                className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                                className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-ink dark:text-white outline-none focus:border-brand/50"
                               >
                                 <option value="low">Low</option>
                                 <option value="medium">Medium</option>
@@ -1142,7 +1142,7 @@ export default function Office() {
                                 value={newTask.assignee}
                                 onChange={e => setNewTask({ ...newTask, assignee: e.target.value })}
                                 placeholder="Team Member"
-                                className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                                className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-ink dark:text-white outline-none focus:border-brand/50"
                               />
                             </div>
                             <div>
@@ -1151,7 +1151,7 @@ export default function Office() {
                                 type="date"
                                 value={newTask.due_date}
                                 onChange={e => setNewTask({ ...newTask, due_date: e.target.value })}
-                                className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                                className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-ink dark:text-white outline-none focus:border-brand/50"
                               />
                             </div>
                           </div>
@@ -1166,7 +1166,7 @@ export default function Office() {
                           <button
                             onClick={createTask}
                             disabled={!newTask.title.trim() || !selectedProject}
-                            className="flex-1 px-4 py-2 bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#161616] font-bold rounded-xl text-sm transition-colors disabled:opacity-50"
+                            className="flex-1 px-4 py-2 bg-brand hover:bg-brand-hover text-onbrand font-bold rounded-xl text-sm transition-colors disabled:opacity-50"
                           >
                             Create Task
                           </button>
@@ -1191,10 +1191,10 @@ export default function Office() {
                         animate={{ scale: 1, opacity: 1 }}
                         exit={{ scale: 0.95, opacity: 0 }}
                         onClick={e => e.stopPropagation()}
-                        className="bg-white dark:bg-[#161616] rounded-2xl p-6 w-full max-w-2xl border border-neutral-100 dark:border-white/10 max-h-[90vh] overflow-y-auto"
+                        className="bg-white dark:bg-night-2 rounded-2xl p-6 w-full max-w-2xl border border-neutral-100 dark:border-white/10 max-h-[90vh] overflow-y-auto"
                       >
                         <div className="flex items-center justify-between mb-4">
-                          <h3 className="text-lg font-bold text-[#161616] dark:text-white">Task Details</h3>
+                          <h3 className="text-lg font-bold text-ink dark:text-white">Task Details</h3>
                           <button onClick={() => setTaskDetail(null)} className="text-neutral-400 hover:text-neutral-600">
                             <X className="w-5 h-5" />
                           </button>
@@ -1203,7 +1203,7 @@ export default function Office() {
                         {/* Title */}
                         <div className="mb-4">
                           <label className="block text-xs font-semibold text-neutral-400 mb-1">Title</label>
-                          <p className="text-[#161616] dark:text-white font-medium">{taskDetail.title}</p>
+                          <p className="text-ink dark:text-white font-medium">{taskDetail.title}</p>
                         </div>
 
                         {/* Description */}
@@ -1214,7 +1214,7 @@ export default function Office() {
                             onChange={e => setTaskDescription(e.target.value)}
                             placeholder="Add a description..."
                             rows={3}
-                            className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                            className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-ink dark:text-white outline-none focus:border-brand/50"
                           />
                         </div>
 
@@ -1228,7 +1228,7 @@ export default function Office() {
                             onChange={e => setTaskLinks(e.target.value)}
                             placeholder="https://example.com&#10;https://docs.com"
                             rows={2}
-                            className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                            className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-ink dark:text-white outline-none focus:border-brand/50"
                           />
                         </div>
 
@@ -1242,7 +1242,7 @@ export default function Office() {
                             onChange={e => setTaskImages(e.target.value)}
                             placeholder="https://example.com/image.jpg"
                             rows={2}
-                            className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                            className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-ink dark:text-white outline-none focus:border-brand/50"
                           />
                           {taskImages && (
                             <div className="mt-2 flex gap-2 flex-wrap">
@@ -1262,14 +1262,14 @@ export default function Office() {
                         {/* Save Button */}
                         <button
                           onClick={saveTaskDetails}
-                          className="w-full px-4 py-2 bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#161616] font-bold rounded-xl text-sm transition-colors mb-6"
+                          className="w-full px-4 py-2 bg-brand hover:bg-brand-hover text-onbrand font-bold rounded-xl text-sm transition-colors mb-6"
                         >
                           Save Details
                         </button>
 
                         {/* Comments Section */}
                         <div className="border-t border-neutral-100 dark:border-white/10 pt-4">
-                          <h4 className="text-sm font-semibold text-[#161616] dark:text-white mb-3 flex items-center gap-2">
+                          <h4 className="text-sm font-semibold text-ink dark:text-white mb-3 flex items-center gap-2">
                             <MessageSquare className="w-4 h-4" /> Comments
                           </h4>
                           
@@ -1282,8 +1282,8 @@ export default function Office() {
                             ) : (
                               taskComments.map(comment => (
                                 <div key={comment.id} className="bg-neutral-50 dark:bg-white/5 rounded-lg p-3">
-                                  <p className="text-xs text-[#D4AF7A] font-medium">{comment.author}</p>
-                                  <p className="text-sm text-[#161616] dark:text-white">{comment.content}</p>
+                                  <p className="text-xs text-brand font-medium">{comment.author}</p>
+                                  <p className="text-sm text-ink dark:text-white">{comment.content}</p>
                                   <p className="text-xs text-neutral-400 mt-1">{new Date(comment.created_at).toLocaleString()}</p>
                                 </div>
                               ))
@@ -1296,13 +1296,13 @@ export default function Office() {
                               value={newComment}
                               onChange={e => setNewComment(e.target.value)}
                               placeholder="Add a comment..."
-                              className="flex-1 bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                              className="flex-1 bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2 text-sm text-ink dark:text-white outline-none focus:border-brand/50"
                               onKeyDown={e => e.key === "Enter" && addComment()}
                             />
                             <button
                               onClick={addComment}
                               disabled={!newComment.trim()}
-                              className="px-4 py-2 bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#161616] font-bold rounded-xl text-sm transition-colors disabled:opacity-50"
+                              className="px-4 py-2 bg-brand hover:bg-brand-hover text-onbrand font-bold rounded-xl text-sm transition-colors disabled:opacity-50"
                             >
                               Send
                             </button>
@@ -1336,16 +1336,16 @@ export default function Office() {
                 {/* Kanban Board */}
                 {loadingProjects ? (
                   <div className="flex items-center justify-center py-20">
-                    <Loader2 className="w-6 h-6 animate-spin text-[#D4AF7A]" />
+                    <Loader2 className="w-6 h-6 animate-spin text-brand" />
                   </div>
                 ) : projects.length === 0 ? (
                   <div className="text-center py-20">
                     <FolderKanban className="w-12 h-12 text-neutral-300 mx-auto mb-4" />
-                    <h3 className="text-lg font-semibold text-[#161616] dark:text-white mb-2">No projects yet</h3>
+                    <h3 className="text-lg font-semibold text-ink dark:text-white mb-2">No projects yet</h3>
                     <p className="text-neutral-400 text-sm mb-6">Create your first project to start tracking tasks</p>
                     <button
                       onClick={() => setShowNewProject(true)}
-                      className="px-6 py-3 bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#161616] font-bold rounded-xl text-sm transition-colors"
+                      className="px-6 py-3 bg-brand hover:bg-brand-hover text-onbrand font-bold rounded-xl text-sm transition-colors"
                     >
                       Create First Project
                     </button>
@@ -1358,7 +1358,7 @@ export default function Office() {
                           <select
                             value={selectedProject || ""}
                             onChange={(e) => setSelectedProject(Number(e.target.value))}
-                            className="bg-white dark:bg-[#161616] border border-neutral-200 dark:border-white/20 rounded-lg px-3 py-2 text-sm font-medium text-[#161616] dark:text-white"
+                            className="bg-white dark:bg-night-2 border border-neutral-200 dark:border-white/20 rounded-lg px-3 py-2 text-sm font-medium text-ink dark:text-white"
                           >
                             <option value="">All Projects</option>
                             {projects.map(p => (
@@ -1373,9 +1373,9 @@ export default function Office() {
                           </span>
                         </div>
 
-                        <div className="bg-white dark:bg-[#161616] rounded-lg border border-neutral-200 dark:border-white/10 overflow-hidden">
+                        <div className="bg-white dark:bg-night-2 rounded-lg border border-neutral-200 dark:border-white/10 overflow-hidden">
                           <table className="w-full border-collapse text-xs">
-                            <thead className="bg-[#161616] dark:bg-black/40">
+                            <thead className="bg-panel on-brown dark:bg-night/60">
                               <tr>
                                 <th className="text-left px-2 py-1.5 text-[10px] font-semibold text-white border-r border-white/20 w-6"></th>
                                 <th className="text-left px-2 py-1.5 text-[10px] font-semibold text-white border-r border-white/20">Project</th>
@@ -1392,7 +1392,7 @@ export default function Office() {
                                 .filter(t => !selectedProject || t.project_id === selectedProject)
                                 .filter(t => t.status !== "done")
                                 .map((task, idx) => {
-                                const rowBg = task.status === "todo" ? "bg-white dark:bg-[#161616]" : task.status === "in_progress" ? "bg-blue-50 dark:bg-blue-900/20" : task.status === "review" ? "bg-amber-50 dark:bg-amber-900/20" : "bg-green-50 dark:bg-green-900/20";
+                                const rowBg = task.status === "todo" ? "bg-white dark:bg-night-2" : task.status === "in_progress" ? "bg-blue-50 dark:bg-blue-900/20" : task.status === "review" ? "bg-amber-50 dark:bg-amber-900/20" : "bg-green-50 dark:bg-green-900/20";
                                 return (
                                   <tr key={task.id} className={`border-b border-neutral-200 dark:border-white/10 ${rowBg}`}>
                                     <td className={`px-1 py-1.5 border-r border-neutral-200 dark:border-white/10 text-center ${rowBg}`}>
@@ -1402,7 +1402,7 @@ export default function Office() {
                                       <select
                                         value={task.project_id}
                                         onChange={(e) => updateTask(task.id, { project_id: Number(e.target.value) })}
-                                        className="text-[10px] px-1 py-0.5 border border-neutral-200 dark:border-white/20 text-neutral-800 dark:text-neutral-200 bg-white dark:bg-[#111112] w-full"
+                                        className="text-[10px] px-1 py-0.5 border border-neutral-200 dark:border-white/20 text-neutral-800 dark:text-neutral-200 bg-white dark:bg-night w-full"
                                       >
                                         {projects.map(p => (
                                           <option key={p.id} value={p.id}>{p.name}</option>
@@ -1413,7 +1413,7 @@ export default function Office() {
                                       <div className="flex items-center gap-2">
                                         <button
                                           onClick={() => updateTask(task.id, { status: "done" })}
-                                          className="w-4 h-4 rounded-full border-2 border-neutral-300 dark:border-neutral-600 hover:border-[#D4AF7A] flex items-center justify-center transition-colors flex-shrink-0"
+                                          className="w-4 h-4 rounded-full border-2 border-neutral-300 dark:border-neutral-600 hover:border-brand flex items-center justify-center transition-colors flex-shrink-0"
                                         />
                                         <input
                                           value={task.title}
@@ -1439,7 +1439,7 @@ export default function Office() {
                                       <select
                                         value={task.priority}
                                         onChange={(e) => updateTask(task.id, { priority: e.target.value })}
-                                        className="text-[10px] px-1 py-0.5 border border-neutral-200 dark:border-white/20 text-neutral-800 dark:text-neutral-200 bg-white dark:bg-[#111112] w-full"
+                                        className="text-[10px] px-1 py-0.5 border border-neutral-200 dark:border-white/20 text-neutral-800 dark:text-neutral-200 bg-white dark:bg-night w-full"
                                       >
                                         <option value="low">Low</option>
                                         <option value="medium">Medium</option>
@@ -1472,13 +1472,13 @@ export default function Office() {
                                   </tr>
                                 );
                               })}
-                              <tr className="border-b border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-[#111112]">
+                              <tr className="border-b border-neutral-200 dark:border-white/10 bg-neutral-50 dark:bg-night">
                                 <td className="px-1 py-1.5 border-r border-neutral-200 dark:border-white/10 text-center text-[10px] text-neutral-400">+</td>
                                 <td className="px-2 py-1.5 border-r border-neutral-200 dark:border-white/10">
                                   <select
                                     value={selectedProject || ""}
                                     onChange={(e) => setSelectedProject(e.target.value ? Number(e.target.value) : null)}
-                                    className="text-[10px] px-1 py-0.5 border border-neutral-200 dark:border-white/20 text-neutral-800 dark:text-neutral-200 bg-white dark:bg-[#111112] w-full"
+                                    className="text-[10px] px-1 py-0.5 border border-neutral-200 dark:border-white/20 text-neutral-800 dark:text-neutral-200 bg-white dark:bg-night w-full"
                                   >
                                     <option value="">Select</option>
                                     {projects.map(p => (
@@ -1516,7 +1516,7 @@ export default function Office() {
                                     className="text-[11px] px-1 py-0.5 border border-dashed border-neutral-300 dark:border-white/30 text-neutral-800 dark:text-neutral-200 bg-transparent w-full placeholder-neutral-400"
                                   />
                                 </td>
-                                <td className="px-1 py-1.5 border-r border-neutral-200 dark:border-white/10 bg-neutral-100 dark:bg-[#111112]">
+                                <td className="px-1 py-1.5 border-r border-neutral-200 dark:border-white/10 bg-neutral-100 dark:bg-night">
                                   <span className="text-[10px] text-center text-neutral-400 block">To Do</span>
                                 </td>
                                 <td className="px-2 py-1.5 border-r border-neutral-200 dark:border-white/10">
@@ -1541,7 +1541,7 @@ export default function Office() {
                     {tasks.filter(t => !selectedProject || t.project_id === selectedProject).filter(t => t.status === "done").length > 0 && (
                       <div className="mt-8">
                         <h3 className="text-sm font-semibold text-neutral-500 dark:text-neutral-400 mb-3">Completed Tasks</h3>
-                        <div className="bg-white dark:bg-[#161616] rounded-lg border border-neutral-200 dark:border-white/10 overflow-hidden">
+                        <div className="bg-white dark:bg-night-2 rounded-lg border border-neutral-200 dark:border-white/10 overflow-hidden">
                           <table className="w-full border-collapse text-xs">
                             <thead className="bg-neutral-100 dark:bg-white/5">
                               <tr>
@@ -1623,13 +1623,13 @@ export default function Office() {
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
                 <div className="flex items-center justify-between mb-8">
                   <div>
-                    <h1 className="text-2xl font-bold text-[#161616] dark:text-white">Compose Newsletter</h1>
+                    <h1 className="text-2xl font-bold text-ink dark:text-white">Compose Newsletter</h1>
                     <p className="text-neutral-500 text-sm mt-1">Will send to {activeCount} active subscribers</p>
                   </div>
                   <div className="flex gap-3">
                     <button
                       onClick={() => setPreviewOpen(true)}
-                      className="flex items-center gap-2 px-4 py-2 border border-[#161616]/20 dark:border-white/20 rounded-xl text-sm font-medium text-[#161616] dark:text-white hover:bg-white transition-colors"
+                      className="flex items-center gap-2 px-4 py-2 border border-panel/20 dark:border-white/20 rounded-xl text-sm font-medium text-ink dark:text-white hover:bg-white transition-colors"
                     >
                       <Eye className="w-4 h-4" />
                       Preview
@@ -1637,7 +1637,7 @@ export default function Office() {
                     <button
                       onClick={sendNewsletter}
                       disabled={sending}
-                      className="flex items-center gap-2 px-6 py-2 bg-[#161616] hover:bg-[#2A2A2C] text-white rounded-xl text-sm font-bold transition-colors disabled:opacity-50"
+                      className="flex items-center gap-2 px-6 py-2 bg-panel on-brown hover:bg-panel-hover text-white rounded-xl text-sm font-bold transition-colors disabled:opacity-50"
                     >
                       {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                       {sending ? "Sending..." : "Send Newsletter"}
@@ -1699,10 +1699,10 @@ export default function Office() {
                     </Field>
                   </Card>
 
-                  <Card title="Quick Tips" action={<button onClick={addTip} className="flex items-center gap-1 text-[#D4AF7A] text-xs font-semibold hover:text-[#C49A5E]"><Plus className="w-3 h-3" />Add Tip</button>}>
+                  <Card title="Quick Tips" action={<button onClick={addTip} className="flex items-center gap-1 text-brand text-xs font-semibold hover:text-brand-hover"><Plus className="w-3 h-3" />Add Tip</button>}>
                     {tips.map((tip, i) => (
                       <div key={i} className="flex gap-3 items-start mb-3">
-                        <div className="w-7 h-7 rounded-lg bg-[#161616] text-[#D4AF7A] text-xs font-bold flex items-center justify-center flex-shrink-0 mt-1">
+                        <div className="w-7 h-7 rounded-lg bg-panel on-brown text-brand text-xs font-bold flex items-center justify-center flex-shrink-0 mt-1">
                           {String(i + 1).padStart(2, "0")}
                         </div>
                         <div className="flex-1 space-y-2">
@@ -1710,13 +1710,13 @@ export default function Office() {
                             value={tip.title}
                             onChange={e => setTip(i, "title", e.target.value)}
                             placeholder="Tip title"
-                            className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-lg px-3 py-2 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                            className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-lg px-3 py-2 text-sm text-ink dark:text-white outline-none focus:border-brand/50"
                           />
                           <input
                             value={tip.desc}
                             onChange={e => setTip(i, "desc", e.target.value)}
                             placeholder="Tip description"
-                            className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-lg px-3 py-2 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/50"
+                            className="w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-lg px-3 py-2 text-sm text-ink dark:text-white outline-none focus:border-brand/50"
                           />
                         </div>
                         {tips.length > 1 && (
@@ -1753,7 +1753,7 @@ export default function Office() {
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
                 <div className="flex items-center justify-between mb-8">
                   <div>
-                    <h1 className="text-2xl font-bold text-[#161616] dark:text-white">Welcome Email</h1>
+                    <h1 className="text-2xl font-bold text-ink dark:text-white">Welcome Email</h1>
                     <p className="text-neutral-500 text-sm mt-1">Send a customized welcome email to a subscriber</p>
                   </div>
                 </div>
@@ -1824,11 +1824,11 @@ export default function Office() {
                             onClick={() => setSelectedSubscriber(sub)}
                             className={`w-full text-left px-4 py-3 rounded-xl border transition-all ${
                               selectedSubscriber?.id === sub.id 
-                                ? "border-[#D4AF7A] bg-[#D4AF7A]/10" 
-                                : "border-neutral-200 dark:border-white/10 hover:border-[#D4AF7A]/50"
+                                ? "border-brand bg-brand/10" 
+                                : "border-neutral-200 dark:border-white/10 hover:border-brand/50"
                             }`}
                           >
-                            <p className="text-sm font-medium text-[#161616] dark:text-white">{sub.name || "No name"}</p>
+                            <p className="text-sm font-medium text-ink dark:text-white">{sub.name || "No name"}</p>
                             <p className="text-xs text-neutral-500">{sub.email}</p>
                           </button>
                         ))}
@@ -1836,18 +1836,18 @@ export default function Office() {
                     </Card>
 
                     <Card title="Preview">
-                      <div className="bg-neutral-50 dark:bg-[#0D0D0E] rounded-xl p-4 space-y-3">
-                        <p className="text-xs text-[#D4AF7A] font-semibold uppercase tracking-wider">Subject</p>
-                        <p className="text-sm text-[#161616] dark:text-white">Welcome to the NEEDMO CONSULT Newsletter!</p>
+                      <div className="bg-neutral-50 dark:bg-night rounded-xl p-4 space-y-3">
+                        <p className="text-xs text-brand font-semibold uppercase tracking-wider">Subject</p>
+                        <p className="text-sm text-ink dark:text-white">Welcome to the NEEDMO CONSULT Newsletter!</p>
                         
                         <div className="border-t border-neutral-200 dark:border-white/10 pt-3">
-                          <p className="text-xs text-[#D4AF7A] font-semibold uppercase tracking-wider">Preview</p>
-                          <div className="mt-2 p-4 bg-white dark:bg-[#161616] rounded-xl">
-                            <h3 className="text-base font-bold text-[#161616] dark:text-white mb-2">{welcomeForm.headline}</h3>
+                          <p className="text-xs text-brand font-semibold uppercase tracking-wider">Preview</p>
+                          <div className="mt-2 p-4 bg-white dark:bg-night-2 rounded-xl">
+                            <h3 className="text-base font-bold text-ink dark:text-white mb-2">{welcomeForm.headline}</h3>
                             <p className="text-sm text-neutral-500 mb-3">
                               Hi <strong>{selectedSubscriber?.name || "{Name}"}</strong>, {welcomeForm.intro}
                             </p>
-                            <span className="inline-block px-4 py-2 bg-[#D4AF7A] text-white text-xs font-semibold rounded-full">
+                            <span className="inline-block px-4 py-2 bg-brand text-onbrand text-xs font-semibold rounded-full">
                               {welcomeForm.ctaText} →
                             </span>
                           </div>
@@ -1882,7 +1882,7 @@ export default function Office() {
                           setSendingWelcome(false);
                         }}
                         disabled={!selectedSubscriber || sendingWelcome}
-                        className="w-full mt-4 flex items-center justify-center gap-2 px-6 py-3 bg-[#D4AF7A] hover:bg-[#C49A5E] text-[#161616] font-bold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full mt-4 flex items-center justify-center gap-2 px-6 py-3 bg-brand hover:bg-brand-hover text-onbrand font-bold rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {sendingWelcome ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                         {sendingWelcome ? "Sending..." : "Send Welcome Email"}
@@ -1898,14 +1898,14 @@ export default function Office() {
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
                 <div className="flex items-center justify-between mb-8">
                   <div>
-                    <h1 className="text-2xl font-bold text-[#161616] dark:text-white">Meetings</h1>
+                    <h1 className="text-2xl font-bold text-ink dark:text-white">Meetings</h1>
                     <p className="text-neutral-500 text-sm mt-1">Your video calls and sessions</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <button 
                       onClick={fetchMeetings}
                       disabled={loadingMeetings}
-                      className="p-2 text-neutral-500 hover:text-[#D4AF7A] transition-colors disabled:opacity-50"
+                      className="p-2 text-neutral-500 hover:text-brand transition-colors disabled:opacity-50"
                     >
                       <Loader2 className={`w-5 h-5 ${loadingMeetings ? 'animate-spin' : ''}`} />
                     </button>
@@ -1913,7 +1913,7 @@ export default function Office() {
                       href="https://meeting.needmoconsult.com" 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 bg-[#D4AF7A] text-[#161616] rounded-xl text-sm font-bold hover:bg-[#C49A5E] transition-colors"
+                      className="flex items-center gap-2 px-4 py-2 bg-brand text-onbrand rounded-xl text-sm font-bold hover:bg-brand-hover transition-colors"
                     >
                       <Video className="w-4 h-4" />
                       New Meeting
@@ -1921,10 +1921,10 @@ export default function Office() {
                   </div>
                 </div>
 
-                <div className="bg-white dark:bg-[#161616] rounded-2xl overflow-hidden border border-neutral-100 dark:border-white/10">
+                <div className="bg-white dark:bg-night-2 rounded-2xl overflow-hidden border border-neutral-100 dark:border-white/10">
                   {loadingMeetings ? (
                     <div className="flex items-center justify-center p-12">
-                      <Loader2 className="w-6 h-6 animate-spin text-[#D4AF7A]" />
+                      <Loader2 className="w-6 h-6 animate-spin text-brand" />
                     </div>
                   ) : meetings.length === 0 ? (
                     <div className="text-center p-12">
@@ -1934,7 +1934,7 @@ export default function Office() {
                         href="https://meeting.needmoconsult.com" 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="inline-block mt-4 px-6 py-3 bg-[#D4AF7A] text-[#161616] font-bold rounded-xl hover:bg-[#C49A5E] transition-colors"
+                        className="inline-block mt-4 px-6 py-3 bg-brand text-onbrand font-bold rounded-xl hover:bg-brand-hover transition-colors"
                       >
                         Create Your First Meeting
                       </a>
@@ -1945,11 +1945,11 @@ export default function Office() {
                         <div key={meeting.id} className="p-4 hover:bg-neutral-50 dark:hover:bg-white/5 transition-colors">
                           <div className="flex items-start justify-between">
                             <div className="flex items-start gap-3">
-                              <div className="w-10 h-10 rounded-lg bg-[#D4AF7A]/20 flex items-center justify-center shrink-0">
-                                <Video className="w-5 h-5 text-[#D4AF7A]" />
+                              <div className="w-10 h-10 rounded-lg bg-brand/20 flex items-center justify-center shrink-0">
+                                <Video className="w-5 h-5 text-brand" />
                               </div>
                               <div className="min-w-0">
-                                <h3 className="font-semibold text-[#161616] dark:text-white truncate">{meeting.title || "Untitled Meeting"}</h3>
+                                <h3 className="font-semibold text-ink dark:text-white truncate">{meeting.title || "Untitled Meeting"}</h3>
                                 <p className="text-xs text-neutral-400 font-mono">ID: {meeting.id}</p>
                                 {meeting.description && (
                                   <p className="text-sm text-neutral-500 mt-1 line-clamp-2">{meeting.description}</p>
@@ -1975,7 +1975,7 @@ export default function Office() {
                                 href={`https://meeting.needmoconsult.com/meeting/${meeting.id}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="px-3 py-1.5 bg-[#D4AF7A] text-[#161616] text-sm font-medium rounded-lg hover:bg-[#C49A5E] transition-colors"
+                                className="px-3 py-1.5 bg-brand text-onbrand text-sm font-medium rounded-lg hover:bg-brand-hover transition-colors"
                               >
                                 Join
                               </a>
@@ -1994,18 +1994,18 @@ export default function Office() {
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
                 <div className="flex items-center justify-between mb-8">
                   <div>
-                    <h1 className="text-2xl font-bold text-[#161616] dark:text-white">Subscribers</h1>
+                    <h1 className="text-2xl font-bold text-ink dark:text-white">Subscribers</h1>
                     <p className="text-neutral-500 text-sm mt-1">{subscribers.length} total · {activeCount} active</p>
                   </div>
-                  <button onClick={fetchSubscribers} className="px-4 py-2 bg-[#161616] text-white rounded-xl text-sm font-medium hover:bg-[#2A2A2C] transition-colors">
+                  <button onClick={fetchSubscribers} className="px-4 py-2 bg-panel on-brown text-white rounded-xl text-sm font-medium hover:bg-panel-hover transition-colors">
                     Refresh
                   </button>
                 </div>
 
-                <div className="bg-white dark:bg-[#161616] rounded-2xl overflow-hidden border border-neutral-100 dark:border-white/10">
+                <div className="bg-white dark:bg-night-2 rounded-2xl overflow-hidden border border-neutral-100 dark:border-white/10">
                   {loadingSubs ? (
                     <div className="flex items-center justify-center py-16">
-                      <Loader2 className="w-6 h-6 animate-spin text-[#D4AF7A]" />
+                      <Loader2 className="w-6 h-6 animate-spin text-brand" />
                     </div>
                   ) : subscribers.length === 0 ? (
                     <div className="text-center py-16">
@@ -2026,7 +2026,7 @@ export default function Office() {
                       <tbody>
                         {subscribers.map((sub, i) => (
                           <tr key={sub.id} className={`border-b border-neutral-50 dark:border-white/5 hover:bg-neutral-50 dark:hover:bg-white/5 transition-colors ${i === subscribers.length - 1 ? "border-b-0" : ""}`}>
-                            <td className="px-6 py-4 text-sm text-[#161616] dark:text-white font-medium">{sub.email}</td>
+                            <td className="px-6 py-4 text-sm text-ink dark:text-white font-medium">{sub.email}</td>
                             <td className="px-6 py-4 text-sm text-neutral-500">{sub.name || "—"}</td>
                             <td className="px-6 py-4">
                               <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${
@@ -2082,9 +2082,9 @@ export default function Office() {
 // ─── Helper Components ────────────────────────────────────────────────────────
 function Card({ title, children, action = null }) {
   return (
-    <div className="bg-white dark:bg-[#161616] rounded-2xl p-6 border border-neutral-100 dark:border-white/10">
+    <div className="bg-white dark:bg-night-2 rounded-2xl p-6 border border-neutral-100 dark:border-white/10">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-bold text-[#161616] dark:text-white uppercase tracking-wider">{title}</h3>
+        <h3 className="text-sm font-bold text-ink dark:text-white uppercase tracking-wider">{title}</h3>
         {action}
       </div>
       <div className="space-y-3">{children}</div>
@@ -2095,7 +2095,7 @@ function Card({ title, children, action = null }) {
 function Field({ label, children }) {
   const child = React.Children.only(children);
   const enhanced = React.cloneElement(child, {
-    className: "w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-[#161616] dark:text-white outline-none focus:border-[#D4AF7A]/60 transition-colors resize-none",
+    className: "w-full bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-ink dark:text-white outline-none focus:border-brand/60 transition-colors resize-none",
   });
   return (
     <div>

@@ -15,7 +15,7 @@ function Swatch({ hex, name, role }) {
         className="h-20 rounded-xl border border-neutral-200 dark:border-neutral-700 shadow-sm"
         style={{ backgroundColor: hex }}
       />
-      <p className="font-semibold text-[#161616] dark:text-white text-sm">
+      <p className="font-semibold text-ink dark:text-white text-sm">
         {name}
       </p>
       <p className="text-xs text-neutral-500 font-mono">{hex}</p>
@@ -24,13 +24,13 @@ function Swatch({ hex, name, role }) {
   );
 }
 
-function Card({ label, bg = "bg-white dark:bg-[#1E1E1F]", children }) {
+function Card({ label, bg = "bg-white dark:bg-night-2", children }) {
   return (
     <div
       className={`rounded-2xl border border-neutral-200 dark:border-neutral-700 overflow-hidden ${bg}`}
     >
       <div className="p-6">{children}</div>
-      <div className="px-6 py-3 bg-neutral-50 dark:bg-black/20 border-t border-neutral-200 dark:border-neutral-700">
+      <div className="px-6 py-3 bg-neutral-50 dark:bg-night-2 border-t border-neutral-200 dark:border-neutral-700">
         <p className="text-xs text-neutral-500 font-mono">{label}</p>
       </div>
     </div>
@@ -39,7 +39,7 @@ function Card({ label, bg = "bg-white dark:bg-[#1E1E1F]", children }) {
 
 export default function BrandKit() {
   return (
-    <main className="pt-20 min-h-screen bg-[#F7F7F7] dark:bg-[#0E0E0F]">
+    <main className="pt-20 min-h-screen bg-sand-light dark:bg-night">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Header */}
         <motion.div
@@ -47,21 +47,21 @@ export default function BrandKit() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-16"
         >
-          <p className="text-[#D4AF7A] text-sm font-semibold uppercase tracking-widest mb-3">
+          <p className="text-brand text-sm font-semibold uppercase tracking-widest mb-3">
             Brand Assets
           </p>
-          <h1 className="text-4xl md:text-5xl font-bold text-[#161616] dark:text-white mb-4">
-            NEEDMO CONSULT — Brand Kit
+          <h1 className="text-4xl md:text-5xl font-bold text-ink dark:text-white mb-4">
+            NeedMo Consult Brand Kit
           </h1>
-          <p className="text-lg text-[#333333] dark:text-neutral-400 max-w-2xl">
+          <p className="text-lg text-ink-soft dark:text-neutral-400 max-w-2xl">
             Official logo variations, color palette, typography, and usage
-            guidelines for the NEEDMO CONSULT brand.
+            guidelines for the NeedMo Consult brand.
           </p>
         </motion.div>
 
         {/* ── SECTION 1: Logo Variations ── */}
         <section className="mb-20">
-          <h2 className="text-2xl font-bold text-[#161616] dark:text-white mb-2">
+          <h2 className="text-2xl font-bold text-ink dark:text-white mb-2">
             Logo Variations
           </h2>
           <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-8">
@@ -71,63 +71,63 @@ export default function BrandKit() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Horizontal — Light */}
-            <Card label="Horizontal · Light Mode">
+            <Card label="Wide · On white">
               <div className="flex items-center justify-center py-8 bg-white rounded-xl">
                 <LogoHorizontal forceLight size="md" />
               </div>
             </Card>
 
             {/* Horizontal — Dark */}
-            <Card label="Horizontal · Dark Mode" bg="bg-[#161616]">
-              <div className="flex items-center justify-center py-8 bg-[#0E0E0F] rounded-xl">
+            <Card label="Wide · On brown" bg="bg-panel">
+              <div className="flex items-center justify-center py-8 bg-panel on-brown rounded-xl">
                 <LogoHorizontal forceDark size="md" />
               </div>
             </Card>
 
             {/* Horizontal — Large */}
-            <Card label="Horizontal · Large (hero/display)">
-              <div className="flex items-center justify-center py-8 rounded-xl bg-gradient-to-br from-neutral-50 to-neutral-100 dark:from-[#1E1E1F] dark:to-[#0E0E0F]">
+            <Card label="Wide · Large">
+              <div className="flex items-center justify-center py-8 rounded-xl bg-gradient-to-br from-neutral-50 to-neutral-100 dark:from-night-2 dark:to-night">
                 <LogoHorizontal size="lg" />
               </div>
             </Card>
 
             {/* Stacked — Light */}
-            <Card label="Stacked · Light Mode">
+            <Card label="Stacked · On white">
               <div className="flex items-center justify-center py-10 bg-white rounded-xl">
                 <LogoStacked forceLight size="md" />
               </div>
             </Card>
 
             {/* Stacked — Dark */}
-            <Card label="Stacked · Dark Mode" bg="bg-[#161616]">
-              <div className="flex items-center justify-center py-10 bg-[#0E0E0F] rounded-xl">
+            <Card label="Stacked · On brown" bg="bg-panel">
+              <div className="flex items-center justify-center py-10 bg-panel on-brown rounded-xl">
                 <LogoStacked forceDark size="md" />
               </div>
             </Card>
 
             {/* Stacked — Large */}
             <Card label="Stacked · Large">
-              <div className="flex items-center justify-center py-10 rounded-xl bg-gradient-to-br from-neutral-50 to-neutral-100 dark:from-[#1E1E1F] dark:to-[#0E0E0F]">
+              <div className="flex items-center justify-center py-10 rounded-xl bg-gradient-to-br from-neutral-50 to-neutral-100 dark:from-night-2 dark:to-night">
                 <LogoStacked size="lg" />
               </div>
             </Card>
 
             {/* Footer version */}
-            <Card label="Footer (always on dark)" bg="bg-[#161616]">
-              <div className="flex items-center justify-center py-8 bg-[#161616] rounded-xl">
+            <Card label="Footer" bg="bg-panel">
+              <div className="flex items-center justify-center py-8 bg-panel on-brown rounded-xl">
                 <LogoFooter />
               </div>
             </Card>
 
             {/* Social Badge */}
             <Card label="Profile picture">
-              <div className="flex items-center justify-center py-6 rounded-xl bg-neutral-100 dark:bg-[#0E0E0F]">
+              <div className="flex items-center justify-center py-6 rounded-xl bg-neutral-100 dark:bg-night">
                 <LogoBadge size={140} />
               </div>
             </Card>
 
             {/* Icon only — various sizes */}
-            <Card label="N icon — sizes">
+            <Card label="Icon sizes">
               <div className="flex items-end justify-center gap-5 py-6">
                 <div className="flex flex-col items-center gap-2">
                   <NMIcon size={16} />
@@ -156,7 +156,7 @@ export default function BrandKit() {
 
         {/* ── SECTION 2: Logo on Backgrounds ── */}
         <section className="mb-20">
-          <h2 className="text-2xl font-bold text-[#161616] dark:text-white mb-2">
+          <h2 className="text-2xl font-bold text-ink dark:text-white mb-2">
             Logo on Various Backgrounds
           </h2>
           <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-8">
@@ -164,23 +164,11 @@ export default function BrandKit() {
             consistency.
           </p>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid sm:grid-cols-3 gap-4">
             {[
               { bg: "#FFFFFF", label: "White", dark: false },
-              { bg: "#F7F7F7", label: "Warm White", dark: false },
-              { bg: "#161616", label: "Soft black (Primary)", dark: true },
-              { bg: "#0E0E0F", label: "Black", dark: true },
-              { bg: "#333333", label: "Dark Gray", dark: true },
-              {
-                bg: "linear-gradient(135deg, #161616, #0E0E0F)",
-                label: "Black Gradient",
-                dark: true,
-              },
-              {
-                bg: "linear-gradient(135deg, #F7F7F7, #FFFFFF)",
-                label: "Subtle Gradient",
-                dark: false,
-              },
+              { bg: "#E8D9B5", label: "Sand", dark: false },
+              { bg: "#94663F", label: "Brown", dark: true },
             ].map(({ bg, label, dark }) => (
               <div
                 key={label}
@@ -196,7 +184,7 @@ export default function BrandKit() {
                     <LogoHorizontal forceLight size="sm" />
                   )}
                 </div>
-                <div className="px-4 py-2.5 bg-white dark:bg-[#1E1E1F]">
+                <div className="px-4 py-2.5 bg-white dark:bg-night-2">
                   <p className="text-xs text-neutral-500 font-mono">{label}</p>
                 </div>
               </div>
@@ -206,37 +194,31 @@ export default function BrandKit() {
 
         {/* ── SECTION 3: Color Palette ── */}
         <section className="mb-20">
-          <h2 className="text-2xl font-bold text-[#161616] dark:text-white mb-2">
+          <h2 className="text-2xl font-bold text-ink dark:text-white mb-2">
             Color Palette
           </h2>
           <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-8">
             Brand colors and their intended use cases.
           </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
-            <Swatch hex="#161616" name="Soft Black" role="Primary / Headers" />
-            <Swatch
-              hex="#D4AF7A"
-              name="Nude Gold"
-              role="CTAs / Accents"
-            />
-            <Swatch hex="#F7F7F7" name="Warm White" role="Backgrounds" />
-            <Swatch hex="#333333" name="Dark Gray" role="Body Text" />
-            <Swatch hex="#0E0E0F" name="Dark Mode BG" role="Dark Backgrounds" />
-            <Swatch hex="#C49A5E" name="Gold Hover" role="Hover State" />
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <Swatch hex="#94663F" name="Brown" role="Lead color" />
+            <Swatch hex="#E8D9B5" name="Sand" role="Backgrounds and fine lines" />
+            <Swatch hex="#FFFFFF" name="White" role="Space, and words on brown" />
+            <Swatch hex="#2A211B" name="Ink" role="Text only" />
           </div>
         </section>
 
         {/* ── SECTION 4: Typography ── */}
         <section className="mb-20">
-          <h2 className="text-2xl font-bold text-[#161616] dark:text-white mb-2">
+          <h2 className="text-2xl font-bold text-ink dark:text-white mb-2">
             Typography Scale
           </h2>
           <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-8">
             Font family: Figtree for headings and body (minimalist sans-serif)
           </p>
 
-          <div className="bg-white dark:bg-[#1E1E1F] rounded-2xl border border-neutral-200 dark:border-neutral-700 p-8 space-y-6">
+          <div className="bg-white dark:bg-night-2 rounded-2xl border border-neutral-200 dark:border-neutral-700 p-8 space-y-6">
             {[
               {
                 label: "H1 Display",
@@ -298,8 +280,8 @@ export default function BrandKit() {
                 <span
                   className={`${size} ${weight} ${
                     accent
-                      ? "tracking-widest text-[#D4AF7A]"
-                      : "text-[#161616] dark:text-white"
+                      ? "tracking-widest text-brand"
+                      : "text-ink dark:text-white"
                   } leading-tight`}
                 >
                   {text}
@@ -311,7 +293,7 @@ export default function BrandKit() {
 
         {/* ── SECTION 5: Logo Usage Rules ── */}
         <section className="mb-20">
-          <h2 className="text-2xl font-bold text-[#161616] dark:text-white mb-2">
+          <h2 className="text-2xl font-bold text-ink dark:text-white mb-2">
             Logo Usage Rules
           </h2>
           <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-8">
@@ -320,55 +302,55 @@ export default function BrandKit() {
 
           <div className="grid md:grid-cols-2 gap-8">
             {/* Do */}
-            <div className="bg-white dark:bg-[#1E1E1F] rounded-2xl border border-green-200 dark:border-green-900 p-6">
+            <div className="bg-white dark:bg-night-2 rounded-2xl border border-green-200 dark:border-green-900 p-6">
               <div className="flex items-center gap-2 mb-5">
                 <div className="w-5 h-5 rounded-full bg-green-500 flex items-center justify-center">
                   <span className="text-white text-xs font-bold">✓</span>
                 </div>
-                <h3 className="font-bold text-[#161616] dark:text-white">Do</h3>
+                <h3 className="font-bold text-ink dark:text-white">Do</h3>
               </div>
-              <ul className="space-y-3 text-sm text-[#333333] dark:text-neutral-300">
+              <ul className="space-y-3 text-sm text-ink-soft dark:text-neutral-300">
                 <li className="flex items-start gap-2">
                   <span className="text-green-500 font-bold mt-0.5">✓</span>
-                  Use the approved light or dark version based on background
+                  Use the brown logo on white and sand
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-500 font-bold mt-0.5">✓</span>
-                  Keep clear space of a quarter of the N height on every side
+                  Keep clear space of a one leg of the m on every side
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-500 font-bold mt-0.5">✓</span>
-                  Use the white-name version on dark backgrounds
+                  Use the white logo on brown
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-500 font-bold mt-0.5">✓</span>
-                  Scale proportionally — never stretch or squish
+                  Scale it evenly. Never stretch or squash it
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-500 font-bold mt-0.5">✓</span>
-                  Use the round N on black for social media profile photos
+                  Use the round m on brown for social media profile photos
                 </li>
               </ul>
             </div>
 
             {/* Don't */}
-            <div className="bg-white dark:bg-[#1E1E1F] rounded-2xl border border-red-200 dark:border-red-900 p-6">
+            <div className="bg-white dark:bg-night-2 rounded-2xl border border-red-200 dark:border-red-900 p-6">
               <div className="flex items-center gap-2 mb-5">
                 <div className="w-5 h-5 rounded-full bg-red-500 flex items-center justify-center">
                   <span className="text-white text-xs font-bold">✕</span>
                 </div>
-                <h3 className="font-bold text-[#161616] dark:text-white">
+                <h3 className="font-bold text-ink dark:text-white">
                   Don't
                 </h3>
               </div>
-              <ul className="space-y-3 text-sm text-[#333333] dark:text-neutral-300">
+              <ul className="space-y-3 text-sm text-ink-soft dark:text-neutral-300">
                 <li className="flex items-start gap-2">
                   <span className="text-red-500 font-bold mt-0.5">✕</span>
                   Change the font, letter spacing or capitals of needmo CONSULT
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-red-500 font-bold mt-0.5">✕</span>
-                  Put the black-name version on dark or busy backgrounds
+                  Put the brown logo on dark or busy backgrounds
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-red-500 font-bold mt-0.5">✕</span>
@@ -376,11 +358,11 @@ export default function BrandKit() {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-red-500 font-bold mt-0.5">✕</span>
-                  Change the shape, angle or gold of the N
+                  Change the shape of the arches or close the gap between them
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-red-500 font-bold mt-0.5">✕</span>
-                  Put the gold N on gold, orange or yellow backgrounds
+                  Color one arch differently from the other
                 </li>
               </ul>
             </div>
@@ -389,16 +371,16 @@ export default function BrandKit() {
 
         {/* ── SECTION 6: Favicon Spec ── */}
         <section className="mb-20">
-          <h2 className="text-2xl font-bold text-[#161616] dark:text-white mb-2">
+          <h2 className="text-2xl font-bold text-ink dark:text-white mb-2">
             Favicon &amp; App Icon
           </h2>
           <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-8">
-            The gold N on black is used for browser tabs and app icons.
+            The white m on brown is used for browser tabs and app icons. At small sizes the arches are joined so they stay clear.
           </p>
           <div className="flex flex-wrap gap-8 items-end">
             {[16, 32, 48, 64, 96, 128].map((size) => (
               <div key={size} className="flex flex-col items-center gap-3">
-                <div className="bg-white dark:bg-[#1E1E1F] rounded-xl p-4 shadow border border-neutral-200 dark:border-neutral-700">
+                <div className="bg-white dark:bg-night-2 rounded-xl p-4 shadow border border-neutral-200 dark:border-neutral-700">
                   <NMIcon size={size} />
                 </div>
                 <span className="text-xs text-neutral-500 font-mono">

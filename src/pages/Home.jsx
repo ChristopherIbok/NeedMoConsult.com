@@ -2,7 +2,6 @@ import React from "react";
 import HeroSection from "@/components/landing/HeroSection";
 import ValueProps from "@/components/landing/ValueProps";
 import ServicesOverview from "@/components/landing/ServicesOverview";
-import TestimonialsSection from "@/components/landing/TestimonialsSection";
 import AboutSection from "@/components/landing/AboutSection";
 import ContactCTA from "@/components/landing/ContactCTA";
 import SEO from "@/components/ui/SEO";
@@ -19,7 +18,6 @@ export default function Home() {
       <HeroSection />
       <ValueProps />
       <ServicesOverview />
-      <TestimonialsSection />
       <AboutSection />
       <ContactCTA />
     </main>

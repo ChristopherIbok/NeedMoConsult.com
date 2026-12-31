@@ -52,6 +52,7 @@ const AppRoutes = () => {
             }
           />
         ))}
+        <Route path="/CaseStudy" element={<Navigate to="/Portfolio" replace />} />
         <Route path="/admin" element={<Navigate to="/Office" replace />} />
         <Route path="*" element={<PageNotFound />} />
       </Routes>

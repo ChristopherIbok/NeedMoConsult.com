@@ -2,8 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { motion } from "framer-motion";
-import { ArrowRight, Pencil, TrendingUp, Users } from "lucide-react";
-import AnimatedCounter from "@/components/ui/AnimatedCounter";
+import { ArrowRight, BarChart3, CheckCircle, KeyRound } from "lucide-react";
 
 const values = [
   "Results Over Vanity",
@@ -11,11 +10,10 @@ const values = [
   "Client Partnership",
 ];
 
-// 1. UPDATE THIS DATA ARRAY
-const stats = [
-  { icon: Pencil, numericValue: 500, suffix: "+", label: "Posts Created" },
-  { icon: Users, numericValue: 50, suffix: "+", label: "Happy Clients" },
-  { icon: TrendingUp, numericValue: 3, suffix: "M+", label: "People Reached" },
+const promises = [
+  { icon: CheckCircle, title: "You approve every post", text: "Nothing goes out without your yes." },
+  { icon: BarChart3, title: "Plain, honest reports", text: "What worked, what did not, and what we do next." },
+  { icon: KeyRound, title: "Your accounts stay yours", text: "They stay in your name, and you can remove our access at any time." },
 ];
 
 export default function AboutSection() {
@@ -75,7 +73,7 @@ export default function AboutSection() {
             </Link>
           </motion.div>
 
-         {/* Right Stats */}
+          {/* What clients can count on */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -85,27 +83,21 @@ export default function AboutSection() {
           >
             <div className="bg-white dark:bg-night-2 rounded-3xl p-8 md:p-12 shadow-xl">
               <div className="grid gap-8">
-                {stats.map((stat, index) => (
+                {promises.map((promise, index) => (
                   <motion.div
-                    key={stat.label}
+                    key={promise.title}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: 0.2 + index * 0.1 }} // Fast transition
-                    className="flex items-center gap-5"
+                    transition={{ delay: 0.2 + index * 0.1 }}
+                    className="flex items-start gap-5"
                   >
                     <div className="w-14 h-14 rounded-2xl bg-brand/10 flex items-center justify-center flex-shrink-0">
-                      <stat.icon className="w-7 h-7 text-brand" />
+                      <promise.icon className="w-7 h-7 text-brand" />
                     </div>
                     <div>
-                      {/* FIXED LOGIC BELOW */}
-                      <p className="text-3xl md:text-4xl font-bold text-ink dark:text-white flex items-baseline">
-                        <AnimatedCounter value={stat.numericValue} />
-                        <span>{stat.suffix}</span>
-                      </p>
-                      <p className="text-neutral-500 dark:text-neutral-400">
-                        {stat.label}
-                      </p>
+                      <p className="text-lg font-bold text-ink dark:text-white">{promise.title}</p>
+                      <p className="text-ink-soft dark:text-neutral-400">{promise.text}</p>
                     </div>
                   </motion.div>
                 ))}

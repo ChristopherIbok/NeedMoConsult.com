@@ -8,7 +8,6 @@ const BlogPost = lazy(() => import("./pages/BlogPost.jsx"));
 const BrandKit = lazy(() => import("./pages/BrandKit.jsx"));
 const Call = lazy(() => import("./pages/Call.jsx"));
 
-const CaseStudy = lazy(() => import("./pages/CaseStudy.jsx"));
 const Contact = lazy(() => import("./pages/Contact.jsx"));
 const Home = lazy(() => import("./pages/Home.jsx"));
 const Portfolio = lazy(() => import("./pages/Portfolio.jsx"));
@@ -26,7 +25,6 @@ export const PAGES = {
   BrandKit,
   Call,
 
-  CaseStudy,
   Contact,
   Home,
   Portfolio,

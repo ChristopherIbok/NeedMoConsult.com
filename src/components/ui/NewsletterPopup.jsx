@@ -86,7 +86,7 @@ export default function NewsletterPopup() {
                       Stay in the Loop
                     </h2>
                     <p className="text-neutral-500 dark:text-neutral-400 text-sm mb-6">
-                      Get exclusive social media tips, case studies, and growth
+                      Get exclusive social media tips, behind-the-scenes work, and growth
                       strategies delivered straight to your inbox.
                     </p>
 

@@ -3,31 +3,14 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Arches } from "@/components/brand/Logo";
 
-// ── Inline animated counter (no external dependency) ─────────────────────────
-function useAnimatedCounter(target, duration = 1500) {
-  const [count, setCount] = React.useState(0);
-  React.useEffect(() => {
-    let start = 0;
-    const step = Math.ceil(target / (duration / 16));
-    const timer = setInterval(() => {
-      start += step;
-      if (start >= target) { setCount(target); clearInterval(timer); }
-      else setCount(start);
-    }, 16);
-    return () => clearInterval(timer);
-  }, [target, duration]);
-  return count;
-}
-
-function AnimatedCounter({ value }) {
-  const count = useAnimatedCounter(value);
-  return <span>{count}</span>;
-}
-
-
+const promises = [
+  "You approve every post",
+  "Clear naira prices",
+  "Reports in plain numbers",
+];
 
 export default function HeroSection() {
   const [region, setRegion] = useState("your region");
@@ -148,35 +131,20 @@ export default function HeroSection() {
               </Link>
             </motion.div>
 
-            {/* Stats */}
-            <motion.div
+            {/* What every client gets */}
+            <motion.ul
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
-              className="flex items-center gap-8 sm:gap-12 pt-2"
+              className="flex flex-col sm:flex-row sm:flex-wrap gap-x-7 gap-y-2.5 pt-2"
             >
-              {[
-                { value: 50,  suffix: "+",  label: "Happy Clients"  },
-                { value: 3,   suffix: "M+", label: "People Reached" },
-                { value: 500, suffix: "+",  label: "Posts Created"  },
-              ].map((stat, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.6 + i * 0.1, type: "spring", stiffness: 200 }}
-                  className="text-center sm:text-left"
-                >
-                  <div className="text-xl sm:text-2xl md:text-3xl font-bold text-white flex items-baseline justify-center sm:justify-start">
-                    <AnimatedCounter value={stat.value} />
-                    <span className="ml-0.5">{stat.suffix}</span>
-                  </div>
-                  <p className="text-xs sm:text-sm text-white/80 font-medium mt-0.5">
-                    {stat.label}
-                  </p>
-                </motion.div>
+              {promises.map((promise) => (
+                <li key={promise} className="flex items-center gap-2 text-sm text-white/90 font-medium">
+                  <Check className="w-4 h-4 text-brand flex-shrink-0" />
+                  {promise}
+                </li>
               ))}
-            </motion.div>
+            </motion.ul>
           </motion.div>
 
           {/* Right visual — desktop only */}
@@ -208,26 +176,24 @@ export default function HeroSection() {
                   <div className="h-2 bg-neutral-200 dark:bg-neutral-700 rounded-full w-full" />
                   <div className="h-2 bg-neutral-200 dark:bg-neutral-700 rounded-full w-3/4" />
                 </div>
-                <div className="flex items-center gap-4 mt-4 text-neutral-500 text-xs">
-                  <span>❤️ 2.4K</span>
-                  <span>💬 186</span>
-                  <span>📤 89</span>
-                </div>
+                <p className="mt-4 text-neutral-500 text-xs">Approved and ready to post</p>
               </motion.div>
 
-              {/* Stats card */}
+              {/* Monthly steps card */}
               <motion.div
                 animate={{ y: [0, -15, 0] }}
                 transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1.25 }}
                 className="absolute top-10 left-0 bg-white dark:bg-night-2 rounded-2xl shadow-2xl p-5 light-card w-48"
               >
-                <p className="text-xs text-neutral-500 mb-1">Engagement Rate</p>
-                <p className="text-2xl font-bold text-brand">+250%</p>
-                <div className="flex items-center gap-1 mt-2">
-                  <div className="w-full h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-full overflow-hidden">
-                    <div className="w-[85%] h-full bg-brand rounded-full" />
-                  </div>
-                </div>
+                <p className="text-xs text-neutral-500 mb-3">Your month</p>
+                <ul className="space-y-2">
+                  {["Plan", "Create", "Approve", "Post"].map((step) => (
+                    <li key={step} className="flex items-center gap-2 text-sm font-semibold text-ink dark:text-white">
+                      <Check className="w-4 h-4 text-brand" />
+                      {step}
+                    </li>
+                  ))}
+                </ul>
               </motion.div>
 
             </div>

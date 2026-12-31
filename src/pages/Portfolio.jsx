@@ -3,92 +3,65 @@ import SEO from "@/components/ui/SEO";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, ExternalLink, Eye, TrendingUp, Users, Heart, ArrowRight } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Play, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import VideoModal from "@/components/portfolio/VideoModal";
 import ContactCTA from "@/components/landing/ContactCTA";
 
 const R2 = "https://assets.needmoconsult.com";
 
-const categories = [
-  { id: "all",      label: "All Work"         },
-  { id: "content",  label: "Content Creation" },
-  { id: "paid",     label: "Paid Campaigns"   },
-  { id: "growth",   label: "Account Growth"   },
-  { id: "strategy", label: "Strategy Projects"},
-];
-
 // orientation: "vertical" | "horizontal"
 // For R2 files use: `${R2}/filename.mp4` or `${R2}/filename.jpg`
 // For YouTube use videoId. For self-hosted use videoSrc.
 const portfolioItems = [
   {
-    id: 1, type: "self", category: "content", orientation: "vertical",
-    client: "Upwork Real Estate Test", project: "Content Editing",
-    description: "A Real Estate Dynamic Style video editing for tiktok and instagram.",
-    results: { views: "", engagement: "", followers: "" },
+    id: 1, type: "self", orientation: "vertical",
+    client: "Test project on Upwork", project: "Real Estate Video",
+    description: "A fast-paced real estate video edited for TikTok and Instagram.",
     src: "https://assets.needmoconsult.com/Kafeel-Amed-Reall-Estate-Test-Clip.mp4"
   },
   {
-    id: 3, type: "self", category: "content", orientation: "vertical",
+    id: 3, type: "self", orientation: "vertical",
     client: "Eunice Thomas", project: "Birthday Celebration Video",
-    description: "Happy birthday video portfolio piece showcasing creative editing.",
-    results: { views: "", engagement: "", followers: "" },
+    description: "A birthday video with creative editing.",
     src: "https://assets.needmoconsult.com/HAPPY%20BIRTHDAY%20EUNICE%20THOMAS.mp4"
   },
   {
-    id: 4, type: "self", category: "content", orientation: "vertical",
+    id: 4, type: "self", orientation: "vertical",
     client: "Nik Shevchenko", project: "Content Creation & Management",
     description: "AI Omni Necklace | Product Launch Promo.",
-    results: { followers: "", sponsorships: "", income: "" },
     src: "https://assets.needmoconsult.com/Omi-Neklace.mp4"
   },
   {
-    id: 5, type: "self", category: "content", orientation: "horizontal",
+    id: 5, type: "self", orientation: "horizontal",
     client: "Nova", project: "Brand Showreel",
     description: "Landscape showreel showcasing brand highlights and creative direction.",
-    results: { views: "", engagement: "", reach: "" },
     src: "https://assets.needmoconsult.com/Nova%201.mp4"
   },
   {
-    id: 6, type: "self", category: "content", orientation: "vertical",
-    client: "Upwork Happy Client", project: "8 Creatives - Month One",
-    description: "Completed job for a happy client on Upwork featuring 8 creatives in month one.",
-    results: { views: "", engagement: "", followers: "" },
+    id: 6, type: "self", orientation: "vertical",
+    client: "Upwork client", project: "8 Creatives - Month One",
+    description: "A completed Upwork job: 8 creatives in month one.",
     src: "https://assets.needmoconsult.com/8Creatives-Month-One.mp4"
   },
   {
-    id: 7, type: "self", category: "content", orientation: "vertical",
+    id: 7, type: "self", orientation: "vertical",
     client: "Summer Campaign", project: "June in 45 Seconds",
     description: "A vertical video showcasing summer highlights in a fast-paced 45-second format.",
-    results: { views: "", engagement: "", followers: "" },
     src: "https://assets.needmoconsult.com/June-in-45sec.mp4"
   },
 ];
 
-const stats = [
-  { icon: Heart,      value: "500+", label: "Posts Created"   },
-  { icon: Users,      value: "50+",  label: "Happy Clients"   },
-  { icon: TrendingUp, value: "3M+",  label: "People Reached"  },
-  { icon: Eye,        value: "8.5%", label: "Avg. Engagement" },
-];
-
 export default function Portfolio() {
-  const [activeCategory, setActiveCategory] = useState("all");
   const [selectedItem, setSelectedItem] = useState(null);
-
-  const filteredItems = activeCategory === "all"
-    ? portfolioItems
-    : portfolioItems.filter((item) => item.category === activeCategory);
 
   return (
     <main className="pt-20">
       <SEO
-        title="Portfolio & Case Studies"
-        description="See our work: social media campaigns, content creation, and growth strategies for businesses, e-commerce brands, and creators."
+        title="Portfolio"
+        description="See videos we have edited: promos, showreels, real estate and celebration videos."
         type="website"
-        tags={["portfolio","case studies","social media campaigns","content creation"]}
+        tags={["portfolio","video editing","content creation"]}
       />
 
       {/* Hero */}
@@ -96,51 +69,19 @@ export default function Portfolio() {
         <div className="site-container">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center max-w-3xl mx-auto">
             <p className="text-brand text-sm font-semibold uppercase tracking-widest mb-4">Our Work</p>
-            <h1 className="text-4xl md:text-5xl font-bold text-ink dark:text-white mb-6">Work That Speaks for Itself</h1>
-            <p className="text-lg text-ink-mute dark:text-neutral-400">Real campaigns. Real results. Real growth for brands like yours.</p>
+            <h1 className="text-4xl md:text-5xl font-bold text-ink dark:text-white mb-6">See Our Work</h1>
+            <p className="text-lg text-ink-mute dark:text-neutral-400">A few of the videos we have edited. Press play and judge for yourself.</p>
           </motion.div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="py-12 bg-white dark:bg-night">
-        <div className="site-container">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <motion.div key={stat.label} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.08 }} className="text-center">
-                <stat.icon className="w-8 h-8 text-brand mx-auto mb-3" />
-                <p className="text-3xl md:text-4xl font-bold text-ink dark:text-white">{stat.value}</p>
-                <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">{stat.label}</p>
-              </motion.div>
-            ))}
-          </div>
         </div>
       </section>
 
       {/* Portfolio Grid */}
       <section className="py-20 bg-sand-light dark:bg-night-2">
         <div className="site-container">
-          {/* Filter Tabs */}
-          <div className="flex flex-wrap justify-center gap-3 mb-12 overflow-x-auto pb-2">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all whitespace-nowrap ${
-                  activeCategory === cat.id
-                    ? "bg-brand text-onbrand"
-                    : "bg-white dark:bg-night-2 text-ink-soft dark:text-neutral-300 border border-neutral-200 dark:border-night-3 hover:border-brand"
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-
            {/* Masonry-style grid: all items take square aspect */}
            <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
              <AnimatePresence>
-               {filteredItems.map((item, index) => {
+               {portfolioItems.map((item, index) => {
                  const aspectClass = "aspect-[1/1]";
 
                 return (
@@ -173,11 +114,6 @@ export default function Portfolio() {
                       {/* Hover overlay */}
                       <div className="absolute inset-0 bg-gradient-to-t from-panel/90 via-panel/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
                         <p className="text-white/90 text-sm mb-3 line-clamp-2">{item.description}</p>
-                        <div className="flex flex-wrap gap-2">
-                          {Object.entries(item.results || {}).filter(([, value]) => value).map(([key, value]) => (
-                            <span key={key} className="text-xs bg-white/20 text-white px-2 py-1 rounded">{value} {key}</span>
-                          ))}
-                        </div>
                       </div>
                       {/* Play button */}
                       {(item.type === "video" || item.type === "self") && (
@@ -188,12 +124,6 @@ export default function Portfolio() {
                           <Play className="w-6 h-6 text-white fill-white ml-1" />
                         </button>
                       )}
-                      {item.featured && (
-                        <Badge className="absolute top-4 left-4 bg-brand text-onbrand font-semibold">Featured</Badge>
-                      )}
-                      <Badge className="absolute top-4 right-4 bg-white/90 dark:bg-night-2/90 text-ink-soft dark:text-neutral-300">
-                        {categories.find((c) => c.id === item.category)?.label}
-                      </Badge>
                       {/* Orientation tag */}
                         {(item.type === "video" || item.type === "self") && (
                          <span className="absolute bottom-4 left-4 text-[10px] bg-black/50 text-white px-2 py-0.5 rounded-full uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
@@ -220,7 +150,7 @@ export default function Portfolio() {
         <div className="site-container max-w-3xl mx-auto text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <h2 className="text-3xl md:text-4xl font-bold text-ink dark:text-white mb-4">Ready to See Your Brand Here?</h2>
-            <p className="text-lg text-ink-mute dark:text-neutral-400 mb-8">Let's create scroll-stopping content and real results for your business.</p>
+            <p className="text-lg text-ink-mute dark:text-neutral-400 mb-8">Tell us what you are working on and we will show you how we can help.</p>
             <Link to={createPageUrl("Contact")}>
               <Button size="lg" className="bg-brand hover:bg-brand-hover text-onbrand font-semibold px-8">
                 Start Your Project <ArrowRight className="w-5 h-5 ml-2" />

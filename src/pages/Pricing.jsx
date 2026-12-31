@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import SEO from "@/components/ui/SEO";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
@@ -14,86 +14,37 @@ import ContactCTA from "@/components/landing/ContactCTA";
 const packages = [
   {
     name: "Starter",
-    target: "Local businesses, Emerging creators",
-    basePrice: 500,
-    features: ["8-12 posts per month","1 platform managed","Basic engagement monitoring","Monthly analytics report","Content calendar","Hashtag strategy"],
-    notIncluded: ["Paid advertising","DM management","Strategy sessions"],
+    target: "Keeping your pages active",
+    price: "₦200,000",
+    features: ["4 original videos a month","8 posts a month","TikTok and Instagram managed","Editing and posting","Your own content plan","A clean-up of your pages","One report a month"],
+    notIncluded: ["Replies to comments and messages","Paid ads"],
   },
   {
     name: "Growth",
-    target: "E-commerce, Growing startups, Mid-tier creators",
-    basePrice: 1150,
-    features: ["16-20 posts per month","2-3 platforms managed","Full engagement + DM management","Bi-weekly reports + strategy call","Content planning & scheduling","Performance optimization","Basic ad campaign support"],
-    notIncluded: ["Dedicated account manager","Influencer outreach"],
-  },
-  {
-    name: "Premium",
-    target: "Established brands, Influencers",
-    basePrice: 2500,
-    popular: true,
-    features: ["24-30 posts per month","3-4 platforms managed","Full management + community","Weekly reports + strategy sessions","Paid ad campaigns included","Brand partnership support","Priority support","Custom content strategy"],
-    notIncluded: ["24/7 support"],
-  },
-  {
-    name: "Premium Plus",
-    target: "Enterprise, Top-tier influencers",
-    basePrice: 4000,
-    features: ["40 posts per month","5 platforms managed","Dedicated account manager","Advanced ads + influencer outreach","Reputation monitoring","Priority 24/7 support","Quarterly strategy reviews","Custom integrations","Crisis management"],
+    target: "Growing your audience",
+    price: "₦450,000",
+    recommended: true,
+    features: ["12 original videos a month","36 posts a month","TikTok, Instagram and YouTube managed","Editing and posting","Your own content plan","A clean-up of your pages","Replies to comments and messages","A report every two weeks","Basic paid ads support"],
     notIncluded: [],
   },
 ];
 
 const faqs = [
-  { question: "What platforms do you manage?", answer: "We manage all major social platforms including Instagram, Facebook, TikTok, LinkedIn, Twitter/X, YouTube, and Pinterest. The number of platforms depends on your chosen package." },
-  { question: "How long are your contracts?", answer: "We offer flexible month-to-month agreements after an initial 3-month commitment. This allows enough time to build momentum and see real results." },
+  { question: "What platforms do you manage?", answer: "Starter covers TikTok and Instagram. Growth covers TikTok, Instagram and YouTube. We can add other platforms, and we agree the cost with you first." },
+  { question: "How long are your contracts?", answer: "The first agreement is for 3 months. After that you continue month by month. Payment is due at the start of each month." },
   { question: "What if I need something not included in a package?", answer: "We're happy to create custom packages! Contact us to discuss your specific needs and we'll build a solution that fits." },
-  { question: "How do you measure results?", answer: "We track key metrics including engagement rate, follower growth, reach, website traffic, and conversions. You'll receive regular reports with clear insights." },
-  { question: "Can I upgrade or downgrade my package?", answer: "Absolutely! You can adjust your package at the start of any billing cycle. We'll help you find the right fit as your needs evolve." },
-  { question: "Do you require access to our accounts?", answer: "Yes, we need appropriate access to manage your accounts effectively. We use secure methods and can sign NDAs for sensitive accounts." },
+  { question: "How do you measure results?", answer: "We record where your accounts stand in the first week, then report views, reach, shares, saves and followers against that. We do not promise follower numbers, because nobody honestly can." },
+  { question: "What costs extra?", answer: "Money spent on ads, travel for filming, extra platforms and any tax that applies. We agree all of these with you first." },
+  { question: "Can I upgrade or downgrade my package?", answer: "Yes. You can move up from Starter to Growth at the start of any month. After the first 3 months, you can also move down." },
+  { question: "Do you require access to our accounts?", answer: "Yes, through each platform's own team settings. Please never send us passwords. You can remove our access at any time." },
 ];
 
-const COUNTRY_CURRENCY = {
-  NG: "NGN", GB: "GBP", DE: "EUR", FR: "EUR", ES: "EUR", IT: "EUR",
-  CA: "CAD", AU: "AUD", NZ: "NZD", CH: "CHF", JP: "JPY", CN: "CNY",
-  IN: "INR", BR: "BRL", MX: "MXN", ZA: "ZAR", KE: "KES", GH: "GHS",
-};
-const CURRENCY_SYMBOL = {
-  USD: "$", EUR: "€", GBP: "£", CAD: "CA$", AUD: "A$",
-  NGN: "₦", INR: "₹", JPY: "¥", CNY: "¥", BRL: "R$",
-  MXN: "MX$", ZAR: "R", KES: "KSh", GHS: "GH₵", NZD: "NZ$", CHF: "Fr",
-};
-
 export default function Pricing() {
-  const [currency, setCurrency] = useState("USD");
-  const [exchangeRate, setExchangeRate] = useState(1);
-
-  useEffect(() => {
-    const detectCurrency = async () => {
-      try {
-        const res = await fetch("https://api.country.is/", { signal: AbortSignal.timeout(3000) });
-        const data = await res.json();
-        const code = COUNTRY_CURRENCY[data?.country] || "USD";
-        setCurrency(code);
-        if (code !== "USD") {
-          const rateRes = await fetch("https://api.exchangerate-api.com/v4/latest/USD", { signal: AbortSignal.timeout(4000) });
-          const rateData = await rateRes.json();
-          setExchangeRate(rateData?.rates?.[code] || 1);
-        }
-      } catch { /* keep USD defaults */ }
-    };
-    detectCurrency();
-  }, []);
-
-  const formatPrice = (usdPrice) => {
-    const converted = Math.round(usdPrice * exchangeRate);
-    return `${CURRENCY_SYMBOL[currency] || "$"}${converted.toLocaleString()}`;
-  };
-
   return (
     <main className="pt-20">
       <SEO
         title="Pricing & Packages"
-        description="Transparent pricing for social media management. Packages from $400/month for local businesses to $4,500/month for enterprises. Custom solutions available."
+        description="Social media management from ₦200,000 a month. Growth is ₦450,000 a month with 12 original videos and 36 posts. Custom packages available."
         type="website"
         tags={["pricing","social media packages","content management","Nigeria","digital marketing"]}
       />
@@ -108,29 +59,8 @@ export default function Pricing() {
           >
             <p className="text-brand text-sm font-semibold uppercase tracking-widest mb-4">Transparent Pricing</p>
             <h1 className="text-4xl md:text-5xl font-bold text-ink dark:text-white mb-6">Simple, Flexible Pricing</h1>
-            <p className="text-lg text-ink-mute dark:text-neutral-400 mb-4">Choose a package that fits your goals. No hidden fees, no surprises.</p>
-            <div className="flex items-center justify-center gap-3 mt-2">
-              <label className="text-sm text-neutral-500 dark:text-neutral-400">Currency:</label>
-              <select
-                value={currency}
-                onChange={(e) => {
-                  setCurrency(e.target.value);
-                  if (e.target.value !== "USD") {
-                    fetch("https://api.exchangerate-api.com/v4/latest/USD", { signal: AbortSignal.timeout(4000) })
-                      .then(r => r.json())
-                      .then(data => setExchangeRate(data?.rates?.[e.target.value] || 1))
-                      .catch(() => setExchangeRate(1));
-                  } else {
-                    setExchangeRate(1);
-                  }
-                }}
-                className="text-sm border border-neutral-200 dark:border-night-3 bg-white dark:bg-night-2 text-ink dark:text-white rounded-lg px-3 py-1.5 focus:outline-none focus:border-brand cursor-pointer"
-              >
-                {Object.entries(CURRENCY_SYMBOL).map(([code, symbol]) => (
-                  <option key={code} value={code}>{symbol} {code}</option>
-                ))}
-              </select>
-            </div>
+            <p className="text-lg text-ink-mute dark:text-neutral-400 mb-4">Two clear plans. You know what you get and what it costs before we start.</p>
+            <p className="text-sm text-neutral-500 dark:text-neutral-400">All prices are in Nigerian naira.</p>
           </motion.div>
         </div>
       </section>
@@ -138,7 +68,7 @@ export default function Pricing() {
       {/* Pricing Cards */}
       <section className="py-20 bg-sand-light dark:bg-night">
         <div className="site-container">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {packages.map((pkg, index) => (
               <motion.div
                 key={pkg.name}
@@ -147,15 +77,15 @@ export default function Pricing() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08 }}
                 className={`relative bg-white dark:bg-night-2 rounded-2xl p-4 sm:p-6 border-2 transition-all duration-300 hover:border-brand ${
-                  pkg.popular
+                  pkg.recommended
                     ? "border-brand scale-[1.02] shadow-xl"
                     : "border-neutral-200 dark:border-night-3 overflow-hidden"
                 }`}
               >
-                {pkg.popular && (
+                {pkg.recommended && (
                   <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand text-onbrand font-semibold px-4 py-1 whitespace-nowrap">
                     <Star className="w-3 h-3 mr-1 fill-current" />
-                    Most Popular
+                    Recommended
                   </Badge>
                 )}
 
@@ -163,8 +93,7 @@ export default function Pricing() {
                   <h3 className="text-lg sm:text-xl font-bold text-ink dark:text-white mb-1 sm:mb-2">{pkg.name}</h3>
                   <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 italic mb-3 sm:mb-4">{pkg.target}</p>
                   <div>
-                    <span className="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400 block mb-1 uppercase tracking-wider">Starting at</span>
-                    <span className="text-3xl sm:text-4xl font-bold text-ink dark:text-white">{formatPrice(pkg.basePrice)}</span>
+                    <span className="text-3xl sm:text-4xl font-bold text-ink dark:text-white">{pkg.price}</span>
                     <span className="text-neutral-500 dark:text-neutral-400 text-sm">/mo</span>
                   </div>
                 </div>
@@ -200,7 +129,7 @@ export default function Pricing() {
 
                 <Link to={createPageUrl("Contact")} className="block">
                   <Button className={`w-full font-semibold transition-all hover:scale-[1.02] text-sm sm:text-base ${
-                    pkg.popular
+                    pkg.recommended
                       ? "bg-brand hover:bg-brand-hover text-onbrand"
                       : "bg-panel hover:bg-panel-hover text-white dark:bg-white dark:text-ink dark:hover:bg-neutral-100"
                   }`}>

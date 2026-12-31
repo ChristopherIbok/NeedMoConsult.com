@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { createPublicPayment } from "@/lib/api";
 
-const CURRENCIES = ["USD", "NGN", "GBP", "EUR"];
+const CURRENCIES = ["NGN", "USD", "GBP", "EUR"];
 
 export default function Pay() {
   const location = useLocation();
@@ -18,7 +18,7 @@ export default function Pay() {
     email: "",
     phone: "",
     amount: "",
-    currency: "USD",
+    currency: "NGN",
     description: "NEEDMO CONSULT service payment",
   });
   const [submitting, setSubmitting] = useState(false);
@@ -165,7 +165,7 @@ export default function Pay() {
                 value={form.amount}
                 onChange={(event) => updateField("amount", event.target.value)}
                 className="mt-2"
-                placeholder="500"
+                placeholder="450000"
               />
             </label>
 
